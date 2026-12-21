@@ -6,7 +6,7 @@ Dernière base de travail : **3.172.0**. Ce document est le point de reprise à 
 
 - Archive importée dans le dépôt GitHub privé et vérifiée : 236 fichiers du manifeste, aucun écart.
 - Validation de cette archive : 512 tests, 497 réussis, 0 échec, 15 ignorés ; contrôle syntaxique réussi. Les 15 tests ignorés ne prouvent pas une intégration PostgreSQL réelle.
-- Le dépôt contient désormais un workflow CI et un document de suivi du déploiement (`docs/DEPLOYMENT_STATUS_3_172.md`). Le workflow CI doit encore être exécuté et son résultat vérifié.
+- Le dépôt contient un workflow CI et un suivi de déploiement (`docs/DEPLOYMENT_STATUS_3_172.md`). Le run #28 a validé Flutter, Docker, la syntaxe et les tests Node, mais a échoué uniquement sur une empreinte de manifeste désormais corrigée ; le workflow doit être relancé pour confirmer le succès global.
 - La base Neon de production reste vierge de tables TROC ; aucune migration de production ni mise en service n'est revendiquée.
 
 ## Mise à jour de référence — TROC 3.171.0
