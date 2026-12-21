@@ -65,12 +65,12 @@ REVOKE ALL PRIVILEGES ON TABLE
   listing_photo_moderation_events,
   user_report_events
 FROM troc_app;
-DO $
+DO $$
 BEGIN
   IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'troc_runtime') THEN
     EXECUTE 'REVOKE ALL PRIVILEGES ON TABLE admin_account_events, admin_free_loan_decisions, admin_role_events, admin_loan_for_service_decisions, listing_photo_moderation_events, user_report_events FROM troc_runtime';
   END IF;
-END $;
+END $$;
 -- Runtime may read and insert audit events, but cannot rewrite or erase them.
 GRANT SELECT, INSERT ON TABLE
   admin_account_events,
