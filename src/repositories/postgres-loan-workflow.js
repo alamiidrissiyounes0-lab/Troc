@@ -1,5 +1,5 @@
 import { randomUUID } from 'node:crypto';
-import { createLoanForService, transitionLoanForService } from '../domain/loan-for-service-workflow.js';
+import { createLoanForService, transitionLoanForService, resolveLoanForServiceDispute } from '../domain/loan-for-service-workflow.js';
 
 export function createPostgresLoanWorkflow(pool) {
   if (!pool || typeof pool.query !== 'function' || typeof pool.connect !== 'function') throw new TypeError('A PostgreSQL-compatible pool is required');
@@ -31,6 +31,48 @@ export function createPostgresLoanWorkflow(pool) {
       finally { client.release(); }
     },
 
+    async listAdminDisputedLoans({ limit = 30, offset = 0 } = {}) {
+      const safeLimit=Math.max(1,Math.min(100,Number.parseInt(limit,10)||30));
+      const safeOffset=Math.max(0,Number.parseInt(offset,10)||0);
+      const result=await pool.query(`
+        SELECT l.id,l.listing_id AS "listingId",l.lender_user_id AS "lenderUserId",l.borrower_user_id AS "borrowerUserId",
+          l.state,l.dispute_reason AS reason,l.dispute_previous_state AS "previousState",
+          e.actor_user_id AS "openedByUserId",e.created_at AS "openedAt",
+          COALESCE(h.events,'[]'::json) AS events
+        FROM loans_for_service l
+        JOIN LATERAL (SELECT actor_user_id,created_at FROM loan_for_service_events WHERE loan_id=l.id AND event_type='LOAN_DISPUTED' ORDER BY created_at DESC,id DESC LIMIT 1) e ON true
+        LEFT JOIN LATERAL (SELECT json_agg(json_build_object('type',event_type,'actorUserId',actor_user_id,'at',created_at) ORDER BY created_at,id) AS events FROM loan_for_service_events WHERE loan_id=l.id) h ON true
+        WHERE l.state='DISPUTED' ORDER BY e.created_at DESC,l.id LIMIT $1 OFFSET $2`,[safeLimit,safeOffset]);
+      return result.rows;
+    },
+    async listAdminLoanDecisions({ limit=30, offset=0 } = {}) {
+      const safeLimit=Math.max(1,Math.min(100,Number.parseInt(limit,10)||30));
+      const safeOffset=Math.max(0,Number.parseInt(offset,10)||0);
+      const result=await pool.query(`SELECT loan_id AS "loanId",admin_user_id AS "adminUserId",decision,reason,previous_state AS "previousState",resulting_state AS "resultingState",created_at AS "createdAt" FROM admin_loan_for_service_decisions ORDER BY created_at DESC,id DESC LIMIT $1 OFFSET $2`,[safeLimit,safeOffset]);
+      return result.rows;
+    },
+    async resolveAdminLoanDispute(id,adminUserId,decision,reason) {
+      const client=await pool.connect();
+      try {
+        await client.query('BEGIN');
+        const result=await client.query('SELECT * FROM loans_for_service WHERE id=$1 FOR UPDATE',[id]);
+        const row=result.rows[0]; if(!row) throw new Error('LOAN_NOT_FOUND');
+        const events=await client.query('SELECT actor_user_id,event_type,reason,created_at FROM loan_for_service_events WHERE loan_id=$1 ORDER BY created_at,id',[id]);
+        const current=mapLoan(row,events.rows);
+        const updated=resolveLoanForServiceDispute(current,{adminUserId,decision,reason});
+        if(decision==='CLOSE_BEFORE_HANDOVER' && current.disputePreviousState==='ACCEPTED') {
+          const released=await client.query(`UPDATE listings SET status='PUBLISHED',updated_at=now() WHERE id=$1 AND owner_user_id=$2 AND listing_mode='LOAN_FOR_SERVICE' AND status='RESERVED' RETURNING id`,[current.listingId,current.lenderUserId]);
+          if(!released.rows[0]) throw new Error('LOAN_LISTING_NOT_RELEASABLE');
+        }
+        const event=updated.events.at(-1);
+        await client.query(`UPDATE loans_for_service SET state=$2,dispute_reason=NULL,dispute_previous_state=NULL,updated_at=now() WHERE id=$1`,[id,updated.state]);
+        await client.query(`INSERT INTO loan_for_service_events(loan_id,actor_user_id,event_type,reason) VALUES($1,$2,$3,$4)`,[id,adminUserId,event.type,reason.trim()]);
+        await client.query(`INSERT INTO admin_loan_for_service_decisions(loan_id,admin_user_id,decision,reason,previous_state,resulting_state) VALUES($1,$2,$3,$4,$5,$6)`,[id,adminUserId,decision,reason.trim(),current.disputePreviousState,updated.state]);
+        for(const userId of [current.lenderUserId,current.borrowerUserId]) await client.query(`INSERT INTO notification_outbox(user_id,event_type,payload) VALUES($1,'LOAN_FOR_SERVICE_UPDATED',jsonb_build_object('loanId',$2::text,'event',$3::text))`,[userId,id,event.type]);
+        await client.query('COMMIT'); return updated;
+      } catch(error) { try { await client.query('ROLLBACK'); } catch {} throw error; }
+      finally { client.release(); }
+    },
     async getLoan(id) {
       return fetchLoan(pool, id);
     },
