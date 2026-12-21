@@ -540,7 +540,7 @@
     {
       "path": "src/http/app.js",
       "size": 79866,
-      "sha256": "00bd6fadfd0bf461c3672edf9584fb5ab42818fc6cb8b35f43502cf685651910"
+      "sha256": "633f89e605aad9f2b444575e22caab36e67f38257c373f86163575537faabd50"
     },
     {
       "path": "src/repositories/memory-donation-workflow.js",
@@ -680,7 +680,7 @@
     {
       "path": "src/services/semantic-matching-provider.js",
       "size": 19279,
-      "sha256": "7d1ffa26db811dc1e3097d1693d76c295599614549fb9cde2157ace44077f0f5"
+      "sha256": "b7618c6fbdc295727f28500cd895157b487a26d2d200b60e56e27f4d77672972"
     },
     {
       "path": "tests/account-ownership-security.test.mjs",
@@ -1110,7 +1110,7 @@
     {
       "path": "tests/semantic-matching-provider.test.mjs",
       "size": 27299,
-      "sha256": "937183ae79bcb9cfb46984b16bbd8a0a42e58539ddab8876a08d62a939840b2c"
+      "sha256": "b7d44bb252d3e3861003278c35dff820b82e944ccfa69018d46ee8b81e2d22d9"
     },
     {
       "path": "tests/suspended-exchange-workflow.test.mjs",
@@ -1205,7 +1205,7 @@
     {
       "path": "web/app.js",
       "size": 78952,
-      "sha256": "5391a24d3a588cd8f2656c348120d592c745db3341b9fef5f4f3eb2ab7bd2ce2"
+      "sha256": "d2c84e9c2b70db01823250bbb90d7ecb1ef66a2e20b90bfe43d18b4b16253781"
     },
     {
       "path": "web/index.html",
