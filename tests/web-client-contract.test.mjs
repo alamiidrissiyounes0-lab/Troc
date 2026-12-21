@@ -94,14 +94,16 @@ test('web messaging resynchronizes after SSE reconnect and does not close stream
   assert.match(messaging, /refreshQueued/);
 });
 
-test('web new publication offers exchange, unconditional donation and free loan only', async () => {
+test('web new publication offers exchange, unconditional donation and both loan modes', async () => {
   const html = await readFile(new URL('../web/index.html', import.meta.url), 'utf8');
   const js = await readFile(new URL('../web/app.js', import.meta.url), 'utf8');
   assert.match(html, /name=\"listingMode\"/);
   assert.match(html, /Donner gratuitement, sans contrepartie/);
   const publishForm = html.slice(html.indexOf('<form id="listing-form"'), html.indexOf('</form>', html.indexOf('<form id="listing-form"')));
   assert.match(publishForm, /Prêter gratuitement/);
-  assert.doesNotMatch(publishForm, /LOAN_FOR_SERVICE|Prêter un bien contre un service|loanServiceDescription/);
+  assert.match(publishForm, /LOAN_FOR_SERVICE|Prêter un bien contre un service/);
+  assert.match(publishForm, /loanServiceDescription/);
+  assert.match(js, /loanServiceDescription: form\.get\('listingMode'\) === 'LOAN_FOR_SERVICE'/);
   assert.match(js, /Don gratuit : aucune contrepartie/);
   assert.match(js, /listingMode.*EXCHANGE/);
 });
