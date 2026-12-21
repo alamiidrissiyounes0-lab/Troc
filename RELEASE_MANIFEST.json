@@ -549,8 +549,8 @@
     },
     {
       "path": "src/repositories/memory-exchange-workflow.js",
-      "size": 24553,
-      "sha256": "df81d0bcbe82997263ae509a0281604ff477ed8e322577ea915f4be681af5b7e"
+      "size": 24707,
+      "sha256": "9493408e0a435933c46d10c388c753c52339f72301247fd22a0aceccac393d30"
     },
     {
       "path": "src/repositories/memory-free-loan-workflow.js",
@@ -594,8 +594,8 @@
     },
     {
       "path": "src/repositories/postgres-exchange-workflow.js",
-      "size": 40770,
-      "sha256": "394e31f2dea083e4211ac5dc7b93971f7c6a27cc46cfabe97691ef2ea2e0775b"
+      "size": 41057,
+      "sha256": "8db58195f99632d87b368230b6fc89916aa774257ff56f82b4490b18a9bd0c30"
     },
     {
       "path": "src/repositories/postgres-free-loan-workflow.js",
@@ -789,8 +789,8 @@
     },
     {
       "path": "tests/exchange-workflow.test.mjs",
-      "size": 22738,
-      "sha256": "f3a461d0177b8281f12a2c0e1fee5c41e2f57e2f3bb74ad41fcd02da8a1030fb"
+      "size": 23636,
+      "sha256": "655f339213a707d73ce52fee4c7dd3f3c760be8c7d8f5d1d7700e4b76d420681"
     },
     {
       "path": "tests/free-loan-product-decision.test.mjs",
@@ -1029,8 +1029,8 @@
     },
     {
       "path": "tests/postgres-exchange-reconciliation-contract.test.mjs",
-      "size": 586,
-      "sha256": "64e50e0add5061b1fcf42e50d2535f3fd81dbd31ca27a3489ac18f0ce0e809ee"
+      "size": 1124,
+      "sha256": "068e202f055cf115680e9dccf2a041f018ca10fe8b3c39b7919013e4e91e987e"
     },
     {
       "path": "tests/postgres-free-loan-workflow-contract.test.mjs",
