@@ -9,8 +9,8 @@
     },
     {
       "path": ".github/workflows/ci.yml",
-      "size": 1699,
-      "sha256": "f062f7bfd18ac21c9668b956c9d7c466157461a27232cefc04f61c5b6d94da3f"
+      "size": 2035,
+      "sha256": "2a1fb26d2d45125d91c6ac550ebe20b7a3330ea78ac63851edb06bd8dae7cacf"
     },
     {
       "path": ".github/workflows/import-troc.yml",
