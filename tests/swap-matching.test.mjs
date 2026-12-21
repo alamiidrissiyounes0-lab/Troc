@@ -199,8 +199,27 @@ test('le graphe SWAP ignore les identifiants d’annonce absents ou dupliqués',
   assert.equal(result.directMatches[0].participantIds[1], 'u2');
 });
 
-test('SWAP déterministe accepte une chaîne circulaire de huit participants avec un seul propriétaire par maillon', () => {
-  const goods = ['Vélo', 'Ordinateur', 'Guitare', 'Appareil photo', 'Téléphone', 'Table', 'Réfrigérateur', 'Console'];
+test('SWAP déterministe accepte une chaîne circulaire de quatre participants', () => {
+  const goods = ['Vélo', 'Ordinateur', 'Guitare', 'Appareil photo'];
+  const listings = goods.map((good, index) => listing(
+    `chain-${index + 1}`,
+    `u${index + 1}`,
+    good,
+    `Je cherche ${goods[(index + 1) % goods.length]}.`
+  ));
+  const result = findSwapMatches({ listings, userId: 'u1', minScore: 55 });
+  const chain = result.circularChains.find(item => item.participantIds.length === 4);
+  assert.ok(chain, 'la boucle doit inclure les quatre participants');
+  assert.equal(chain.listings.length, 4);
+  assert.equal(new Set(chain.participantIds).size, 4);
+  assert.equal(chain.directionalScores.length, 4);
+  assert.equal(chain.directionalScores.at(-1).toListingId, 'chain-1');
+  assert.ok(result.pathExpansions <= result.expansionLimit);
+  assert.equal(result.maxChainSize, 4);
+});
+
+test('SWAP ne dépasse jamais quatre participants, même si une limite supérieure est demandée', () => {
+  const goods = ['Vélo', 'Ordinateur', 'Guitare', 'Appareil photo', 'Téléphone'];
   const listings = goods.map((good, index) => listing(
     `chain-${index + 1}`,
     `u${index + 1}`,
@@ -208,12 +227,6 @@ test('SWAP déterministe accepte une chaîne circulaire de huit participants ave
     `Je cherche ${goods[(index + 1) % goods.length]}.`
   ));
   const result = findSwapMatches({ listings, userId: 'u1', minScore: 55, maxChainSize: 8 });
-  const chain = result.circularChains.find(item => item.participantIds.length === 8);
-  assert.ok(chain, 'la boucle doit inclure les huit participants');
-  assert.equal(chain.listings.length, 8);
-  assert.equal(new Set(chain.participantIds).size, 8);
-  assert.equal(chain.directionalScores.length, 8);
-  assert.equal(chain.directionalScores.at(-1).toListingId, 'chain-1');
-  assert.ok(result.pathExpansions <= result.expansionLimit);
-  assert.equal(result.maxChainSize, 8);
+  assert.equal(result.maxChainSize, 4);
+  assert.equal(result.circularChains.some(item => item.participantIds.length > 4), false);
 });
