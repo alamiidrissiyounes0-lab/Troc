@@ -1064,8 +1064,8 @@
     },
     {
       "path": "tests/postgres-live.integration.test.mjs",
-      "size": 33665,
-      "sha256": "a899bd0d9a6b8e118027d9cb25f48903221f93d545bf9068ddafaf00f240f4cb"
+      "size": 33891,
+      "sha256": "3a437daef1e0f231612e45178cde93080dc768a5eb80c1019311d4e448e9f335"
     },
     {
       "path": "tests/postgres-loan-workflow-contract.test.mjs",
