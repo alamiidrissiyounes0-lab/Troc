@@ -199,8 +199,8 @@
     },
     {
       "path": "database/operations/postgres-runtime-role.sql",
-      "size": 4375,
-      "sha256": "7334f2e46c09bfee63c6d651fd20e436644818a7ef6d3b0a4ccc6ec520786cb8"
+      "size": 4991,
+      "sha256": "1023ab07987882a9d29a3f1f1e8acc6f8d247377449190c354b93e22a1c77f5c"
     },
     {
       "path": "docker-compose.yml",
