@@ -46,7 +46,7 @@ test('loan acceptance uses a conditional listing reservation inside a transactio
   assert.ok(statements.some(s=>s==='COMMIT'));
 });
 
-test('loan request and lifecycle actions enqueue durable notifications inside workflow transactions', async () => { const source=await readFile(new URL('../src/repositories/postgres-loan-workflow.js',import.meta.url),'utf8'); assert.equal((source.match(/INSERT INTO notification_outbox/g)||[]).length,2); assert.match(source,/LOAN_REQUESTED/); assert.match(source,/event\.type/); assert.match(source,/await client\.query\('COMMIT'\)/); });
+test('loan request and lifecycle actions enqueue durable notifications inside workflow transactions', async () => { const source=await readFile(new URL('../src/repositories/postgres-loan-workflow.js',import.meta.url),'utf8'); assert.equal((source.match(/INSERT INTO notification_outbox/g)||[]).length,3); assert.match(source,/LOAN_REQUESTED/); assert.match(source,/event\.type/); assert.match(source,/await client\.query\('COMMIT'\)/); });
 
 
 test('loan workflow persists pre-dispute state for later safe resolution', async () => {
@@ -62,5 +62,8 @@ test('PostgreSQL service-loan dispute administration is transactional and audita
  assert.match(source,/async listAdminDisputedLoans/);
  assert.match(source,/async resolveAdminLoanDispute/);
  assert.match(source,/admin_loan_for_service_decisions/);
- assert.match(source,/LOAN_DISPUTE_CLOSED_BEFORE_HANDOVER/);
+ assert.match(source,/event\.type/);
+ const migration=await readFile(new URL('../database/migrations/034_admin_service_loan_decisions.sql',import.meta.url),'utf8');
+ assert.match(migration,/CREATE TABLE admin_loan_for_service_decisions/);
+ assert.match(migration,/CLOSE_BEFORE_HANDOVER/);
 });
