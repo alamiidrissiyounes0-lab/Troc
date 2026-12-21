@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:typed_data';
 import 'package:http/http.dart' as http;
@@ -23,6 +24,15 @@ class TrocApiClient {
 
   Uri _uri(String path) => Uri.parse(baseUrl).resolve(path);
 
+  Future<http.Response> _send(http.Request request) async {
+    try {
+      final streamed = await _client.send(request).timeout(const Duration(seconds: 30));
+      return await http.Response.fromStream(streamed).timeout(const Duration(seconds: 30));
+    } on TimeoutException {
+      throw const TrocApiException('REQUEST_TIMEOUT', 408);
+    }
+  }
+
   Future<Map<String, dynamic>> _request(String method, String path,
       {Map<String, dynamic>? body, bool authenticated = false}) async {
     final token = authenticated ? await _storage.read(key: _tokenKey) : null;
@@ -31,8 +41,7 @@ class TrocApiClient {
     if (token != null && token.isNotEmpty) headers['authorization'] = 'Bearer $token';
     final request = http.Request(method, _uri(path))..headers.addAll(headers);
     if (body != null) request.body = jsonEncode(body);
-    final streamed = await _client.send(request);
-    final response = await http.Response.fromStream(streamed);
+    final response = await _send(request);
     final decoded = response.body.isEmpty ? <String, dynamic>{} : jsonDecode(response.body);
     if (response.statusCode < 200 || response.statusCode >= 300) {
       final message = decoded is Map<String, dynamic> ? (decoded['error'] as String? ?? 'REQUEST_FAILED') : 'REQUEST_FAILED';
@@ -148,8 +157,7 @@ class TrocApiClient {
     final request = http.Request('POST', _uri('/api/v1/listings/${Uri.encodeComponent(listingId)}/photos'));
     request.headers.addAll({'accept': 'application/json', 'content-type': contentType, 'authorization': 'Bearer $token'});
     request.bodyBytes = bytes;
-    final streamed = await _client.send(request);
-    final response = await http.Response.fromStream(streamed);
+    final response = await _send(request);
     final decoded = response.body.isEmpty ? <String, dynamic>{} : jsonDecode(response.body);
     if (response.statusCode < 200 || response.statusCode >= 300) {
       final message = decoded is Map<String, dynamic> ? (decoded['error'] as String? ?? 'PHOTO_UPLOAD_FAILED') : 'PHOTO_UPLOAD_FAILED';
@@ -165,8 +173,7 @@ class TrocApiClient {
     if (token == null || token.isEmpty) throw const TrocApiException('AUTHENTICATION_REQUIRED', 401);
     final request = http.Request('GET', _uri('/api/v1/listings/${Uri.encodeComponent(listingId)}/photos/${Uri.encodeComponent(photoId)}/content'));
     request.headers.addAll({'accept': 'image/*', 'authorization': 'Bearer $token'});
-    final streamed = await _client.send(request);
-    final response = await http.Response.fromStream(streamed);
+    final response = await _send(request);
     if (response.statusCode < 200 || response.statusCode >= 300) {
       String message = 'PHOTO_PREVIEW_FAILED';
       try { final decoded = jsonDecode(response.body); if (decoded is Map<String, dynamic>) message = decoded['error'] as String? ?? message; } catch (_) {}
@@ -181,8 +188,7 @@ class TrocApiClient {
     if (token == null || token.isEmpty) throw const TrocApiException('AUTHENTICATION_REQUIRED', 401);
     final request = http.Request('DELETE', _uri('/api/v1/listings/${Uri.encodeComponent(listingId)}/photos/${Uri.encodeComponent(photoId)}'));
     request.headers.addAll({'accept': 'application/json', 'authorization': 'Bearer $token'});
-    final streamed = await _client.send(request);
-    final response = await http.Response.fromStream(streamed);
+    final response = await _send(request);
     if (response.statusCode != 204 && (response.statusCode < 200 || response.statusCode >= 300)) {
       final decoded = response.body.isEmpty ? <String, dynamic>{} : jsonDecode(response.body);
       final message = decoded is Map<String, dynamic> ? (decoded['error'] as String? ?? 'PHOTO_DELETE_FAILED') : 'PHOTO_DELETE_FAILED';
