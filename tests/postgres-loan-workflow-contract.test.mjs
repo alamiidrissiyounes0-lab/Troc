@@ -128,3 +128,55 @@ test('admin dispute resolution rolls back listing release when the decision jour
   assert.ok(statements.includes('ROLLBACK'));
   assert.ok(!statements.includes('COMMIT'));
 });
+
+
+test('concurrent admin dispute resolutions serialize and only one decision is committed', async () => {
+  let row = disputedLoanRow('ACCEPTED');
+  let lockTail = Promise.resolve();
+  let decisionWrites = 0;
+  const pool = {
+    query: async () => ({ rows: [] }),
+    async connect() {
+      let unlock = null;
+      return {
+        async query(sql, values = []) {
+          if (sql === 'BEGIN') return { rows: [] };
+          if (sql.includes('SELECT * FROM loans_for_service')) {
+            const previous = lockTail;
+            let release;
+            lockTail = new Promise(resolve => { release = resolve; });
+            await previous;
+            unlock = release;
+            return { rows: [structuredClone(row)] };
+          }
+          if (sql.includes('SELECT actor_user_id,event_type,reason,created_at')) {
+            return { rows: [{ actor_user_id: 'borrower-1', event_type: 'LOAN_DISPUTED', reason: 'Désaccord', created_at: '2030-01-02T00:00:00Z' }] };
+          }
+          if (sql.includes('UPDATE loans_for_service SET state=')) {
+            row = { ...row, state: values[1], dispute_reason: null, dispute_previous_state: null };
+            return { rows: [] };
+          }
+          if (sql.includes('INSERT INTO admin_loan_for_service_decisions')) {
+            decisionWrites += 1;
+            return { rows: [] };
+          }
+          if (sql === 'COMMIT' || sql === 'ROLLBACK') {
+            unlock?.();
+            unlock = null;
+            return { rows: [] };
+          }
+          return { rows: [] };
+        },
+        release() {}
+      };
+    }
+  };
+  const repo = createPostgresLoanWorkflow(pool);
+  const first = repo.resolveAdminLoanDispute('loan-dispute-1', 'admin-1', 'RESUME_WORKFLOW', 'Décision administrative numéro un');
+  const second = repo.resolveAdminLoanDispute('loan-dispute-1', 'admin-2', 'RESUME_WORKFLOW', 'Décision administrative numéro deux');
+  const outcomes = await Promise.allSettled([first, second]);
+  assert.equal(outcomes.filter(result => result.status === 'fulfilled').length, 1);
+  assert.equal(outcomes.filter(result => result.status === 'rejected' && /DISPUTE_NOT_OPEN/.test(result.reason.message)).length, 1);
+  assert.equal(decisionWrites, 1);
+  assert.equal(row.state, 'ACCEPTED');
+});
