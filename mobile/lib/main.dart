@@ -319,7 +319,7 @@ class _HomeScreenState extends State<HomeScreen> {
           }, icon: const Icon(Icons.swap_horiz), label: const Text('Proposer ce SWAP')),
         if (isChain)
           FilledButton.icon(onPressed: () {
-            final count = (match['participantIds'] is List ? (match['participantIds'] as List).length : details.length).clamp(3, 8).toInt();
+            final count = (match['participantIds'] is List ? (match['participantIds'] as List).length : details.length).clamp(3, 4).toInt();
             Navigator.pop(dialogContext);
             final ownSuggestions = details.where((item) => item['ownerUserId']?.toString() == widget.userId).map((item) => item['id']?.toString() ?? '').where((id) => id.isNotEmpty).toList();
             final ownSuggested = ownSuggestions.isEmpty ? null : ownSuggestions.first;
