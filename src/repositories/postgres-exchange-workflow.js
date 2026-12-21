@@ -398,6 +398,8 @@ export function createPostgresExchangeWorkflow(pool) {
         const member=await client.query(`SELECT 1 FROM exchange_participants WHERE exchange_id=$1 AND user_id=$2`,[exchangeId,actorUserId]); if(!member.rows[0]) throw new Error('NOT_A_PARTICIPANT');
         if(!['PROPOSED','NEGOTIATING','ACCEPTED','IN_PROGRESS'].includes(ex.rows[0].state)) throw new Error('EXCHANGE_NOT_CANCELLABLE');
         await assertActiveExchangeParticipants(client, exchangeId);
+        const transfers = await client.query(`SELECT count(*)::int AS total FROM exchange_listing_transfers WHERE exchange_id=$1 AND status <> 'PENDING'`, [exchangeId]);
+        if (transfers.rows[0]?.total > 0) throw new Error('EXCHANGE_CANCELLATION_REQUIRES_TRANSFER_RECONCILIATION');
         await client.query(`UPDATE listings l SET status='PUBLISHED',updated_at=now() FROM exchange_listings el WHERE el.exchange_id=$1 AND el.listing_id=l.id AND l.status='RESERVED'`,[exchangeId]);
         await client.query(`DELETE FROM listing_reservations WHERE exchange_id=$1`,[exchangeId]); await client.query(`UPDATE exchanges SET state='CANCELLED',updated_at=now() WHERE id=$1`,[exchangeId]);
         await client.query(`INSERT INTO exchange_events(exchange_id,actor_user_id,event_type) VALUES($1,$2,'EXCHANGE_CANCELLED')`,[exchangeId,actorUserId]); await client.query('COMMIT'); return {id:exchangeId,state:'CANCELLED'};
