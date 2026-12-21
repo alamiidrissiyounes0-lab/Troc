@@ -704,8 +704,8 @@
     },
     {
       "path": "tests/admin-audit-journal.test.mjs",
-      "size": 2172,
-      "sha256": "7ca40b632cdfc923096cc0e03ab0bad60cdb1c3425ea53dbaff7b59991ad941e"
+      "size": 2202,
+      "sha256": "cfed214ff7584c2fa0f77d26715fab6ce2a2dbda82285d4bb434cbc9d485665d"
     },
     {
       "path": "tests/admin-bootstrap.test.mjs",
