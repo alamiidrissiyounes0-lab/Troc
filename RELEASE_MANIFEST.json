@@ -360,7 +360,7 @@
     {
       "path": "mobile/lib/main.dart",
       "size": 113437,
-      "sha256": "1d6140e60b72fc8e82efb31e1b1d2d2ec763133238d6e1d7df3a6f29f83f4b54"
+      "sha256": "94e5be64162360102b7ce16e7fc9c3d57af28face483a1b32a5df099e57808e4"
     },
     {
       "path": "mobile/lib/src/api_client.dart",
@@ -960,7 +960,7 @@
     {
       "path": "tests/mobile-loan-screen-contract.test.mjs",
       "size": 1334,
-      "sha256": "b88eb99302b99889f55ae8f469ee05e97b454676996459193144ed362e0e7eec"
+      "sha256": "09e8b189c40d1f4c367880ee69d00cc523994da370d857fc5d0ea101bb7faf08"
     },
     {
       "path": "tests/mobile-photo-client-contract.test.mjs",
