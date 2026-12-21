@@ -360,7 +360,7 @@
     {
       "path": "mobile/lib/main.dart",
       "size": 109901,
-      "sha256": "081002b9b0a3ee3ccaeb6e2dafb4ac16ad50dac769f6e62ef3d0798759996801"
+      "sha256": "19f920a5acdc4b56994d2807816073a59d8b2a6abc83532b20196cac0e5b0b7e"
     },
     {
       "path": "mobile/lib/src/api_client.dart",
