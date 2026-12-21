@@ -1059,8 +1059,8 @@
     },
     {
       "path": "tests/postgres-loan-workflow-contract.test.mjs",
-      "size": 6856,
-      "sha256": "28f8d1c0d919ea483f40a5f2fe4750adf3a09991e08d0258308502d557d13ded"
+      "size": 9124,
+      "sha256": "bf75cf75813943474d6a34170a497fd5fba6b171daf6c67d6a8f34fe80f47392"
     },
     {
       "path": "tests/postgres-notification-outbox.test.mjs",
