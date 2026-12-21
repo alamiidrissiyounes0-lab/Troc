@@ -864,8 +864,8 @@
     },
     {
       "path": "tests/loan-for-service-workflow.test.mjs",
-      "size": 6472,
-      "sha256": "70b1ed5245a955f629ea1e5aa5ed804698c750622ccf5531b791856044b9695a"
+      "size": 6475,
+      "sha256": "8bc203c17f5c141c5418698fe26ad818b820937b94ecf1e10e3a87eff19bc2b3"
     },
     {
       "path": "tests/maintenance-worker.test.mjs",
