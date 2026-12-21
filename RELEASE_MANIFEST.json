@@ -794,8 +794,8 @@
     },
     {
       "path": "tests/free-loan-product-decision.test.mjs",
-      "size": 919,
-      "sha256": "51a1dc2f267eeec0189cb02a8b7e0e95775be4f1a6f607b2f72d8b5b2b00e8c3"
+      "size": 888,
+      "sha256": "6954c5c3af0f262112fb00f4f686ff9ce4e23fe3cf69c542d9e83a43f1e0f1e1"
     },
     {
       "path": "tests/free-loan-workflow.test.mjs",
