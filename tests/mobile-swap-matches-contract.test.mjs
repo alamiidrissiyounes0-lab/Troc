@@ -10,6 +10,7 @@ test('client mobile expose la recherche authentifiée de correspondances', () =>
   assert.match(api, /maxChainSize\.clamp\(3, 4\)/);
   assert.match(api, /\/api\/v1\/swaps\/matches\?/);
   assert.match(api, /authenticated: true/);
+  assert.match(app, /maxChainSize: 4/);
 });
 
 test('interface mobile présente un onglet de suggestions directes et circulaires', () => {
