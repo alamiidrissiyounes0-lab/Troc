@@ -1056,7 +1056,7 @@ async function loadSwapMatches() {
   status.textContent = 'Recherche des correspondances…';
   content.replaceChildren();
   try {
-    const data = await api('/api/v1/swaps/matches?limit=30&maxChainSize=8');
+    const data = await api('/api/v1/swaps/matches?limit=30&maxChainSize=4');
     const matches = [...(data.directMatches || []), ...(data.circularChains || [])];
     status.textContent = matches.length
       ? `${matches.length} piste(s) trouvée(s) parmi ${data.listingPoolSize ?? '—'} annonces. ${data.semanticStatus === 'ACTIVE' ? 'Classement sémantique IA actif.' : data.semanticStatus === 'NOT_CONFIGURED' ? 'Classement IA non configuré : suggestions classiques.' : 'Classement IA temporairement indisponible : suggestions classiques.'}${data.listingPoolTruncated ? ' Recherche limitée aux 500 annonces les plus récentes.' : ''}`
