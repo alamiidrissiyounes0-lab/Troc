@@ -359,8 +359,8 @@
     },
     {
       "path": "mobile/lib/main.dart",
-      "size": 109901,
-      "sha256": "eba542de714e526ca6caa5dbcf41e0a94baf09e74d8c14e911893d51495acf7a"
+      "size": 110518,
+      "sha256": "26151b1545951474689ee37d715d406d13a8be05f9a9d153aaf97b40b59c1880"
     },
     {
       "path": "mobile/lib/src/api_client.dart",
@@ -509,8 +509,8 @@
     },
     {
       "path": "src/domain/listing-policy.js",
-      "size": 2789,
-      "sha256": "4c421aefa4476e1071d3ccd7b9dc81f816fc20640f2e661a9284d1182b047e64"
+      "size": 2614,
+      "sha256": "3bf0985eec6581e9e4edf4e8b86ae9f0c694e74bf31c9a9e7a1fe894006c2cd4"
     },
     {
       "path": "src/domain/loan-for-service-workflow.js",
@@ -824,8 +824,8 @@
     },
     {
       "path": "tests/listing-modes-semantics.test.mjs",
-      "size": 2229,
-      "sha256": "5554f2a2ff78dd5eae9229dba9e1cdedcc0f381fb626933416bfefead37cea0f"
+      "size": 1921,
+      "sha256": "0c56fd47c35af9edc4f82f390e825aee6e431db75b4e3b0acbaac2547144f16e"
     },
     {
       "path": "tests/listing-photo-gallery.test.mjs",
@@ -844,8 +844,8 @@
     },
     {
       "path": "tests/listing-policy.test.mjs",
-      "size": 3049,
-      "sha256": "da816a16b8f2a43fa502b9c05735055555ccab0569962cf518c179bc297c8293"
+      "size": 3051,
+      "sha256": "dd2b466698a0510f12a8d719d19306487e4ffe734a4415760be4cee8a0876f80"
     },
     {
       "path": "tests/listings-http-integration.test.mjs",
@@ -949,8 +949,8 @@
     },
     {
       "path": "tests/mobile-listing-modes-contract.test.mjs",
-      "size": 1380,
-      "sha256": "e83ce2d6442faf04e45d006392726829a76b8e54003b60dc0dc931f8eeabe27a"
+      "size": 1488,
+      "sha256": "aadccd9f1781850abac25aeb5abf51147d3b999b496e93182785c04bf0467319"
     },
     {
       "path": "tests/mobile-loan-for-service-api-contract.test.mjs",
@@ -1144,8 +1144,8 @@
     },
     {
       "path": "tests/web-client-contract.test.mjs",
-      "size": 6513,
-      "sha256": "eabdb75cc6a0a8dacc2e110fb115f5eb2ede30390c638006d740f609a0f77045"
+      "size": 6636,
+      "sha256": "01fa16c6cb8b6b5e7efb1d4abeaa91f89f575a153fd9c6bb7c0ceb83df25450d"
     },
     {
       "path": "tests/web-donation-workflow-contract.test.mjs",
@@ -1189,13 +1189,13 @@
     },
     {
       "path": "web/app.js",
-      "size": 73860,
-      "sha256": "76bb44279c931b8e0884668c03fe5c5081e304be804f095d54a4831153f55926"
+      "size": 74294,
+      "sha256": "a16241c9b93aad8381f93d841a4d5c1914675514d0fa31aed7004ab6d1845bec"
     },
     {
       "path": "web/index.html",
-      "size": 15896,
-      "sha256": "32f810d6575b1e18735c42ba5ee2d6fb93f608b908b92db0c581de9fa34d584a"
+      "size": 16197,
+      "sha256": "ad1c14db6cb60000658a8db8dd9c13757b4f6dd62b8f4c86aac0e4489ae7ecb7"
     },
     {
       "path": "web/styles.css",
