@@ -1,6 +1,15 @@
-# TROC — noyau technique (version 3.169.0)
+# TROC — noyau technique (version 3.172.0)
 
 Plateforme de mise en relation pour échanger des biens et services, donner gratuitement sans contrepartie et prêter temporairement des biens selon deux modalités distinctes : `LOAN_FOR_SERVICE` (prêt contre un service convenu) et `LOAN_FREE` (prêt sans contrepartie, avec restitution du même bien). Ces deux modalités coexistent et doivent rester disponibles. Aucun paiement, crédit ou token interne ne transite dans les échanges.
+
+## État de référence — 3.172.0 (21 décembre 2026)
+
+- Base de code de référence : TROC 3.172.0 ; dépôt privé GitHub, branche `main`.
+- Validation de l'archive 3.172.0 : 512 tests, 497 réussis, 0 échec et 15 ignorés ; contrôle syntaxique et manifeste de 236 fichiers validés lors de l'import.
+- Neon PostgreSQL 18.7 : les 33 migrations (001 à 033) sont présentes dans la base isolée `troc_test` de la branche `troc-schema-test` ; 34 tables et 99 index sont visibles. Cette vérification de schéma ne remplace pas les tests d'intégration métier PostgreSQL.
+- La base de production `neondb` reste sans table TROC : aucune migration de production n'a été lancée.
+- Le workflow CI exécute les tests Node, le contrôle syntaxique, le manifeste, le build Docker, l'analyse Flutter et les tests Flutter. Vérifier le résultat du dernier run dans GitHub Actions avant de considérer ces contrôles comme réussis.
+- L'application n'est pas encore prête à publier : hébergement HTTPS, configuration des secrets et du stockage persistant, tests réels de bout en bout et validation Android restent nécessaires.
 
 ## Démarrage local
 - Node.js 20 ou supérieur
@@ -121,7 +130,7 @@ Suppression : `DELETE /api/v1/listings/:listingId/photos/:photoId`, propriétair
 Le stockage est local et privé. Configurer `PHOTO_STORAGE_ROOT` vers un volume persistant, non servi directement par le serveur web. Cette version n'inclut ni console de modération, ni antivirus, ni nettoyage EXIF, ni stockage objet distribué ; elle ne constitue pas une configuration de production complète.
 
 
-## Version actuelle 3.19.0
+## Version historique 3.19.0
 - Sécurité communautaire : signalements privés d'annonces et de membres, revue ADMIN avec journal d'audit, blocage/déblocage des membres.
 - Voir `docs/PROJECT_STATE.md`, `docs/PROJECT_CONTINUITY.md` et `docs/VALIDATION_LEDGER.md` pour les limites, la reprise et les validations.
 
