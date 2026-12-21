@@ -35,3 +35,11 @@ Un workflow CI supplémentaire est ajouté dans `.github/workflows/ci.yml`. Il d
 Le serveur démarre en mode mémoire si `DATABASE_URL` est absent. Ce mode est réservé au développement : les données ne sont pas persistantes. Le contrôle de pré-déploiement doit donc être exécuté et le service ne doit pas être annoncé comme opérationnel tant que PostgreSQL, HTTPS et le client Android ne sont pas réellement raccordés.
 
 Aucun compte personnel, nom de société, mot de passe, jeton ou URL de connexion contenant un secret ne doit être ajouté au dépôt.
+
+
+## Correctifs de sécurisation ajoutés le 21 décembre 2026
+
+- Le serveur en production exige déjà `DATABASE_URL` et `PGSSL=true` ; il refuse de démarrer sans ces paramètres et ne bascule pas vers le stockage mémoire. Le mode mémoire est réservé au développement.
+- Le script `scripts/migrate.js` exige maintenant `TROC_ALLOW_PRODUCTION_MIGRATIONS=true` si `NODE_ENV=production`. Ce paramètre constitue un opt-in explicite ; il ne remplace pas une sauvegarde vérifiée ni la revue du plan de migrations en lecture seule.
+- Les photos sont stockées dans `PHOTO_STORAGE_ROOT`, par défaut `/app/var/private-photos` dans le conteneur. L'hébergeur doit monter un volume persistant à cet emplacement et accorder les droits d'écriture à l'utilisateur `node`.
+- Le dernier run CI observé sur le commit précédent a été annulé lors de nouveaux pushs. Le run déclenché par les commits de sécurisation doit être vérifié séparément ; aucun succès CI n'est revendiqué ici.
