@@ -215,13 +215,13 @@ export function createHandler({ repository, authService, photoStorage = null, se
         listingPoolTruncated = probe.length > 0;
       }
       const parsedMinScore = Number.parseInt(url.searchParams.get('minScore') ?? '25', 10);
-      const parsedMaxChainSize = Number.parseInt(url.searchParams.get('maxChainSize') ?? '8', 10);
+      const parsedMaxChainSize = Number.parseInt(url.searchParams.get('maxChainSize') ?? '4', 10);
       const parsedMaxResults = Number.parseInt(url.searchParams.get('limit') ?? '20', 10);
       const matches = findSwapMatches({
         listings,
         userId: actor.id,
         minScore: Number.isFinite(parsedMinScore) ? Math.max(0, Math.min(100, parsedMinScore)) : 25,
-        maxChainSize: Number.isFinite(parsedMaxChainSize) ? Math.max(3, Math.min(8, parsedMaxChainSize)) : 8,
+        maxChainSize: Number.isFinite(parsedMaxChainSize) ? Math.max(3, Math.min(4, parsedMaxChainSize)) : 4,
         maxResults: Number.isFinite(parsedMaxResults) ? Math.max(1, Math.min(50, parsedMaxResults)) : 20
       });
       // Expose only fields needed to understand a SWAP suggestion. Never return
