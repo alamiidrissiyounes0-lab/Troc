@@ -389,8 +389,8 @@
     },
     {
       "path": "package.json",
-      "size": 11484,
-      "sha256": "07e85836b378898ca8fb84881a0b0a49e8b5fe79db166503799f1d3ceb01a267"
+      "size": 11556,
+      "sha256": "3a5ceb3fc72d1b1381342fd5e0821941f63e34e8bb7adcd9d0a193441e8871fe"
     },
     {
       "path": "README.md",
@@ -1151,6 +1151,11 @@
       "path": "tests/web-admin-free-loan-disputes-contract.test.mjs",
       "size": 921,
       "sha256": "8dec8395a9a0b8dee42c7c5ff511d364d4a6c34d469343e6c7c81448a9a2f00f"
+    },
+    {
+      "path": "tests/web-admin-service-loan-disputes-contract.test.mjs",
+      "size": 881,
+      "sha256": "5f82d6f26a1f1d9603cc6a1dc8039b930669e3668f66be21404578c1b86f76bf"
     },
     {
       "path": "tests/web-client-contract.test.mjs",
