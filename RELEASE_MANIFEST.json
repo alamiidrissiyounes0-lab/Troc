@@ -188,6 +188,11 @@
       "sha256": "d705f6775a069d9137ff1ec448f12421d834234fc1a4a12fa98716ad6650d7cf"
     },
     {
+      "path": "database/migrations/034_admin_service_loan_decisions.sql",
+      "size": 851,
+      "sha256": "4a278139d0f89ae3372bac36b598a6e63c30a13e2f01effc3d4818445f4af26a"
+    },
+    {
       "path": "database/operations/postgres-runtime-role.sql",
       "size": 3976,
       "sha256": "4757466dbe8363739706bf3f0dac93e4c8ab771b9d04b964935300c3aca28c0a"
@@ -514,8 +519,8 @@
     },
     {
       "path": "src/domain/loan-for-service-workflow.js",
-      "size": 4350,
-      "sha256": "20c801eab4cf57d2340164726a183115b218c7d55183630e70e6992f9cc0b227"
+      "size": 5544,
+      "sha256": "85f55f33321fc2cf6734c22598a8262878f145fc6be07f0a232ba4a2c0cf997a"
     },
     {
       "path": "src/domain/swap-diversity.js",
@@ -534,8 +539,8 @@
     },
     {
       "path": "src/http/app.js",
-      "size": 76609,
-      "sha256": "c3499c5a4427f5bef7eb76968c08ca563ac448698a05b295a46f746db5386794"
+      "size": 123733,
+      "sha256": "3132154543778fea9ca08f1e39cfce51f2a6647f5f73b43d93e017ec963db2a5"
     },
     {
       "path": "src/repositories/memory-donation-workflow.js",
@@ -559,8 +564,8 @@
     },
     {
       "path": "src/repositories/memory-loan-workflow.js",
-      "size": 2008,
-      "sha256": "cb2b35840d2aa05e9a5e77bbe0b473425c4087f08e526959ea9b156adcfb0991"
+      "size": 3971,
+      "sha256": "558230713b1bd92b1bd2fb5435f8f983a42a7ac7addaf1aa15774d4a242709fa"
     },
     {
       "path": "src/repositories/memory-repository.js",
@@ -609,8 +614,8 @@
     },
     {
       "path": "src/repositories/postgres-loan-workflow.js",
-      "size": 7022,
-      "sha256": "969ee6c3b997e7499095c1696deb71801193fe7ecdac8588aaba741509eb5a43"
+      "size": 10954,
+      "sha256": "9fec99c4d75f4dae7fe5dad686080527e41c997e5aec8d69d2684058adaa9963"
     },
     {
       "path": "src/repositories/postgres-notification-inbox.js",
@@ -726,6 +731,11 @@
       "path": "tests/admin-free-loan-disputes.test.mjs",
       "size": 3824,
       "sha256": "14c0fe6eb747e2bcd623bfcbf0087ec380e60b3b8627fa91ada5916fa8d43bb6"
+    },
+    {
+      "path": "tests/admin-loan-for-service-dispute-resolution.test.mjs",
+      "size": 3733,
+      "sha256": "90c44cc12c362d5f7cdf152635a36353f197baf67239313eb54094116be0f60d"
     },
     {
       "path": "tests/admin-photo-moderation.test.mjs",
@@ -854,8 +864,8 @@
     },
     {
       "path": "tests/loan-for-service-workflow.test.mjs",
-      "size": 5267,
-      "sha256": "6e02fe78760ccee3cb19128bf48b069a30f53b111424654b023c721bba52baf1"
+      "size": 6472,
+      "sha256": "70b1ed5245a955f629ea1e5aa5ed804698c750622ccf5531b791856044b9695a"
     },
     {
       "path": "tests/maintenance-worker.test.mjs",
@@ -1049,8 +1059,8 @@
     },
     {
       "path": "tests/postgres-loan-workflow-contract.test.mjs",
-      "size": 3390,
-      "sha256": "8c55a860237db46e45a69e71bb0cf992583aa5c665daf74e9f0623b5bfba9d2e"
+      "size": 3834,
+      "sha256": "e38b3537876be62cb9010e02ef10478b9dbbdec43f533527386678864f031d3a"
     },
     {
       "path": "tests/postgres-notification-outbox.test.mjs",
