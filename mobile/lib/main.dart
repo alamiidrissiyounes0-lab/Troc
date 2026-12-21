@@ -1397,7 +1397,7 @@ class _HomeScreenState extends State<HomeScreen> {
     body: RefreshIndicator(onRefresh: _refresh, child: ListView(padding: const EdgeInsets.all(20), children: [
       Text('Bienvenue', style: Theme.of(context).textTheme.headlineMedium), Text(widget.email), const SizedBox(height: 20),
       if (_tab == 0) ...[
-        Row(children: [Expanded(child: Text('Trouver un échange', style: Theme.of(context).textTheme.titleLarge)), OutlinedButton.icon(onPressed: _chooseCircularExchangeSize, icon: const Icon(Icons.hub_outlined), label: const Text('Créer un échange circulaire (3 à 8)'))]), const SizedBox(height: 12),
+        Row(children: [Expanded(child: Text('Trouver un échange', style: Theme.of(context).textTheme.titleLarge)), OutlinedButton.icon(onPressed: _chooseCircularExchangeSize, icon: const Icon(Icons.hub_outlined), label: const Text('Créer un échange circulaire (3 à 4)'))]), const SizedBox(height: 12),
         TextField(controller: _city, textInputAction: TextInputAction.search, decoration: const InputDecoration(labelText: 'Ville', hintText: 'Ex. Casablanca', prefixIcon: Icon(Icons.location_city), border: OutlineInputBorder()), onSubmitted: (_) => _loadListings()),
         const SizedBox(height: 8), TextField(controller: _category, textInputAction: TextInputAction.search, decoration: const InputDecoration(labelText: 'Catégorie', prefixIcon: Icon(Icons.category_outlined), border: OutlineInputBorder()), onSubmitted: (_) => _loadListings()),
         const SizedBox(height: 8), DropdownButtonFormField<String>(value: _listingModeFilter, decoration: const InputDecoration(labelText: 'Mode', border: OutlineInputBorder()), items: const [DropdownMenuItem(value: '', child: Text('Tous les modes')), DropdownMenuItem(value: 'EXCHANGE', child: Text('Échange')), DropdownMenuItem(value: 'DONATION', child: Text('Don gratuit')), DropdownMenuItem(value: 'LOAN_FOR_SERVICE', child: Text('Prêt contre service')), DropdownMenuItem(value: 'LOAN_FREE', child: Text('Prêt gratuit'))], onChanged: (value) { setState(() => _listingModeFilter = value ?? ''); _loadListings(); }),
@@ -1429,7 +1429,7 @@ class _HomeScreenState extends State<HomeScreen> {
         _notificationResults(),
       ] else ...[
         Row(children: [Expanded(child: Text('Suggestions intelligentes', style: Theme.of(context).textTheme.titleLarge)), IconButton(onPressed: _loadSwapMatches, icon: const Icon(Icons.refresh))]),
-        const Text('TROC recherche des échanges directs et des chaînes de 3 à 8 participants. Les suggestions ne valent jamais accord : chacun décide librement.'),
+        const Text('TROC recherche des échanges directs et des chaînes de 3 à 4 participants. Les suggestions ne valent jamais accord : chacun décide librement.'),
         const SizedBox(height: 12), _swapMatchResults(),
       ],
     ])),
