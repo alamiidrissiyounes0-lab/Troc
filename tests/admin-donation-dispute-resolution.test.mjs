@@ -4,6 +4,8 @@ import { EventEmitter } from 'node:events';
 import { createHandler } from '../src/http/app.js';
 import { createMemoryRepository } from '../src/repositories/memory-repository.js';
 import { attachMemoryDonationWorkflow } from '../src/repositories/memory-donation-workflow.js';
+import { attachMemoryLoanWorkflow } from '../src/repositories/memory-loan-workflow.js';
+import { attachMemoryFreeLoanWorkflow } from '../src/repositories/memory-free-loan-workflow.js';
 function request(handler,{method='GET',url,token,body}={}){const req=new EventEmitter();req.method=method;req.url=url;req.headers={authorization:`Bearer ${token}`};req.setEncoding=()=>{};const res={writeHead(status){this.status=status},end(value){this.body=value}};const pending=handler(req,res);if(method!=='GET')setImmediate(()=>{req.emit('data',Buffer.from(JSON.stringify(body)));req.emit('end')});return pending.then(()=>({status:res.status,body:JSON.parse(res.body)}))}
 async function setupBase(){const repo=createMemoryRepository({users:[{id:'owner'},{id:'recipient'},{id:'admin'}],listings:[{id:'gift',ownerUserId:'owner',status:'PUBLISHED',listingMode:'DONATION'}]});attachMemoryDonationWorkflow(repo);const auth={authenticate:async t=>t==='admin'?{id:'admin',role:'ADMIN'}:t==='owner'?{id:'owner',role:'MEMBER'}:null};return{repo,handler:createHandler({repository:repo,authService:auth})}}
 async function setup(){const repo=createMemoryRepository({users:[{id:'owner'},{id:'recipient'},{id:'admin'}],listings:[{id:'gift',ownerUserId:'owner',status:'PUBLISHED',listingMode:'DONATION'}]});attachMemoryDonationWorkflow(repo);const auth={authenticate:async t=>t==='admin'?{id:'admin',role:'ADMIN'}:t==='owner'?{id:'owner',role:'MEMBER'}:null};const handler=createHandler({repository:repo,authService:auth});const d=await repo.createDonationRequest('recipient','gift');await repo.actOnDonation(d.id,'owner','ACCEPT');await repo.actOnDonation(d.id,'recipient','DISPUTE','The item condition differs from the agreed description.');return{repo,handler,d}}
@@ -25,4 +27,31 @@ test('admin can resume or cancel a dispute raised before the donation is accepte
  const cancelled=await request(x.handler,{method:'POST',url:`/api/v1/admin/donation-disputes/${d2.id}/resolution`,token:'admin',body:{decision:'CANCEL',reason:'The request should be closed after review.'}});
  assert.equal(cancelled.status,200); assert.equal(cancelled.body.donation.state,'CANCELLED');
  assert.equal((await x.repo.getListing('gift')).status,'PUBLISHED');
+});
+
+
+test('memory admin journal aggregates donation, free-loan and service-loan decisions', async () => {
+ const repo=createMemoryRepository({users:[{id:'owner'},{id:'recipient'},{id:'borrower'},{id:'admin'}],listings:[
+  {id:'gift',ownerUserId:'owner',status:'PUBLISHED',listingMode:'DONATION'},
+  {id:'service',ownerUserId:'owner',status:'PUBLISHED',listingMode:'LOAN_FOR_SERVICE',loanServiceDescription:'Aider à déplacer un meuble'},
+  {id:'free',ownerUserId:'owner',status:'PUBLISHED',listingMode:'LOAN_FREE'}
+ ]});
+ attachMemoryLoanWorkflow(repo);
+ attachMemoryFreeLoanWorkflow(repo);
+ attachMemoryDonationWorkflow(repo);
+ const donation=await repo.createDonationRequest('recipient','gift');
+ await repo.actOnDonation(donation.id,'recipient','DISPUTE','The donation request needs administrative review.');
+ await repo.resolveDonationDispute(donation.id,'admin','RESUME','Reviewed the pending donation request.');
+ const due=new Date(Date.now()+86400000).toISOString();
+ const service=await repo.createLoanRequest('borrower','service',{serviceDescription:'Aider à déplacer un meuble',loanDueAt:due,serviceDueAt:new Date(Date.now()+172800000).toISOString()});
+ await repo.actOnLoan(service.id,'owner','ACCEPT');
+ await repo.actOnLoan(service.id,'borrower','DISPUTE','The agreed service requires administrative review.');
+ await repo.resolveAdminLoanDispute(service.id,'admin','RESUME_WORKFLOW','Reviewed the service-loan dispute.');
+ const free=await repo.createFreeLoanRequest('borrower','free',{loanDueAt:due});
+ await repo.actOnFreeLoan(free.id,'owner','ACCEPT');
+ await repo.actOnFreeLoan(free.id,'borrower','DISPUTE','The free loan requires administrative review.');
+ await repo.resolveAdminFreeLoanDispute(free.id,'admin','RESUME_WORKFLOW','Reviewed the free-loan dispute.');
+ const journal=await repo.listAdminAuditJournal({limit:20});
+ assert.deepEqual(new Set(journal.map(row=>row.category)),new Set(['DONATION','LOAN_FOR_SERVICE','FREE_LOAN']));
+ assert.equal(journal.length,3);
 });
