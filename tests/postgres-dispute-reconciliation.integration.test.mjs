@@ -7,7 +7,7 @@ let pool;
 const fixtureUserIds = [];
 const fixtureListingIds = [];
 const fixtureExchangeIds = [];
-const fixtureLoanIds = [];
+const fixtureLoanIds = [];\nconst fixtureDonationIds = [];\nconst fixtureFreeLoanIds = [];
 
 before(async () => {
   if (!liveTest) return;
@@ -28,7 +28,7 @@ before(async () => {
 after(async () => {
   if (!pool) return;
   try {
-    if (fixtureLoanIds.length) {
+    if (fixtureDonationIds.length) {\n      await pool.query('DELETE FROM donations WHERE id = ANY($1::uuid[])', [fixtureDonationIds]);\n    }\n    if (fixtureFreeLoanIds.length) {\n      await pool.query('DELETE FROM free_loans WHERE id = ANY($1::uuid[])', [fixtureFreeLoanIds]);\n    }\n    if (fixtureLoanIds.length) {
       await pool.query('DELETE FROM admin_loan_for_service_decisions WHERE loan_id = ANY($1::uuid[])', [fixtureLoanIds]);
       await pool.query('DELETE FROM loans_for_service WHERE id = ANY($1::uuid[])', [fixtureLoanIds]);
     }
@@ -178,4 +178,77 @@ test('PostgreSQL live: exchange reconciliation exposes disputed handover and pre
     workflow.cancelExchange(exchange.id, users[0]),
     /EXCHANGE_CANCELLATION_REQUIRES_TRANSFER_RECONCILIATION/
   );
+});
+
+
+test('PostgreSQL live: pending donation disputes, free-loan due dates and unified admin journal are enforced', { skip: !liveTest }, async () => {
+  const [owner, recipient, admin, borrower] = await createUsers('donation-loan-hardening', 4);
+
+  const donationListing = await pool.query(
+    `INSERT INTO listings(owner_user_id,listing_type,listing_mode,title,description,category,city,status)
+     VALUES ($1,'GOODS','DONATION','Donation hardening fixture','Test donation','TEST','Casablanca','PUBLISHED')
+     RETURNING id`,
+    [owner]
+  );
+  fixtureListingIds.push(donationListing.rows[0].id);
+  const donation = await pool.query(
+    `INSERT INTO donations(listing_id,owner_user_id,recipient_user_id,state,dispute_previous_state,
+       resolved_at,resolved_by_user_id,resolution_decision,resolution_reason)
+     VALUES ($1,$2,$3,'DISPUTED','REQUESTED',now(),$4,'RESUME','Pending request reviewed by administrator.')
+     RETURNING id`,
+    [donationListing.rows[0].id, owner, recipient, admin]
+  );
+  fixtureDonationIds.push(donation.rows[0].id);
+
+  const freeListing = await pool.query(
+    `INSERT INTO listings(owner_user_id,listing_type,listing_mode,title,description,category,city,status)
+     VALUES ($1,'GOODS','LOAN_FREE','Free-loan due-date fixture','Test loan','TEST','Casablanca','PUBLISHED')
+     RETURNING id`,
+    [owner]
+  );
+  fixtureListingIds.push(freeListing.rows[0].id);
+  await assert.rejects(
+    pool.query(
+      `INSERT INTO free_loans(listing_id,lender_user_id,borrower_user_id,loan_due_at,state)
+       VALUES ($1,$2,$3,now()-interval '1 day','REQUESTED')`,
+      [freeListing.rows[0].id, owner, borrower]
+    ),
+    error => error.code === '23514' && error.constraint === 'free_loans_loan_due_at_future_check'
+  );
+
+  const freeLoan = await pool.query(
+    `INSERT INTO free_loans(listing_id,lender_user_id,borrower_user_id,loan_due_at,state)
+     VALUES ($1,$2,$3,now()+interval '7 days','REQUESTED') RETURNING id`,
+    [freeListing.rows[0].id, owner, borrower]
+  );
+  fixtureFreeLoanIds.push(freeLoan.rows[0].id);
+  await assert.rejects(
+    pool.query(`UPDATE free_loans SET loan_due_at=now()-interval '1 day' WHERE id=$1`, [freeLoan.rows[0].id]),
+    error => error.code === '23514' && error.constraint === 'free_loans_loan_due_at_future_check'
+  );
+
+  const serviceListing = await createServiceLoanListing(owner, 'Service-loan journal fixture');
+  const serviceLoan = await pool.query(
+    `INSERT INTO loans_for_service(listing_id,lender_user_id,borrower_user_id,service_description,
+       loan_due_at,service_due_at,state,dispute_previous_state)
+     VALUES ($1,$2,$3,$4,now()+interval '7 days',now()+interval '8 days','DISPUTED','ACCEPTED')
+     RETURNING id`,
+    [serviceListing.listingId, owner, borrower, serviceListing.service]
+  );
+  fixtureLoanIds.push(serviceLoan.rows[0].id);
+  await pool.query(
+    `INSERT INTO admin_loan_for_service_decisions(loan_id,admin_user_id,decision,reason,previous_state,resulting_state)
+     VALUES ($1,$2,'RESUME_WORKFLOW','Reviewed service-loan dispute.','ACCEPTED','ACCEPTED')`,
+    [serviceLoan.rows[0].id, admin]
+  );
+
+  const journal = await pool.query(
+    `SELECT category,target_id,admin_user_id,action FROM admin_audit_journal
+     WHERE (category='DONATION' AND target_id=$1)
+        OR (category='LOAN_FOR_SERVICE' AND target_id=$2)`,
+    [donation.rows[0].id, serviceLoan.rows[0].id]
+  );
+  assert.equal(journal.rows.length, 2);
+  assert.deepEqual(new Set(journal.rows.map(row => row.category)), new Set(['DONATION','LOAN_FOR_SERVICE']));
+  assert.ok(journal.rows.every(row => row.admin_user_id === admin));
 });
