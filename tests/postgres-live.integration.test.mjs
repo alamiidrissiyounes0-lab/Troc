@@ -33,9 +33,9 @@ after(async () => {
   await pool.end();
 });
 
-test('PostgreSQL live: all 33 migrations are recorded', { skip: !liveTest }, async () => {
+test('PostgreSQL live: all 34 migrations are recorded', { skip: !liveTest }, async () => {
   const result = await pool.query('SELECT count(*)::int AS count FROM troc_schema_migrations');
-  assert.equal(result.rows[0].count, 33);
+  assert.equal(result.rows[0].count, 34);
 });
 
 test('PostgreSQL live: concurrent claims allow exactly one exchange per listing', { skip: !liveTest }, async () => {
