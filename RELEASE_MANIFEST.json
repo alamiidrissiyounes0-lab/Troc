@@ -544,13 +544,13 @@
     },
     {
       "path": "src/http/app.js",
-      "size": 79866,
-      "sha256": "633f89e605aad9f2b444575e22caab36e67f38257c373f86163575537faabd50"
+      "size": 79896,
+      "sha256": "14c012c88c035b98044003082b82ac1c8a754759345ffe7787f1f2b729e8816e"
     },
     {
       "path": "src/repositories/memory-donation-workflow.js",
-      "size": 3606,
-      "sha256": "a7af0fb0152a0d49fa61276cb4b711251a3f108c14a997f78be235c5d8ddef79"
+      "size": 3784,
+      "sha256": "bdfcf087aea5689dfda14057691c3f1b2f11294dd5c8e1dae33bcfab8fc476b8"
     },
     {
       "path": "src/repositories/memory-exchange-messaging.js",
@@ -564,13 +564,13 @@
     },
     {
       "path": "src/repositories/memory-free-loan-workflow.js",
-      "size": 5223,
-      "sha256": "6599dfd40ac7f23633878d709e98871887c0219f26a4834832dd320e7e247e06"
+      "size": 5403,
+      "sha256": "e2d3b75b38551090c2ccea35846d94f545e9b3aa410b8b44775c4b8ddb411126"
     },
     {
       "path": "src/repositories/memory-loan-workflow.js",
-      "size": 3971,
-      "sha256": "558230713b1bd92b1bd2fb5435f8f983a42a7ac7addaf1aa15774d4a242709fa"
+      "size": 4106,
+      "sha256": "54a752c66a4404d39c1bdea2e58b60bbc98c22c50fb3c978a9b24cf4818eeffc"
     },
     {
       "path": "src/repositories/memory-repository.js",
@@ -704,8 +704,8 @@
     },
     {
       "path": "tests/admin-audit-journal.test.mjs",
-      "size": 2172,
-      "sha256": "7ca40b632cdfc923096cc0e03ab0bad60cdb1c3425ea53dbaff7b59991ad941e"
+      "size": 2202,
+      "sha256": "b344e13d7e4d0a3ec114580b91a6dbf67c90cd386d5e315c8393733f5ee8f570"
     },
     {
       "path": "tests/admin-bootstrap.test.mjs",
@@ -714,8 +714,8 @@
     },
     {
       "path": "tests/admin-donation-dispute-resolution.test.mjs",
-      "size": 6168,
-      "sha256": "c904694dedb05e68adc8fccdad901baf969efa896118731355f4764cae0ddeb9"
+      "size": 8350,
+      "sha256": "bccfa3c02cd382d178de967bd33f3e13f44696b4e5967de53fce6184c68d9532"
     },
     {
       "path": "tests/admin-exchange-dispute-resolution.test.mjs",
@@ -729,8 +729,8 @@
     },
     {
       "path": "tests/admin-free-loan-dispute-resolution.test.mjs",
-      "size": 4886,
-      "sha256": "0b6a686bcec8f891b2f87888947a0c1b3dfe014a760c9eb3c296b10ac541a29b"
+      "size": 5399,
+      "sha256": "9e914a12f2cd894f846382f96aed2e2285983d3b192c9e96470faa35ce176027"
     },
     {
       "path": "tests/admin-free-loan-disputes.test.mjs",
@@ -1034,8 +1034,8 @@
     },
     {
       "path": "tests/postgres-donation-workflow-contract.test.mjs",
-      "size": 3600,
-      "sha256": "6fa7fe26cf142250eff8610d7b1da8a6189f5e244c647752e71b4d64ea606279"
+      "size": 4506,
+      "sha256": "071d88b3603d10bad274a161f1dee018e5c1543fb5034224d16d94bcf84b2504"
     },
     {
       "path": "tests/postgres-exchange-expiry.test.mjs",
