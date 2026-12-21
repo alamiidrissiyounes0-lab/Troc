@@ -539,8 +539,8 @@
     },
     {
       "path": "src/http/app.js",
-      "size": 123733,
-      "sha256": "3132154543778fea9ca08f1e39cfce51f2a6647f5f73b43d93e017ec963db2a5"
+      "size": 79681,
+      "sha256": "a7f5f3571fa7b9c73194a73b11440eafbf4e29af77305fcdd259fcddb1c2c9df"
     },
     {
       "path": "src/repositories/memory-donation-workflow.js",
