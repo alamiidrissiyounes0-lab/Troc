@@ -1282,7 +1282,7 @@ class _HomeScreenState extends State<HomeScreen> {
     final assignments = value['listingAssignments'] is List
         ? (value['listingAssignments'] as List).whereType<Map>().map((item) => Map<String, dynamic>.from(item)).toList()
         : <Map<String, dynamic>>[];
-    if (participants.length < 3 || participants.length > 8) return const SizedBox.shrink();
+    if (participants.length < 3 || participants.length > 4) return const SizedBox.shrink();
     String shortId(String id) => id.length > 8 ? id.substring(0, 8) : id;
     return Card(
       color: Theme.of(context).colorScheme.surfaceContainerHighest,
