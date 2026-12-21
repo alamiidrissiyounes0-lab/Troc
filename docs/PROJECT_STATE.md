@@ -4,6 +4,14 @@ Dernière base de travail : **3.172.0**. Ce document est le point de reprise à 
 
 ## Mise à jour de référence — TROC 3.172.0
 
+## Décision produit — limite des échanges collectifs
+
+- Décision retenue : quatre participants maximum par échange, initiateur inclus. Les échanges directs restent à deux et les échanges circulaires à trois ou quatre.
+- Le moteur métier serveur est plafonné à quatre ; l'interface mobile ne propose que trois ou quatre personnes pour un échange circulaire.
+- La contrainte PostgreSQL existante borne déjà l'ordre des participants à 1–4 ; aucune migration de schéma n'est nécessaire.
+- Un test de non-régression refuse une proposition à cinq participants. Les tests et le manifeste doivent être vérifiés dans le CI avant de considérer l'alignement terminé.
+
+
 - Archive importée dans le dépôt GitHub privé et vérifiée : 236 fichiers du manifeste, aucun écart.
 - Validation de cette archive : 512 tests, 497 réussis, 0 échec, 15 ignorés ; contrôle syntaxique réussi. Les 15 tests ignorés ne prouvent pas une intégration PostgreSQL réelle.
 - Le dépôt contient un workflow CI et un suivi de déploiement (`docs/DEPLOYMENT_STATUS_3_172.md`). Le run #28 a validé Flutter, Docker, la syntaxe et les tests Node, mais a échoué uniquement sur une empreinte de manifeste désormais corrigée ; le workflow doit être relancé pour confirmer le succès global.
