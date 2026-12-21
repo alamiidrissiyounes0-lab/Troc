@@ -26,12 +26,12 @@ test('recipient routing requires each offer owner to be a participant', () => {
   assert.equal(validateExchangeProposal({ initiatorUserId: 'a', participantIds: ['a', 'b'], listings: [{ listingId: 'x', offeredByUserId: 'a' }, { listingId: 'y', offeredByUserId: 'b' }] }).valid, true);
 });
 
-test('circular routing supports up to eight participants and rejects larger groups', () => {
+test('circular routing supports up to four participants and rejects larger groups', () => {
   const participants = Array.from({ length: MAX_EXCHANGE_PARTICIPANTS }, (_, i) => `member-${i}`);
   const listings = participants.map((id, i) => ({ listingId: `listing-${i}`, offeredByUserId: id }));
   const routed = assignExchangeRecipients(participants, listings);
-  assert.equal(routed.length, 8);
-  assert.equal(routed[7].recipientUserId, participants[0]);
-  assert.throws(() => assignExchangeRecipients([...participants, 'member-8'], [...listings, { listingId: 'listing-8', offeredByUserId: 'member-8' }]), { message: 'INVALID_EXCHANGE_ROUTE' });
-  assert.equal(validateExchangeProposal({ initiatorUserId: participants[0], participantIds: [...participants, 'member-8'], listings: [...listings, { listingId: 'listing-8', offeredByUserId: 'member-8' }] }).code, 'INVALID_PARTICIPANTS');
+  assert.equal(routed.length, 4);
+  assert.equal(routed[3].recipientUserId, participants[0]);
+  assert.throws(() => assignExchangeRecipients([...participants, 'member-4'], [...listings, { listingId: 'listing-4', offeredByUserId: 'member-4' }]), { message: 'INVALID_EXCHANGE_ROUTE' });
+  assert.equal(validateExchangeProposal({ initiatorUserId: participants[0], participantIds: [...participants, 'member-4'], listings: [...listings, { listingId: 'listing-4', offeredByUserId: 'member-4' }] }).code, 'INVALID_PARTICIPANTS');
 });
