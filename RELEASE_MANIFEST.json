@@ -193,6 +193,11 @@
       "sha256": "4a278139d0f89ae3372bac36b598a6e63c30a13e2f01effc3d4818445f4af26a"
     },
     {
+      "path": "database/migrations/035_donation_loan_audit_hardening.sql",
+      "size": 2862,
+      "sha256": "047a98830963eef6f5eac2ab6e123b0cf4784b3c33de8fd3e9a9c4c0c3462645"
+    },
+    {
       "path": "database/operations/postgres-runtime-role.sql",
       "size": 3976,
       "sha256": "4757466dbe8363739706bf3f0dac93e4c8ab771b9d04b964935300c3aca28c0a"
