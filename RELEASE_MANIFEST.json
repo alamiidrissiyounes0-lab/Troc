@@ -769,8 +769,8 @@
     },
     {
       "path": "tests/exchange-recipient-routing.test.mjs",
-      "size": 2575,
-      "sha256": "f40ddb13bdead589c7d902780bfacbfab2b6610ef853e7bf06c0361a6005f09f"
+      "size": 2574,
+      "sha256": "2df888c1ff8800ac565d9ec31b74beda1047fc7efe28b32dc01d13a02455b6e1"
     },
     {
       "path": "tests/exchange-reconciliation.test.mjs",
@@ -809,8 +809,8 @@
     },
     {
       "path": "tests/http-circular-exchange-journey.test.mjs",
-      "size": 6676,
-      "sha256": "50efce8c18202a6efafa226c00134e5b50ef542639eded268e9c84d69d68fb71"
+      "size": 6674,
+      "sha256": "75e4b2f7cf47677e36e6228a21450028b69d24664e4212d0a8ed57e27da49881"
     },
     {
       "path": "tests/http-exchange-journey.test.mjs",
@@ -894,8 +894,8 @@
     },
     {
       "path": "tests/mobile-circular-exchange-contract.test.mjs",
-      "size": 1471,
-      "sha256": "09d6660c87d0b662fe886e564a7ca3a1b891727875f86e8d9ee1647c281e83eb"
+      "size": 1457,
+      "sha256": "af930049beb7c6fc3872f679cd21d31e19adb8230d6cfd68a84dab6d5a869884"
     },
     {
       "path": "tests/mobile-circular-exchange-visualization-contract.test.mjs",
