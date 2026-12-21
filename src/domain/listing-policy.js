@@ -2,14 +2,13 @@ const TYPES = new Set(['GOODS', 'SERVICE']);
 const MODES = new Set(['EXCHANGE', 'DONATION', 'LOAN_FOR_SERVICE', 'LOAN_FREE']);
 const STATUSES = new Set(['DRAFT', 'PUBLISHED', 'ARCHIVED']);
 
-export function validateListingInput(input, { allowLegacyLoanForService = false } = {}) {
+export function validateListingInput(input) {
   if (!input || typeof input !== 'object') return { valid: false, code: 'INVALID_INPUT' };
   const { listingType, title, description, category, city, estimatedValue } = input;
   const listingMode = input.listingMode ?? 'EXCHANGE';
   const loanServiceDescription = input.loanServiceDescription;
   if (!TYPES.has(listingType)) return { valid: false, code: 'INVALID_LISTING_TYPE' };
   if (!MODES.has(listingMode)) return { valid: false, code: 'INVALID_LISTING_MODE' };
-  if (listingMode === 'LOAN_FOR_SERVICE' && !allowLegacyLoanForService) return { valid: false, code: 'LOAN_FOR_SERVICE_RETIRED' };
   if (typeof title !== 'string' || title.trim().length < 3 || title.trim().length > 140) return { valid: false, code: 'INVALID_TITLE' };
   if (typeof description !== 'string' || description.trim().length < 10 || description.trim().length > 5000) return { valid: false, code: 'INVALID_DESCRIPTION' };
   if (typeof category !== 'string' || !category.trim() || category.length > 100) return { valid: false, code: 'INVALID_CATEGORY' };
