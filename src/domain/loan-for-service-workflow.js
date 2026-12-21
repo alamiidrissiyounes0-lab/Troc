@@ -47,3 +47,21 @@ export function transitionLoanForService(loan, { actorUserId, action, reason, no
 
 export function isLoanForServiceActive(loan) { return Boolean(loan && ACTIVE.has(loan.state)); }
 export function isLoanForServiceTerminal(loan) { return Boolean(loan && TERMINAL.has(loan.state)); }
+
+
+export function resolveLoanForServiceDispute(loan, { adminUserId, decision, reason, now = new Date() } = {}) {
+  if (!loan || loan.state !== 'DISPUTED') throw new Error('DISPUTE_NOT_OPEN');
+  if (!adminUserId) throw new Error('ADMIN_REQUIRED');
+  if (!['RESUME_WORKFLOW', 'CLOSE_BEFORE_HANDOVER'].includes(decision)) throw new Error('INVALID_DISPUTE_DECISION');
+  const note = typeof reason === 'string' ? reason.trim() : '';
+  if (note.length < 5 || note.length > 500) throw new Error('INVALID_ADMIN_DECISION_REASON');
+  const atMs = Date.parse(now);
+  if (!Number.isFinite(atMs)) throw new Error('INVALID_LOAN_ACTION_DATE');
+  if (decision === 'CLOSE_BEFORE_HANDOVER' && !['REQUESTED', 'ACCEPTED'].includes(loan.disputePreviousState)) throw new Error('ITEM_ALREADY_HANDED_OVER');
+  const next = structuredClone(loan);
+  next.state = decision === 'RESUME_WORKFLOW' ? loan.disputePreviousState : 'CANCELLED';
+  next.disputeReason = null;
+  next.disputePreviousState = null;
+  next.events.push({ type: decision === 'RESUME_WORKFLOW' ? 'LOAN_DISPUTE_RESUMED' : 'LOAN_DISPUTE_CLOSED_BEFORE_HANDOVER', actorUserId: adminUserId, reason: note, at: new Date(atMs).toISOString() });
+  return next;
+}
