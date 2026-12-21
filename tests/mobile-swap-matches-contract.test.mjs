@@ -6,7 +6,8 @@ const api = await readFile(new URL('../mobile/lib/src/api_client.dart', import.m
 const app = await readFile(new URL('../mobile/lib/main.dart', import.meta.url), 'utf8');
 
 test('client mobile expose la recherche authentifiée de correspondances', () => {
-  assert.match(api, /Future<Map<String, dynamic>> swapMatches\(/);
+  assert.match(api, /Future<Map<String, dynamic>> swapMatches\(\{int limit = 30, int maxChainSize = 4\}\)/);
+  assert.match(api, /maxChainSize\.clamp\(3, 4\)/);
   assert.match(api, /\/api\/v1\/swaps\/matches\?/);
   assert.match(api, /authenticated: true/);
 });
