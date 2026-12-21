@@ -424,6 +424,39 @@ export function createHandler({ repository, authService, photoStorage = null, se
         return send(status, { error: code });
       }
     }
+    if (req.method === 'GET' && url.pathname === '/api/v1/admin/loan-for-service-disputes') {
+      const actor=await authService.authenticate(readBearer(req) ?? readCookie(req.headers?.cookie,'troc_session'));
+      if(!actor) return send(401,{error:'AUTHENTICATION_REQUIRED'});
+      if(actor.role!=='ADMIN') return send(403,{error:'ADMIN_REQUIRED'});
+      if(typeof repository.listAdminDisputedLoans!=='function') return send(503,{error:'LOAN_DISPUTE_QUEUE_UNAVAILABLE'});
+      const disputes=await repository.listAdminDisputedLoans({limit:url.searchParams.get('limit')||30,offset:url.searchParams.get('offset')||0});
+      return send(200,{disputes});
+    }
+    const serviceLoanDecisionMatch=url.pathname.match(/^\\/api\\/v1\\/admin\\/loan-for-service-disputes\\/([^/]+)\\/decision$/);
+    if(req.method==='PATCH' && serviceLoanDecisionMatch) {
+      const actor=await authService.authenticate(readBearer(req) ?? readCookie(req.headers?.cookie,'troc_session'));
+      if(!actor) return send(401,{error:'AUTHENTICATION_REQUIRED'});
+      if(actor.role!=='ADMIN') return send(403,{error:'ADMIN_REQUIRED'});
+      let body; try { body=await readJson(req); } catch(error) { return send(error.code==='BODY_TOO_LARGE'?413:400,{error:error.code==='BODY_TOO_LARGE'?'BODY_TOO_LARGE':'INVALID_JSON'}); }
+      if(!body || Object.keys(body).some(key=>!['decision','reason'].includes(key)) || typeof body.reason!=='string' || body.reason.trim().length<5 || body.reason.trim().length>500) return send(400,{error:'INVALID_ADMIN_DECISION'});
+      try {
+        if(typeof repository.resolveAdminLoanDispute!=='function') return send(503,{error:'LOAN_DISPUTE_RESOLUTION_UNAVAILABLE'});
+        const loan=await repository.resolveAdminLoanDispute(decodeURIComponent(serviceLoanDecisionMatch[1]),actor.id,body.decision,body.reason);
+        return send(200,{loan});
+      } catch(error) {
+        const code=error.message||'LOAN_DISPUTE_RESOLUTION_FAILED';
+        const status=code==='LOAN_NOT_FOUND'?404:['DISPUTE_NOT_OPEN','ITEM_ALREADY_HANDED_OVER','LOAN_LISTING_NOT_RELEASABLE'].includes(code)?409:400;
+        return send(status,{error:code});
+      }
+    }
+    if(req.method==='GET' && url.pathname==='/api/v1/admin/loan-for-service-decisions') {
+      const actor=await authService.authenticate(readBearer(req) ?? readCookie(req.headers?.cookie,'troc_session'));
+      if(!actor) return send(401,{error:'AUTHENTICATION_REQUIRED'});
+      if(actor.role!=='ADMIN') return send(403,{error:'ADMIN_REQUIRED'});
+      if(typeof repository.listAdminLoanDecisions!=='function') return send(503,{error:'LOAN_DECISION_JOURNAL_UNAVAILABLE'});
+      const decisions=await repository.listAdminLoanDecisions({limit:url.searchParams.get('limit')||30,offset:url.searchParams.get('offset')||0});
+      return send(200,{decisions});
+    }
     if (req.method === 'GET' && url.pathname === '/api/v1/admin/exchange-disputes') {
       const actor = await authService.authenticate(readBearer(req) ?? readCookie(req.headers?.cookie, 'troc_session'));
       if (!actor) return send(401, { error: 'AUTHENTICATION_REQUIRED' });
