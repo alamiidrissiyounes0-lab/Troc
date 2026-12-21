@@ -362,6 +362,7 @@ export function attachMemoryExchangeWorkflow(repository, seed = {}) {
       const x = exchanges.get(id); if (!x || !x.participantIds.includes(actorUserId)) throw new Error('NOT_A_PARTICIPANT');
       if (!['PROPOSED','NEGOTIATING','ACCEPTED','IN_PROGRESS'].includes(x.state)) throw new Error('EXCHANGE_NOT_CANCELLABLE');
       await assertActiveExchangeParticipants(x.participantIds);
+      if ((x.transfers ?? []).some(transfer => transfer.status !== 'PENDING')) throw new Error('EXCHANGE_CANCELLATION_REQUIRES_TRANSFER_RECONCILIATION');
       x.state = 'CANCELLED';
       releaseClaims(x);
       for (const a of x.listingAssignments) {
