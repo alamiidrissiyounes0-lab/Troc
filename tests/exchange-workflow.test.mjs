@@ -40,6 +40,20 @@ test('all participants must consent before all listings are reserved',async()=>{
   assert.equal((await repo.getWorkflowExchange(x.id)).state,'ACCEPTED');
 });
 
+test('repeating a participant consent is idempotent and does not duplicate audit events',async()=>{
+  const {repo,users,listings}=await setup(3);
+  const x=await repo.createExchange(users[0],{participantIds:users,listings:listings.map((l,i)=>({listingId:l.id,offeredByUserId:users[i]}))});
+  await repo.consentExchange(x.id,users[1],true);
+  const once=await repo.getWorkflowExchange(x.id);
+  const firstCount=once.events.filter(e=>e.type==='PARTICIPANT_CONSENTED' && e.actorId===users[1]).length;
+  await repo.consentExchange(x.id,users[1],true);
+  const twice=await repo.getWorkflowExchange(x.id);
+  const secondCount=twice.events.filter(e=>e.type==='PARTICIPANT_CONSENTED' && e.actorId===users[1]).length;
+  assert.equal(firstCount,1);
+  assert.equal(secondCount,1);
+  assert.equal(twice.consents[users[1]],true);
+});
+
 test('failed final reservation leaves every listing and consent state unchanged',async()=>{
   const {repo,users,listings}=await setup(2);
   const x=await repo.createExchange(users[0],{participantIds:users,listings:listings.map((l,i)=>({listingId:l.id,offeredByUserId:users[i]}))});
