@@ -12,7 +12,7 @@ export function attachMemoryLoanWorkflow(repository) {
     loans.set(loan.id, loan);
     return structuredClone(loan);
   };
-  const adminDecisions = [];
+  const adminDecisions = repository.adminAuditDecisions ??= [];
   repository.listAdminDisputedLoans = async ({ limit = 30, offset = 0 } = {}) => {
     const safeLimit = Math.max(1, Math.min(100, Number.parseInt(limit, 10) || 30));
     const safeOffset = Math.max(0, Number.parseInt(offset, 10) || 0);
@@ -26,13 +26,13 @@ export function attachMemoryLoanWorkflow(repository) {
     const updated=resolveLoanForServiceDispute(current,{adminUserId,decision,reason});
     if(decision==='CLOSE_BEFORE_HANDOVER' && current.disputePreviousState==='ACCEPTED' && !repository.releaseLoanListing?.(current.listingId,current.lenderUserId)) throw new Error('LOAN_LISTING_NOT_RELEASABLE');
     loans.set(id,updated);
-    adminDecisions.push({loanId:id,adminUserId,decision,reason:reason.trim(),previousState:current.disputePreviousState,resultingState:updated.state,createdAt:updated.events.at(-1).at});
+    adminDecisions.push({category:'LOAN_FOR_SERVICE',eventId:id,targetId:id,loanId:id,adminUserId,decision,reason:reason.trim(),previousState:current.disputePreviousState,resultingState:updated.state,createdAt:updated.events.at(-1).at});
     return structuredClone(updated);
   };
   repository.listAdminLoanDecisions = async ({limit=30,offset=0}={}) => {
     const safeLimit=Math.max(1,Math.min(100,Number.parseInt(limit,10)||30));
     const safeOffset=Math.max(0,Number.parseInt(offset,10)||0);
-    return structuredClone(adminDecisions.slice().sort((a,b)=>b.createdAt.localeCompare(a.createdAt)).slice(safeOffset,safeOffset+safeLimit));
+    return structuredClone(adminDecisions.filter(item=>item.category==='LOAN_FOR_SERVICE').slice().sort((a,b)=>b.createdAt.localeCompare(a.createdAt)).slice(safeOffset,safeOffset+safeLimit));
   };
   repository.getLoan = async id => { const loan = loans.get(id); return loan ? structuredClone(loan) : null; };
   repository.listMyLoans = async userId => [...loans.values()].filter(x => x.lenderUserId === userId || x.borrowerUserId === userId).sort((a,b) => b.events[0].at.localeCompare(a.events[0].at)).map(x => structuredClone(x));
