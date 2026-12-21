@@ -82,11 +82,10 @@ REVOKE EXECUTE ON FUNCTION troc_release_terminal_exchange_claims() FROM PUBLIC;
 REVOKE EXECUTE ON FUNCTION troc_revoke_sessions_for_inactive_account() FROM PUBLIC;
 REVOKE EXECUTE ON FUNCTION troc_validate_exchange_listing_assignment() FROM PUBLIC;
 
--- New application tables/sequences created by the migration owner inherit the
--- runtime grants. The migration runner explicitly revokes access to its own
--- troc_schema_migrations table from both troc_app and troc_runtime after creating it.
-ALTER DEFAULT PRIVILEGES FOR ROLE neondb_owner IN SCHEMA public
-  GRANT SELECT, INSERT, UPDATE, DELETE ON TABLES TO troc_app;
+-- Future tables receive no automatic runtime privileges: each migration
+-- must grant only the access required by its application repositories. This
+-- prevents newly created administrative/audit tables from inheriting UPDATE
+-- and DELETE. Sequence access remains available for application inserts.
 ALTER DEFAULT PRIVILEGES FOR ROLE neondb_owner IN SCHEMA public
   GRANT USAGE, SELECT ON SEQUENCES TO troc_app;
 ALTER DEFAULT PRIVILEGES FOR ROLE neondb_owner
