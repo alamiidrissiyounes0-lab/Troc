@@ -8,6 +8,10 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const migrationsDir = resolve(root, 'database/migrations');
 const databaseUrl = process.env.DATABASE_URL;
 if (!databaseUrl) throw new Error('DATABASE_URL_REQUIRED');
+// Production schema changes require a deliberate, separately documented opt-in.
+if (process.env.NODE_ENV === 'production' && process.env.TROC_ALLOW_PRODUCTION_MIGRATIONS !== 'true') {
+  throw new Error('PRODUCTION_MIGRATIONS_REQUIRE_EXPLICIT_APPROVAL_FLAG');
+}
 
 const { Pool } = await import('pg');
 const pool = new Pool({
