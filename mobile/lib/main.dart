@@ -182,7 +182,7 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   void _loadSwapMatches() {
-    setState(() { _swapMatches = widget.api.swapMatches(limit: 30, maxChainSize: 8); });
+    setState(() { _swapMatches = widget.api.swapMatches(limit: 30, maxChainSize: 4); });
   }
 
   Widget _swapMatchResults() => FutureBuilder<Map<String, dynamic>>(
