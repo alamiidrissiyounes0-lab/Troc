@@ -6,6 +6,7 @@ Plateforme de mise en relation pour échanger des biens et services, donner grat
 
 - Base de code de référence : TROC 3.172.0 ; dépôt privé GitHub, branche `main`.
 - Validation de l'archive 3.172.0 : 512 tests, 497 réussis, 0 échec et 15 ignorés ; contrôle syntaxique et manifeste de 236 fichiers validés lors de l'import.
+- Validation CI du commit `d9bf0aa` : 523 tests Node exécutés (508 réussis, 0 échec, 15 ignorés), analyse Flutter et test mobile réussis, manifeste SHA-256 vérifié et image Docker construite.
 - Neon PostgreSQL 18.7 : les 33 migrations (001 à 033) sont présentes dans la base isolée `troc_test` de la branche `troc-schema-test` ; 34 tables et 99 index sont visibles. Cette vérification de schéma ne remplace pas les tests d'intégration métier PostgreSQL.
 - La base de production `neondb` reste sans table TROC : aucune migration de production n'a été lancée.
 - Le workflow CI exécute les tests Node, le contrôle syntaxique, le manifeste, le build Docker, l'analyse Flutter et les tests Flutter. Vérifier le résultat du dernier run dans GitHub Actions avant de considérer ces contrôles comme réussis.
@@ -26,7 +27,7 @@ Sans `DATABASE_URL`, le serveur utilise un dépôt mémoire de développement. A
 ## Nouveautés conservées
 - Expiration déclenchée pendant un consentement : libération des annonces réservées et suppression des lignes de réservation dans la même transaction.
 - Vérification de l’appartenance à l’échange avant qu’un participant puisse déclencher ou être enregistré comme acteur de l’expiration.
-- Parcours d’échange direct à 2 et circulaire de 3 à 8 participants côté moteur et interface Flutter (création et affichage).
+- Parcours d’échange direct à 2 et circulaire à 3 ou 4 participants au maximum, initiateur inclus ; limite appliquée côté serveur, web et mobile.
 - Consentements individuels, réservations en bloc et confirmations individuelles.
 - Négociation versionnée et historique immuable des conditions.
 - Expiration après 72 heures, worker périodique et outbox SQL durable.
@@ -41,7 +42,7 @@ Sans `DATABASE_URL`, le serveur utilise un dépôt mémoire de développement. A
 Voir `docs/EXCHANGE_NEGOTIATION.md`, `docs/EXPIRY_AND_NOTIFICATIONS.md` et `docs/VALIDATION_LEDGER.md`.
 
 ## État
-Il s’agit d’un noyau technique en cours de construction, pas d’une application prête à publier. Le moteur serveur construit des chaînes circulaires de 3 à 8 participants ; la limite de création Flutter doit être vérifiée séparément. Les deux modalités de prêt — contre service et gratuit avec restitution — disposent de workflows distincts côté serveur et de parcours Web/Flutter ; la version 3.128.0 ajoute le parcours mobile Android (publication, demande, suivi et restitution). Le build Android réel reste à valider avec Flutter. La direction artistique marocaine contemporaine sans zellige ni motifs traditionnels est documentée et un premier thème Flutter sobre a été appliqué en 3.124.0. La suite automatisée comporte des tests unitaires et de contrats ; 12 tests d’intégration PostgreSQL sont ignorés lorsqu’aucune base dédiée n’est configurée. Une validation PostgreSQL réelle, les tests de navigateur et sur appareils, les tests PostgreSQL réels, l’écran mobile DONATION, les notifications propres aux prêts et aux dons, les notifications push, les builds natifs, l’audit de sécurité et la conformité avant lancement restent à réaliser.
+Il s’agit d’un noyau technique en cours de construction, pas d’une application prête à publier. Les échanges directs sont limités à 2 participants et les chaînes circulaires à 3 ou 4 participants au maximum, initiateur inclus ; cette limite est appliquée côté serveur, web et mobile. Les deux modalités de prêt — contre service et gratuit avec restitution — disposent de workflows distincts côté serveur et de parcours Web/Flutter ; la version 3.128.0 ajoute le parcours mobile Android (publication, demande, suivi et restitution). Le build Android réel reste à valider avec Flutter. La direction artistique marocaine contemporaine sans zellige ni motifs traditionnels est documentée et un premier thème Flutter sobre a été appliqué en 3.124.0. La suite automatisée comporte des tests unitaires et de contrats ; 12 tests d’intégration PostgreSQL sont ignorés lorsqu’aucune base dédiée n’est configurée. Une validation PostgreSQL réelle, les tests de navigateur et sur appareils, les tests PostgreSQL réels, l’écran mobile DONATION, les notifications propres aux prêts et aux dons, les notifications push, les builds natifs, l’audit de sécurité et la conformité avant lancement restent à réaliser.
 
 ## Version 3.1 — fiabilité de l'outbox
 
