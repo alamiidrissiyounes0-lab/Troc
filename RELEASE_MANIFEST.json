@@ -1,0 +1,1186 @@
+{
+  "format": 1,
+  "algorithm": "sha256",
+  "files": [
+    {
+      "path": ".dockerignore",
+      "size": 112,
+      "sha256": "103a44ef3a4c3690a134e808960c150be894e0e9b83860a5bd6191091c24324d"
+    },
+    {
+      "path": ".gitignore",
+      "size": 319,
+      "sha256": "62b696eb6f8b2b38509f16ecf5728d58384b836a689519f901c8fe2349c67fe4"
+    },
+    {
+      "path": "database/migrations/001_core_schema.sql",
+      "size": 4592,
+      "sha256": "07febf12f19efcdb6c55d6153ba5bc18ab3c61644f090311b1c7433c2d12a3c4"
+    },
+    {
+      "path": "database/migrations/002_atomic_listing_reservation.sql",
+      "size": 1916,
+      "sha256": "8d684f02a89b61185cd1962d7d85a3f27a7e3f28476a2d24552fbbbe5d2e511e"
+    },
+    {
+      "path": "database/migrations/003_listing_profile_constraints.sql",
+      "size": 556,
+      "sha256": "79cbf8bcf3a2228c8b6c71dbef9479faffa42cca1e1aaaa5e5ce27455fa7dd45"
+    },
+    {
+      "path": "database/migrations/004_auth_sessions.sql",
+      "size": 604,
+      "sha256": "5d65f465e7e58b3dea399f62c3c6c515218a20da2a0cb758e61b125adbf18b50"
+    },
+    {
+      "path": "database/migrations/005_exchange_workflow_guards.sql",
+      "size": 1254,
+      "sha256": "6c3ba40fee7124b9aa75c173e70f490e963d8170cb9bff5f316792ae563705f3"
+    },
+    {
+      "path": "database/migrations/006_exchange_negotiation.sql",
+      "size": 820,
+      "sha256": "c94c134827b0741a2aadc7c843f417ee35b9ee5af4bbf671ffa4aa267ab8dce5"
+    },
+    {
+      "path": "database/migrations/007_expiry_and_notification_outbox.sql",
+      "size": 1473,
+      "sha256": "b0b5f830a1842f85b0f02ce1a946e3e785c4701b81e6863ffc695767431cec89"
+    },
+    {
+      "path": "database/migrations/008_notification_outbox_leases.sql",
+      "size": 445,
+      "sha256": "ccb2a232623df4f60fb8390e8a1dc787577ff57b06451cc920391e53e14b1cbc"
+    },
+    {
+      "path": "database/migrations/009_active_listing_claims.sql",
+      "size": 2240,
+      "sha256": "f7f8e2bd41634c2b10156be4e3af25ed2f53430a6484afb01cfc2b8caec7407f"
+    },
+    {
+      "path": "database/migrations/010_account_ownership_and_session_revocation.sql",
+      "size": 1841,
+      "sha256": "b3e0702f6621425ecf70893a42d1a1f5a51a965d089a488bab1e84b9fc7f3f1c"
+    },
+    {
+      "path": "database/migrations/011_listing_photo_metadata.sql",
+      "size": 866,
+      "sha256": "983222fd7362fc5529342d89400d07033a8e8b7557ac3912b88b94e196df7ea7"
+    },
+    {
+      "path": "database/migrations/012_listing_photo_position_unique.sql",
+      "size": 697,
+      "sha256": "b6cb7e0bf04e1189c80f12e63f9688699f10b8cf2524bd7ed7ee909d9f99fcab"
+    },
+    {
+      "path": "database/migrations/013_photo_moderation_admin.sql",
+      "size": 795,
+      "sha256": "b86308d4df2ee55f8f2cabb12045c72ec352b0c67033a0ae498646f705bb7c50"
+    },
+    {
+      "path": "database/migrations/014_community_safety.sql",
+      "size": 2494,
+      "sha256": "ac118b1ae71b3904929a9a09fcd0896df76aab75f924b9cc2da872a9072d6c30"
+    },
+    {
+      "path": "database/migrations/015_exchange_messaging.sql",
+      "size": 665,
+      "sha256": "f59948a58296f06883258dad34422bd5d5cdd7ff605fae04084868157cd3d150"
+    },
+    {
+      "path": "database/migrations/016_exchange_message_reads.sql",
+      "size": 849,
+      "sha256": "344b8fdd90d891e85c5585717e2e64daef721946e7fd55888b33874a93e158c2"
+    },
+    {
+      "path": "database/migrations/017_admin_role_audit.sql",
+      "size": 612,
+      "sha256": "335e06c6eac1468a68577ea8463c7a63913bd34ac3efb3d47261a419f5a86126"
+    },
+    {
+      "path": "database/migrations/018_admin_account_audit.sql",
+      "size": 613,
+      "sha256": "11f3ad702d62516bc0f8c74bd6b6161e4979fdf4593d5d0dbe1db84c34340b03"
+    },
+    {
+      "path": "database/migrations/019_notification_preferences.sql",
+      "size": 811,
+      "sha256": "950e63cac93b1f8966ddc58a8bc91c7716d138b4b7454e8851262f6d0b244d11"
+    },
+    {
+      "path": "database/migrations/020_notification_inbox.sql",
+      "size": 1135,
+      "sha256": "a566f91d6d745df8b222b054652bc486d1f1343ccade1aca1aeeee8c4cc4cf3e"
+    },
+    {
+      "path": "database/migrations/021_collective_exchange_readiness.sql",
+      "size": 287,
+      "sha256": "6a6663f19a43f7e499da1513a9395060c65eb7c418dd23b252bb8c01cfc88283"
+    },
+    {
+      "path": "database/migrations/022_explicit_exchange_recipients.sql",
+      "size": 1385,
+      "sha256": "3493c210f05a848a5f32a2041d3e95e8adc56815899cfc33f0a60e82f3bfa37a"
+    },
+    {
+      "path": "database/migrations/023_exchange_transfer_confirmations.sql",
+      "size": 1644,
+      "sha256": "e3098cea88a6401f2347010977884cb279ecd45c9d39cb4804d8b893db572366"
+    },
+    {
+      "path": "database/migrations/024_listing_modes.sql",
+      "size": 982,
+      "sha256": "5f0929a84cf24826db0fb4000573e4962641e15f91b8cd1055ad87dec533b033"
+    },
+    {
+      "path": "database/migrations/025_loan_for_service.sql",
+      "size": 2011,
+      "sha256": "185fe3fc5fd5f75148e9370d7769e69baae282fd8bc6a7e37ea517b1838c438d"
+    },
+    {
+      "path": "database/migrations/026_donations.sql",
+      "size": 1200,
+      "sha256": "5aaee14822b0cc30ce073fd493b2b118198138dc4a627e2f526ef3600346e3a4"
+    },
+    {
+      "path": "database/migrations/027_donation_dispute_resolution.sql",
+      "size": 454,
+      "sha256": "4e47ab5a6ec7ad586303409565a57903fd28b554c71bfa3c0f8866a56e271c6a"
+    },
+    {
+      "path": "database/migrations/028_loan_dispute_context.sql",
+      "size": 441,
+      "sha256": "b12412894c7c89edcae4425b1b3202af64d479839b7993cb0f57f95e815c9873"
+    },
+    {
+      "path": "database/migrations/029_free_loan.sql",
+      "size": 2328,
+      "sha256": "ebeeccb8b612807c9e32c22eca18f7ea934e0c20fdf6fd3180dcfd3520bf09c8"
+    },
+    {
+      "path": "database/migrations/030_admin_free_loan_decisions.sql",
+      "size": 822,
+      "sha256": "b37a6bcd740913a064324980ec28580710996a82540c0d83ffcc2a4ffffe9362"
+    },
+    {
+      "path": "database/migrations/031_admin_decision_journal_filters.sql",
+      "size": 354,
+      "sha256": "ee5c2cf69b7a92514b52488d556a5c61ad8253c25a078d257a0615fb094b37ab"
+    },
+    {
+      "path": "database/migrations/032_unified_admin_audit_journal.sql",
+      "size": 1427,
+      "sha256": "4aa103543461e826d4d845266d078cedfc8909ea18e120394bba09b7edf2bdc7"
+    },
+    {
+      "path": "database/migrations/033_swap_member_feedback.sql",
+      "size": 582,
+      "sha256": "d705f6775a069d9137ff1ec448f12421d834234fc1a4a12fa98716ad6650d7cf"
+    },
+    {
+      "path": "database/operations/postgres-runtime-role.sql",
+      "size": 3976,
+      "sha256": "4757466dbe8363739706bf3f0dac93e4c8ab771b9d04b964935300c3aca28c0a"
+    },
+    {
+      "path": "docker-compose.yml",
+      "size": 610,
+      "sha256": "af6595e3360d2af43557487cc4857ec2c796b5021ab9351e14ed9dc20e71e969"
+    },
+    {
+      "path": "Dockerfile",
+      "size": 638,
+      "sha256": "714016b6d763f7e649f246fe06ac157bb3ff5c4cd860aa22bdbae62aa83a14e4"
+    },
+    {
+      "path": "docs/ACTIVE_LISTING_CLAIMS.md",
+      "size": 1654,
+      "sha256": "0d5ec40666470e84cc59a855bc08680b88a1b198e25ff5942df93cd823b7c3b8"
+    },
+    {
+      "path": "docs/AUTHENTICATION.md",
+      "size": 2559,
+      "sha256": "736a1d18db5d41eb1ae8a07be0bd0955258b8bf63a62802d6d39e247d7a3eb12"
+    },
+    {
+      "path": "docs/CONTINUITY_2026-12-20.md",
+      "size": 5104,
+      "sha256": "2360d5b5a60fe1f2647aff5364a5ce2676e19a4d78eb515734e8d69c9cb3ead3"
+    },
+    {
+      "path": "docs/DATA_MODEL.md",
+      "size": 1729,
+      "sha256": "99b76cce87385ff8303758e637ae0558b8b80d42b4b2eba5fe7de3eb959e28cb"
+    },
+    {
+      "path": "docs/DATABASE_OPERATIONS.md",
+      "size": 2900,
+      "sha256": "714d13155dc362cc88bb3a4f34967a2877a1b6d9a3d7a058842be308b9afa303"
+    },
+    {
+      "path": "docs/EXCHANGE_NEGOTIATION.md",
+      "size": 2064,
+      "sha256": "bfdc78482ef3d813407a8d365536c87dd21983b1895de2c0166e2e04c3b153a4"
+    },
+    {
+      "path": "docs/EXCHANGE_WORKFLOW.md",
+      "size": 1706,
+      "sha256": "6cd2e7d030b10b0614b1dc6647de0724638d730a82fbbe67c105ef9663519448"
+    },
+    {
+      "path": "docs/EXPIRY_AND_NOTIFICATIONS.md",
+      "size": 2103,
+      "sha256": "1fb7c3d5493f7a6a01ee8c0ca79a0d9145865975bca48867d3f4622619d30176"
+    },
+    {
+      "path": "docs/FREE_LOAN_DECISION.md",
+      "size": 1951,
+      "sha256": "2efe74edf4be0aaeb307200573e4dc91a4b70f99dc9b882b41ecb1099716ecda"
+    },
+    {
+      "path": "docs/FREE_LOAN_IMPLEMENTATION_3_125.md",
+      "size": 1550,
+      "sha256": "6c21cb4ca971b671b6ad196d46a89456ed8afd140362b0efc643a5503694c99c"
+    },
+    {
+      "path": "docs/INTEGRATION_AUDIT_3_7.md",
+      "size": 2114,
+      "sha256": "9e1dd6a79494e016643c51c323f2fafa69011d20035d1704c90b9f1e10d34def"
+    },
+    {
+      "path": "docs/INTEGRATION_PLAN.md",
+      "size": 3067,
+      "sha256": "3e0e0553de3f3c9b3bc66321221e878eb7ddb2c279d5e0a25e391ae64520922f"
+    },
+    {
+      "path": "docs/LISTINGS_AND_PROFILES.md",
+      "size": 1536,
+      "sha256": "dd3e22a82ead33bfb106dba1ba4d6524872dda6105e290fadbdb35035e0d0e45"
+    },
+    {
+      "path": "docs/LOAN_FOR_SERVICE_WORKFLOW.md",
+      "size": 2115,
+      "sha256": "3491a738b65278084455578ba264c8ad89883618266bd7ce87fccfff1b75b818"
+    },
+    {
+      "path": "docs/MOBILE_FOUNDATION_3_66.md",
+      "size": 1638,
+      "sha256": "32b76aa79f586a6f45e66af92c6530d2e773761649df0ee1b7ec23036de04d2c"
+    },
+    {
+      "path": "docs/MODE_WORKFLOWS_NEXT.md",
+      "size": 4187,
+      "sha256": "2973e676c76bee29ed1107ee24368979272f8e035c2410020d95bd07e3ec4f13"
+    },
+    {
+      "path": "docs/MOROCCAN_DESIGN_DIRECTION.md",
+      "size": 1801,
+      "sha256": "fef3b7d77758cff4b692e4e061d4475c1c12b7f8320fc8c04dce7610740e38e7"
+    },
+    {
+      "path": "docs/NOTIFICATION_OUTBOX_LEASES.md",
+      "size": 1036,
+      "sha256": "7e18a7eb81a6c1b936be4d30a64ba21812adc632ea24d8a82f53d117ae05f64d"
+    },
+    {
+      "path": "docs/OPERATIONS_DISPUTES_AND_RELEASE.md",
+      "size": 4018,
+      "sha256": "f86b46b82480b91ac17d16c93ef39e4ee86093e2034b03a19a282829f32d3d19"
+    },
+    {
+      "path": "docs/PILOT_LAUNCH_CHECKLIST.md",
+      "size": 7281,
+      "sha256": "4d1976b667eb5c950cff6c46732f7aa9848f3e1e035a2970bfd9950ba69ef5af"
+    },
+    {
+      "path": "docs/PILOT_PREFLIGHT.md",
+      "size": 1330,
+      "sha256": "88754f7e9855c24b7dc807df37282ec0e8c395567df48960f4573d5d70144793"
+    },
+    {
+      "path": "docs/POSTGRES_ADAPTER.md",
+      "size": 1282,
+      "sha256": "fb95e3aca6b6c5e9c1596ff54000986d404f16368927e47a7c644e3ca808bc80"
+    },
+    {
+      "path": "docs/POSTGRESQL_RUNTIME_ACCESS.md",
+      "size": 3923,
+      "sha256": "da0f45587893d8819566b383989a1e41c0356cd0ea230a1215d6022d971a4090"
+    },
+    {
+      "path": "docs/POSTGRESQL_VALIDATION_RUNBOOK.md",
+      "size": 6435,
+      "sha256": "2daeba63eef79009f793afc73220c1c3b6ad84641726d5f680a7d1c091d47812"
+    },
+    {
+      "path": "docs/PRODUCT_MODES.md",
+      "size": 3443,
+      "sha256": "2aa0e95c4613eef66f460f5e1d1aaa7ba3f2f957d547ccedbf003b7f2dc73ec2"
+    },
+    {
+      "path": "docs/PROJECT_CONTINUITY.md",
+      "size": 74521,
+      "sha256": "cc52a57a5ae2a03e766206c7ea38ca62b25d190457009e1145695af44873c636"
+    },
+    {
+      "path": "docs/PROJECT_STATE.md",
+      "size": 144221,
+      "sha256": "a0421c4512bdbaf8ed25e783714466ec2c5e84502298abfca0f54b9cdfe10b2c"
+    },
+    {
+      "path": "docs/VALIDATION_LEDGER.md",
+      "size": 115410,
+      "sha256": "d02f8f5a7b0febef9ad0bd29bf26cb7b48ac0ee3a4b6691e2802c7f77ffd0a32"
+    },
+    {
+      "path": "docs/WEB_CLIENT_3_22.md",
+      "size": 2312,
+      "sha256": "d9a8d9078752d568e2bcd26bdccbcccb267284496cb3dbd4837ed51f5cae2454"
+    },
+    {
+      "path": "mobile/analysis_options.yaml",
+      "size": 119,
+      "sha256": "160e3a51a05d2670a371de8b6a35b6eed716ac1ff6a27ff7c602ec9cda98d114"
+    },
+    {
+      "path": "mobile/lib/main.dart",
+      "size": 109849,
+      "sha256": "a13103ae93d9230fce5608c5c779ebb8d64e4808e5183afe2e53f6ea346a8a86"
+    },
+    {
+      "path": "mobile/lib/src/api_client.dart",
+      "size": 20428,
+      "sha256": "33a03c42ab8f62e36765d8270d24a4b19f6a3d8260acf0831223a16368069b71"
+    },
+    {
+      "path": "mobile/pubspec.yaml",
+      "size": 398,
+      "sha256": "de85cba7e3db8e68a81dbccc329e71941d12c5482b0e31a1fe74d8579ec7284c"
+    },
+    {
+      "path": "mobile/test/app_smoke_test.dart",
+      "size": 381,
+      "sha256": "51701c94526b6c2dbb38b7391a5395ff3da911fb6d00778aeae6d2efe5859352"
+    },
+    {
+      "path": "package.json",
+      "size": 11411,
+      "sha256": "7f9c5bff377cb545f8cff75294bb258e3b8751c9478e9af7e9fcf99a5cddf375"
+    },
+    {
+      "path": "README.md",
+      "size": 63681,
+      "sha256": "34c0d10dd16886a73c993352b6dbcf9583248dee086f2b192d8dda9243c646a6"
+    },
+    {
+      "path": "scripts/backup.sh",
+      "size": 432,
+      "sha256": "720f3c5648193d5ff3006b63458ced3fb8ee7539a6ad55fa0c1ac907b165b008"
+    },
+    {
+      "path": "scripts/bootstrap-first-admin.js",
+      "size": 809,
+      "sha256": "4a50e9c4cc6da111bd4148ad9373dc766f48e6eef47950f201a3703ae94c262e"
+    },
+    {
+      "path": "scripts/migrate.js",
+      "size": 3283,
+      "sha256": "7cd43a6ddd02fd58daf300274c0405cab59d358de84fa9366d9618e5b4454bdc"
+    },
+    {
+      "path": "scripts/migration-plan.js",
+      "size": 2657,
+      "sha256": "8a870440b4f2d51e8d5e35f56fcbae75a7f5e91835be886366d87e11889fef5f"
+    },
+    {
+      "path": "scripts/migration-status.js",
+      "size": 2304,
+      "sha256": "f75f2716dc2db442c06c039256184ba2b464e378805b4e81717439194f1633c8"
+    },
+    {
+      "path": "scripts/pilot-preflight.js",
+      "size": 1398,
+      "sha256": "e7f8a2699b3c1a2a1290f2d1fc399ea672980fbf2a502c708487a65024265660"
+    },
+    {
+      "path": "scripts/postgres-integration.js",
+      "size": 2151,
+      "sha256": "034573e43a9d5eb77debd2b68eb92c1f940139b8b23cfbab906a2c2b3dcd84e7"
+    },
+    {
+      "path": "scripts/postgres-preflight.js",
+      "size": 1812,
+      "sha256": "79e3a36c68153a75fa51f94ac292bb1f5ab690c505c48ed68ac9be1fd55c54da"
+    },
+    {
+      "path": "scripts/release-manifest.js",
+      "size": 3277,
+      "sha256": "d617b805fae63840e1c1d55a816cd36843863e0642a23e9b5f9014945fb19d0d"
+    },
+    {
+      "path": "scripts/restore.sh",
+      "size": 563,
+      "sha256": "cd493b02fdce219a0a0157175f2e0b95bcb13c2f162a16f3b306503942f6984a"
+    },
+    {
+      "path": "src/db/migration-plan.js",
+      "size": 854,
+      "sha256": "1bdd9e865f6a59e8c283b71dafcd7b9f83569873123a8dd28b45e6e1188bc672"
+    },
+    {
+      "path": "src/db/migration-status.js",
+      "size": 834,
+      "sha256": "b2851333b5a0faa43133ac5a3ccfb92eae13267de9617bac8b69ec9987530202"
+    },
+    {
+      "path": "src/db/postgres-preflight.js",
+      "size": 1717,
+      "sha256": "0bfce8b1a1fe607cd6a0311e601fd93ba7a3484d738b6d52a48da3d974ec9d8d"
+    },
+    {
+      "path": "src/db/run-child-process.js",
+      "size": 912,
+      "sha256": "e9c9566ed55456dba04a0ab90d9ff804621245c04bffd3101ceab96a00fea05d"
+    },
+    {
+      "path": "src/db/strip-migration-wrappers.js",
+      "size": 329,
+      "sha256": "40ed4ac2a59af478bd2ecfa9448b672e0505cb90d1d21cb1584db3073862dcf3"
+    },
+    {
+      "path": "src/deployment/persistence-mode.js",
+      "size": 557,
+      "sha256": "392cd6e61097a79e0d68d716256f3cbae9728adb8bab3a377c1658b836aa13fb"
+    },
+    {
+      "path": "src/deployment/pilot-preflight.js",
+      "size": 1167,
+      "sha256": "2f8419d0b404cc33c5f812e6497c55a11a72e44519dd4f42e7dd808f0853a637"
+    },
+    {
+      "path": "src/domain/donation-workflow.js",
+      "size": 2384,
+      "sha256": "616b4575702db33934b9a934e353b4e169a3c242476483abd3981c1008c8540a"
+    },
+    {
+      "path": "src/domain/exchange-policy.js",
+      "size": 1610,
+      "sha256": "206b5bf3d698e0e745cbdc48d6dfc575d0d2929e73f68b329037942659b547ce"
+    },
+    {
+      "path": "src/domain/exchange-reconciliation.js",
+      "size": 1843,
+      "sha256": "4b645a0459c45a6ee4a43c6924e97ac72b932246c8fe97c9fd44d5d8517becb7"
+    },
+    {
+      "path": "src/domain/exchange-workflow.js",
+      "size": 3336,
+      "sha256": "2c836c3dd7921a9471cd545f7461ad6a0e1d6fcd1baac2c57f1ec2a314a117d9"
+    },
+    {
+      "path": "src/domain/free-loan-workflow.js",
+      "size": 4576,
+      "sha256": "3842dfdfaa20d706d1ee35c0755155f01155eb7ccf2ac529bac79d945c05f564"
+    },
+    {
+      "path": "src/domain/listing-photo-policy.js",
+      "size": 969,
+      "sha256": "5ea864a81a4605a06f02d6650f4a7fc9b5cc9f384f73050de11632ba718fd3a3"
+    },
+    {
+      "path": "src/domain/listing-policy.js",
+      "size": 2789,
+      "sha256": "4c421aefa4476e1071d3ccd7b9dc81f816fc20640f2e661a9284d1182b047e64"
+    },
+    {
+      "path": "src/domain/loan-for-service-workflow.js",
+      "size": 4350,
+      "sha256": "20c801eab4cf57d2340164726a183115b218c7d55183630e70e6992f9cc0b227"
+    },
+    {
+      "path": "src/domain/swap-diversity.js",
+      "size": 2608,
+      "sha256": "8d6f0562bf437cd2e9d5311830cb5623b981f70085cd7229143afd2c37025015"
+    },
+    {
+      "path": "src/domain/swap-feedback-ranking.js",
+      "size": 1044,
+      "sha256": "50117d6f6f29563edbf6dd41f8232b046930618a4ba3fd8e8c3394d4ce8b5d4f"
+    },
+    {
+      "path": "src/domain/swap-matching.js",
+      "size": 10145,
+      "sha256": "83dae52b1b15a71329099309f1b64332691e4afa3dbd553e83adff1aaa9f85d2"
+    },
+    {
+      "path": "src/http/app.js",
+      "size": 76609,
+      "sha256": "c3499c5a4427f5bef7eb76968c08ca563ac448698a05b295a46f746db5386794"
+    },
+    {
+      "path": "src/repositories/memory-donation-workflow.js",
+      "size": 3606,
+      "sha256": "a7af0fb0152a0d49fa61276cb4b711251a3f108c14a997f78be235c5d8ddef79"
+    },
+    {
+      "path": "src/repositories/memory-exchange-messaging.js",
+      "size": 6272,
+      "sha256": "93030cb5c72ca6472cf25cd7d8b5770276f7e69ca352ce2dbea7a58b60a81538"
+    },
+    {
+      "path": "src/repositories/memory-exchange-workflow.js",
+      "size": 24553,
+      "sha256": "df81d0bcbe82997263ae509a0281604ff477ed8e322577ea915f4be681af5b7e"
+    },
+    {
+      "path": "src/repositories/memory-free-loan-workflow.js",
+      "size": 5223,
+      "sha256": "6599dfd40ac7f23633878d709e98871887c0219f26a4834832dd320e7e247e06"
+    },
+    {
+      "path": "src/repositories/memory-loan-workflow.js",
+      "size": 2008,
+      "sha256": "cb2b35840d2aa05e9a5e77bbe0b473425c4087f08e526959ea9b156adcfb0991"
+    },
+    {
+      "path": "src/repositories/memory-repository.js",
+      "size": 25424,
+      "sha256": "6db21a1519a6360cfd1b08605bc69e084c79ed512bec3cd15c4ea0370962f335"
+    },
+    {
+      "path": "src/repositories/postgres-auth-repository.js",
+      "size": 5426,
+      "sha256": "433b004379d9780558342738cc58a54cc073a388501fd4861395b61396a6b326"
+    },
+    {
+      "path": "src/repositories/postgres-community-repository.js",
+      "size": 6440,
+      "sha256": "6afd6e0ad0be38d59b4a65b36fc41b28f65aeef3b4cc818a3d74c1f12c1a208d"
+    },
+    {
+      "path": "src/repositories/postgres-donation-workflow.js",
+      "size": 6987,
+      "sha256": "38d00bbb12e336a7d722363aacb3decbc6ff1874d8e68685366a5f89e5d7f20d"
+    },
+    {
+      "path": "src/repositories/postgres-exchange-maintenance.js",
+      "size": 7255,
+      "sha256": "b2420632ca8d1a571b56b5c569fb60af9553b3fde53003088fdebf67cb27024e"
+    },
+    {
+      "path": "src/repositories/postgres-exchange-messaging.js",
+      "size": 9024,
+      "sha256": "c213b60832bd66d2b9c0b9faa0ad58cbc633a79c85e1e099956e4d7cfd07f088"
+    },
+    {
+      "path": "src/repositories/postgres-exchange-workflow.js",
+      "size": 40770,
+      "sha256": "394e31f2dea083e4211ac5dc7b93971f7c6a27cc46cfabe97691ef2ea2e0775b"
+    },
+    {
+      "path": "src/repositories/postgres-free-loan-workflow.js",
+      "size": 12936,
+      "sha256": "09125be238be041e3b7adfd94a27b44d76bb60e8a9c6588b425f9217b77eaf13"
+    },
+    {
+      "path": "src/repositories/postgres-listing-repository.js",
+      "size": 16546,
+      "sha256": "80f4518a49aaee8f7abddcd48de7331352eab5f4347deb4be23275c8926d7b34"
+    },
+    {
+      "path": "src/repositories/postgres-loan-workflow.js",
+      "size": 7022,
+      "sha256": "969ee6c3b997e7499095c1696deb71801193fe7ecdac8588aaba741509eb5a43"
+    },
+    {
+      "path": "src/repositories/postgres-notification-inbox.js",
+      "size": 2457,
+      "sha256": "cdc5a0739b4ed31ceab3cb7c0fc5a8ed1deec5c5426e8247bff0e678ee6c03cc"
+    },
+    {
+      "path": "src/repositories/postgres-repository.js",
+      "size": 3002,
+      "sha256": "787f4fb844a6786543889b06829f30bdc5c099cc092ce253e1c7bd8672268957"
+    },
+    {
+      "path": "src/repositories/postgres-swap-feedback.js",
+      "size": 1639,
+      "sha256": "73fac606f0d3139f3ba1fe27dd322c528a1225326484fd3b34d53d32204e7fed"
+    },
+    {
+      "path": "src/security/admin-bootstrap.js",
+      "size": 1835,
+      "sha256": "c935532a73615b0538be67dc5e46e459f14db9a10776d68adcfedc9b41332d82"
+    },
+    {
+      "path": "src/security/auth-service.js",
+      "size": 5731,
+      "sha256": "08a0b7bfc7aa1a9d203a631877631ea3afce462348713a013a0d8616ca79586e"
+    },
+    {
+      "path": "src/security/credentials.js",
+      "size": 2433,
+      "sha256": "715236a71f2ca63ec552a25fd41145e99e39effab3b4cd9bf2d53f41272b6c29"
+    },
+    {
+      "path": "src/security/login-rate-limiter.js",
+      "size": 1690,
+      "sha256": "591348fad6fa8ae714e9a26436e6e2778691fb85495a45ef56962439cd7be583"
+    },
+    {
+      "path": "src/server.js",
+      "size": 5845,
+      "sha256": "04afa8d366171191686f98a2ab7341ebd5fc996993b30a8018471b1d7f2b8025"
+    },
+    {
+      "path": "src/services/http-notification-provider.js",
+      "size": 1699,
+      "sha256": "2cfb13867eae27a3880e8478b136498de66b21cef1aff3a0c10010d8822a1cde"
+    },
+    {
+      "path": "src/services/maintenance-worker.js",
+      "size": 674,
+      "sha256": "e3029260a88667f537effe53b4ac8ae7ef415973dd69f58805b927a09e9a5708"
+    },
+    {
+      "path": "src/services/notification-delivery-worker.js",
+      "size": 3960,
+      "sha256": "ac9a58dffe0205947c5c3d597c39e275f6b327ef7ea90d7c8ae043c71ed1d7c3"
+    },
+    {
+      "path": "src/services/private-photo-storage.js",
+      "size": 2572,
+      "sha256": "94cdfee5373131b716d4019c7d840e23e92ed6be61d018243561e8652f307724"
+    },
+    {
+      "path": "src/services/semantic-matching-provider.js",
+      "size": 19279,
+      "sha256": "f23a06b9cbabfb14040d110e3bff1806f71978801543c513801c8412935531a0"
+    },
+    {
+      "path": "tests/account-ownership-security.test.mjs",
+      "size": 1268,
+      "sha256": "b813deb63db4ba1b8a8fc336e853f864947b2203f306f5216df8f2ee818a667c"
+    },
+    {
+      "path": "tests/active-listing-claims-schema.test.mjs",
+      "size": 1267,
+      "sha256": "6e4400ba5c824f854fd0a70c2d75e59dd6e2fbc50f6c740d572ede62d8c3ec23"
+    },
+    {
+      "path": "tests/admin-account-status.test.mjs",
+      "size": 2987,
+      "sha256": "2f8c7f377c4a9c32ced276ffebdcb6d10ebb86fc4706a873e10b835c64bf6dda"
+    },
+    {
+      "path": "tests/admin-audit-journal.test.mjs",
+      "size": 2172,
+      "sha256": "7ca40b632cdfc923096cc0e03ab0bad60cdb1c3425ea53dbaff7b59991ad941e"
+    },
+    {
+      "path": "tests/admin-bootstrap.test.mjs",
+      "size": 2676,
+      "sha256": "317d3968f9c51b30a4495be04de14c93f00ba8a6888bc2eb90f00e46dd07bcdc"
+    },
+    {
+      "path": "tests/admin-donation-dispute-resolution.test.mjs",
+      "size": 6168,
+      "sha256": "c904694dedb05e68adc8fccdad901baf969efa896118731355f4764cae0ddeb9"
+    },
+    {
+      "path": "tests/admin-exchange-dispute-resolution.test.mjs",
+      "size": 5751,
+      "sha256": "44420f2057c956424b2bef4f3159c2431996cfaa60f47309c668333b14f87476"
+    },
+    {
+      "path": "tests/admin-exchange-disputes.test.mjs",
+      "size": 2812,
+      "sha256": "61b7bf885a71a32e6e7d4a109fc12003919f29e25d6c179b798937e7d65b08e7"
+    },
+    {
+      "path": "tests/admin-free-loan-dispute-resolution.test.mjs",
+      "size": 4886,
+      "sha256": "0b6a686bcec8f891b2f87888947a0c1b3dfe014a760c9eb3c296b10ac541a29b"
+    },
+    {
+      "path": "tests/admin-free-loan-disputes.test.mjs",
+      "size": 3824,
+      "sha256": "14c0fe6eb747e2bcd623bfcbf0087ec380e60b3b8627fa91ada5916fa8d43bb6"
+    },
+    {
+      "path": "tests/admin-photo-moderation.test.mjs",
+      "size": 3009,
+      "sha256": "b178e6b8ab0f855eae88c951e14ada7374b6d481db34555f2e82b4958f8a575b"
+    },
+    {
+      "path": "tests/auth-security.test.mjs",
+      "size": 11710,
+      "sha256": "d29f4d6ecfeb71e611578e663115bc5390764359f66a4e89229b6acd8bb6e014"
+    },
+    {
+      "path": "tests/auth-token-retry-after.test.mjs",
+      "size": 617,
+      "sha256": "119f2c4ee28e647133a9ce6e54d45e07260d2941785dc9de598e361be98c358c"
+    },
+    {
+      "path": "tests/community-safety.test.mjs",
+      "size": 4205,
+      "sha256": "d99cbdbf8aedc370d8d65f48184c36c3c2dec821638794115dd1d13cf60fa095"
+    },
+    {
+      "path": "tests/donation-workflow.test.mjs",
+      "size": 3293,
+      "sha256": "ff233d7a35554db53e7a48b7fbb861ccfb522baf9e7c6bfc20eaaac300cb6cf4"
+    },
+    {
+      "path": "tests/exchange-expiry.test.mjs",
+      "size": 1854,
+      "sha256": "40d9cb5ebe3bd3c8a6e32115101c1acabbf2788d0cb93b42864ccea68e1dce88"
+    },
+    {
+      "path": "tests/exchange-messaging.test.mjs",
+      "size": 14786,
+      "sha256": "5c0f44955fecff0ab203be1ba368e1f64bfc5c7598308068ad02fc87d913ac5e"
+    },
+    {
+      "path": "tests/exchange-recipient-display-contract.test.mjs",
+      "size": 932,
+      "sha256": "8744bbb2af17576b3528d9f4b6e11eb0e70c562233b4f64a29c5325250318154"
+    },
+    {
+      "path": "tests/exchange-recipient-routing.test.mjs",
+      "size": 2575,
+      "sha256": "f40ddb13bdead589c7d902780bfacbfab2b6610ef853e7bf06c0361a6005f09f"
+    },
+    {
+      "path": "tests/exchange-reconciliation.test.mjs",
+      "size": 3236,
+      "sha256": "688a6c4bb197abe5b0b3c2a889e918ce825b091e251263b46825cb338e2c6c07"
+    },
+    {
+      "path": "tests/exchange-transfer-confirmations.test.mjs",
+      "size": 1299,
+      "sha256": "f013f1ee58db60dc255c6d66041f88eb4ae2b9d3e6373c2416de9d0b5c38a7e6"
+    },
+    {
+      "path": "tests/exchange-transfer-notifications.test.mjs",
+      "size": 2690,
+      "sha256": "3c4eae0f3244fe601b35593e5418314233cb14a6d2d7b29fdd90dafa36039ab7"
+    },
+    {
+      "path": "tests/exchange-workflow.test.mjs",
+      "size": 22422,
+      "sha256": "da3b469fb8a1acf29db8efb307cf1f949089c7a47585e952fe20047ab4ff1c2b"
+    },
+    {
+      "path": "tests/free-loan-product-decision.test.mjs",
+      "size": 919,
+      "sha256": "51a1dc2f267eeec0189cb02a8b7e0e95775be4f1a6f607b2f72d8b5b2b00e8c3"
+    },
+    {
+      "path": "tests/free-loan-workflow.test.mjs",
+      "size": 2892,
+      "sha256": "ded872a3d4568674cb258f1bb4a35f2800497f9e4b10ce6ea74e2f9ac559ab63"
+    },
+    {
+      "path": "tests/http-auth-integration.test.mjs",
+      "size": 24109,
+      "sha256": "5c093fe9d76f40d15fc0a818a16b64396930033c3a1c55c5f9a3d7b4ea5a186e"
+    },
+    {
+      "path": "tests/http-circular-exchange-journey.test.mjs",
+      "size": 6676,
+      "sha256": "50efce8c18202a6efafa226c00134e5b50ef542639eded268e9c84d69d68fb71"
+    },
+    {
+      "path": "tests/http-exchange-journey.test.mjs",
+      "size": 4906,
+      "sha256": "570e3173a9b10c4792e40fc86dec7578db273d01ab7ef199f385efa69479475b"
+    },
+    {
+      "path": "tests/listing-mode-exchange-guard.test.mjs",
+      "size": 1659,
+      "sha256": "c1c4ed899643db8462962c12a7c116c7d98d4a4029c92e707a4ec03f49850ab0"
+    },
+    {
+      "path": "tests/listing-modes-semantics.test.mjs",
+      "size": 2229,
+      "sha256": "5554f2a2ff78dd5eae9229dba9e1cdedcc0f381fb626933416bfefead37cea0f"
+    },
+    {
+      "path": "tests/listing-photo-gallery.test.mjs",
+      "size": 2385,
+      "sha256": "8cff147f319afb681977dd5b15a1592882b51d39d0c90858d1909f84f475d901"
+    },
+    {
+      "path": "tests/listing-photo-policy.test.mjs",
+      "size": 1557,
+      "sha256": "bd17998d8b45f8bf5fcf72b2156e485248a1179f78d630e48b21446160e77426"
+    },
+    {
+      "path": "tests/listing-photos-http.test.mjs",
+      "size": 4109,
+      "sha256": "a68b1e06b986197410728c2a1292405d1ecac762579ebfdbbb5c4621896f1f79"
+    },
+    {
+      "path": "tests/listing-policy.test.mjs",
+      "size": 3049,
+      "sha256": "da816a16b8f2a43fa502b9c05735055555ccab0569962cf518c179bc297c8293"
+    },
+    {
+      "path": "tests/listings-http-integration.test.mjs",
+      "size": 12219,
+      "sha256": "09cb78f3babb0ea5a84f50f9b44af3d625a9b162c5ff838718f189e54c88cb24"
+    },
+    {
+      "path": "tests/loan-for-service-workflow.test.mjs",
+      "size": 5267,
+      "sha256": "6e02fe78760ccee3cb19128bf48b069a30f53b111424654b023c721bba52baf1"
+    },
+    {
+      "path": "tests/maintenance-worker.test.mjs",
+      "size": 326,
+      "sha256": "0ae535023623ab0927e1a0e055adba2c586a17fa0ac0f60741fd3d962a6b0829"
+    },
+    {
+      "path": "tests/memory-listing-claims.test.mjs",
+      "size": 4069,
+      "sha256": "c73dbc116498d96413033c5af34da2e1cebf0d2cf5643119d29a3acf2db8897b"
+    },
+    {
+      "path": "tests/memory-loan-workflow.test.mjs",
+      "size": 3188,
+      "sha256": "3dca04eb1ec495b31373b5899430eefb62a32006ee9e4511214c4c505443be54"
+    },
+    {
+      "path": "tests/migration-plan.test.mjs",
+      "size": 1604,
+      "sha256": "ccfbdd53a12ba976d87016bc4cbf5fd679a18cac2722211f3fc75093d6b44d9d"
+    },
+    {
+      "path": "tests/migration-runner.test.mjs",
+      "size": 2701,
+      "sha256": "3b31f4fa527a66d741cdd21ce81f6e1fba81894a3ae5bff76c21e364e57c456e"
+    },
+    {
+      "path": "tests/migration-status.test.mjs",
+      "size": 1080,
+      "sha256": "098e4fad2fdfbc172af27392bf5f5ba770d2a51c2172a661ac9d3fe518a3a59e"
+    },
+    {
+      "path": "tests/mobile-account-entry-contract.test.mjs",
+      "size": 1073,
+      "sha256": "f0f9f6529c707acefef62f82f4098447f7f04fc409b91ac625dfe99eca9bec4a"
+    },
+    {
+      "path": "tests/mobile-circular-exchange-contract.test.mjs",
+      "size": 1471,
+      "sha256": "09d6660c87d0b662fe886e564a7ca3a1b891727875f86e8d9ee1647c281e83eb"
+    },
+    {
+      "path": "tests/mobile-circular-exchange-visualization-contract.test.mjs",
+      "size": 702,
+      "sha256": "eff546edd2803b206b35e23458fb9cd62639a99643f53c4aa7c7972e55601e50"
+    },
+    {
+      "path": "tests/mobile-donation-api-contract.test.mjs",
+      "size": 1372,
+      "sha256": "6b53f21122b4fff50134ff8cf53f865aa70a94777a0b8a1fbc5eab7ca70c69ac"
+    },
+    {
+      "path": "tests/mobile-exchange-consent-contract.test.mjs",
+      "size": 1355,
+      "sha256": "11062bb5d01553607e938e01a7e2e7799511b90f4ed063ef5036b263bf50ed9b"
+    },
+    {
+      "path": "tests/mobile-exchange-negotiation-contract.test.mjs",
+      "size": 1625,
+      "sha256": "3b07c0a92853ae2183e21e7f8b50de7695eac9afd3678a03ba5a88fe13976c67"
+    },
+    {
+      "path": "tests/mobile-exchange-proposal-contract.test.mjs",
+      "size": 1434,
+      "sha256": "465dacc7c6a73a2247232d0538d0a5d33f58f0b72e9963473d0a1591c4d2803e"
+    },
+    {
+      "path": "tests/mobile-exchange-readiness-contract.test.mjs",
+      "size": 1335,
+      "sha256": "7f93e4f8e5a9f9d4f8349b1d87829b0919e98c7039fdc81a2c11c73b1f2ab071"
+    },
+    {
+      "path": "tests/mobile-exchange-rejection-contract.test.mjs",
+      "size": 1409,
+      "sha256": "ad4a435910e53681872f9606be8d5fc60cf808d98a2041d60ec2be5461f0909d"
+    },
+    {
+      "path": "tests/mobile-four-member-circular-exchange-contract.test.mjs",
+      "size": 587,
+      "sha256": "ffbb7278df4fb1dd1e6be6f76ac1e86b577271b6eedb12816e8dadbc33b8945d"
+    },
+    {
+      "path": "tests/mobile-free-loan-contract.test.mjs",
+      "size": 845,
+      "sha256": "ff78d350a55d725d84522780ca9003115be5b8d709a3ee323076d88baf0ea8db"
+    },
+    {
+      "path": "tests/mobile-listing-management-contract.test.mjs",
+      "size": 831,
+      "sha256": "97871c0468315be0db7fdcf26019f21ba9b2d6cb7727c5b91b24660672d38670"
+    },
+    {
+      "path": "tests/mobile-listing-modes-contract.test.mjs",
+      "size": 1380,
+      "sha256": "e83ce2d6442faf04e45d006392726829a76b8e54003b60dc0dc931f8eeabe27a"
+    },
+    {
+      "path": "tests/mobile-loan-for-service-api-contract.test.mjs",
+      "size": 723,
+      "sha256": "970f68d4e4ef5afcd0d7758775c92db9ab0408f9abe46952d170ede16ec3d0c7"
+    },
+    {
+      "path": "tests/mobile-loan-screen-contract.test.mjs",
+      "size": 978,
+      "sha256": "aa1900deb0fde7109e99f50c95f08921c0c8e23130b6d009c300d32014f9a250"
+    },
+    {
+      "path": "tests/mobile-photo-client-contract.test.mjs",
+      "size": 1837,
+      "sha256": "f0102f5d85b876fc824b5deefb672c9fb99893ad40721d829ec0b12bffed5af8"
+    },
+    {
+      "path": "tests/mobile-swap-matches-contract.test.mjs",
+      "size": 2341,
+      "sha256": "2510019ae8a4d4b191f26f6e125583f89becc2b68449b01b218e52a2217509e9"
+    },
+    {
+      "path": "tests/notification-delivery-worker.test.mjs",
+      "size": 5920,
+      "sha256": "650a2551b8b3b5242e122e85ebcf924a1463e921155491314e988304117de39e"
+    },
+    {
+      "path": "tests/notification-inbox.test.mjs",
+      "size": 8683,
+      "sha256": "5a7ee13b4a2489d87ef00a2eb7ae343a8a76874dfedd4dfc4bbfb626ba9f9baa"
+    },
+    {
+      "path": "tests/notification-preferences.test.mjs",
+      "size": 1351,
+      "sha256": "26f45f73b1e13c1f6c5a0a5afa0a805d2f27064cd3a15412e08cffc541905515"
+    },
+    {
+      "path": "tests/persistence-mode.test.mjs",
+      "size": 1236,
+      "sha256": "f0e5804b0f2fab16b0d9624c727bd3929b2d996323d4f4d4086a7baafec3a177"
+    },
+    {
+      "path": "tests/pilot-preflight.test.mjs",
+      "size": 1910,
+      "sha256": "0aa70a4e73ad861b8c6e178bd453e1560f4ac0bc5c1dd3be2646e7d4a3ca35e5"
+    },
+    {
+      "path": "tests/postgres-admin-disputes.test.mjs",
+      "size": 871,
+      "sha256": "26bd6652c9cd71ca5c040a9ef4c8e8a5d103e846a7eee9526c99dafb9a1a024d"
+    },
+    {
+      "path": "tests/postgres-auth-repository-contract.test.mjs",
+      "size": 2062,
+      "sha256": "95987bfe21011fd68583951eddda7c1855bdc482ce40bb921f92c105ee7db1f7"
+    },
+    {
+      "path": "tests/postgres-child-process.test.mjs",
+      "size": 2206,
+      "sha256": "d2e3f8ee74de7632e102b0adc2a20c78daf6a4d286ba108fc80ac53e6f2e5ce6"
+    },
+    {
+      "path": "tests/postgres-community-locking.test.mjs",
+      "size": 3010,
+      "sha256": "29f50ac43d28f5b341ccef78784ef6a452fe79f29e21510fe90f6474504b3b13"
+    },
+    {
+      "path": "tests/postgres-donation-workflow-contract.test.mjs",
+      "size": 3600,
+      "sha256": "6fa7fe26cf142250eff8610d7b1da8a6189f5e244c647752e71b4d64ea606279"
+    },
+    {
+      "path": "tests/postgres-exchange-expiry.test.mjs",
+      "size": 4581,
+      "sha256": "bf78a6b2aff4f4ac778bfad23c47d9fcd55edf7685bd254f0fd25c0ee6309024"
+    },
+    {
+      "path": "tests/postgres-exchange-reconciliation-contract.test.mjs",
+      "size": 586,
+      "sha256": "64e50e0add5061b1fcf42e50d2535f3fd81dbd31ca27a3489ac18f0ce0e809ee"
+    },
+    {
+      "path": "tests/postgres-free-loan-workflow-contract.test.mjs",
+      "size": 3260,
+      "sha256": "4aafcb20f98c4a16f96872f0b490ab387bc0478579b4cd5304b8965210a5bd93"
+    },
+    {
+      "path": "tests/postgres-listing-repository.test.mjs",
+      "size": 5666,
+      "sha256": "ceb06025d47a0296ef291d8c8846f4e3e7c6cbd6b691e1febbf7fca5eda53832"
+    },
+    {
+      "path": "tests/postgres-live.integration.test.mjs",
+      "size": 33665,
+      "sha256": "5ab96200ad9163c0b4dfc83727d0d22e53f2c821a4b7c294a8d8d9883cd697c6"
+    },
+    {
+      "path": "tests/postgres-loan-workflow-contract.test.mjs",
+      "size": 3390,
+      "sha256": "8c55a860237db46e45a69e71bb0cf992583aa5c665daf74e9f0623b5bfba9d2e"
+    },
+    {
+      "path": "tests/postgres-notification-outbox.test.mjs",
+      "size": 2733,
+      "sha256": "cfd77bcbd2a1bc19e1ae0dda502881caeaa9bcda29df9d348389a0f1c7833a3d"
+    },
+    {
+      "path": "tests/postgres-preflight.test.mjs",
+      "size": 2446,
+      "sha256": "591b9d838e879d0064ca28a9d0b76099f2839506d45f34d8c6e8d7d888ea35f8"
+    },
+    {
+      "path": "tests/postgres-repository.test.mjs",
+      "size": 2960,
+      "sha256": "dd9b9ffe1cf2f5e0369cdbe4d7cf74a757297aa3c714001a2b37b407e07042eb"
+    },
+    {
+      "path": "tests/postgres-swap-feedback.test.mjs",
+      "size": 1382,
+      "sha256": "439731eab8a380389dbe04708fd59744857d7b7fb91ef28bc3f8ac1344eb380e"
+    },
+    {
+      "path": "tests/postgres-transfer-completion-state.test.mjs",
+      "size": 1014,
+      "sha256": "6f8d1e996fa163f34e20f32d5eec41a351a10c3b260b3f5cfbdaffc6263d4d55"
+    },
+    {
+      "path": "tests/private-photo-storage.test.mjs",
+      "size": 2213,
+      "sha256": "d5a389b887d8b222981d6226837a0944c924e689482df2baa2374cce1a04deb8"
+    },
+    {
+      "path": "tests/release-manifest.test.mjs",
+      "size": 2114,
+      "sha256": "c18770da372a83200da14f895f79f9e178c2dbcf82cc81fab6d6d578d4a96fc7"
+    },
+    {
+      "path": "tests/release-version-contract.test.mjs",
+      "size": 1196,
+      "sha256": "6db6014ab14c44c6541889d169b1f3843b5400ce238e584f400e58742a58579b"
+    },
+    {
+      "path": "tests/schema-contract.test.mjs",
+      "size": 8672,
+      "sha256": "97a5c2244dc283a0b64838fc7c0bdadcf6c189eb94240d9efc6854a4b29cf972"
+    },
+    {
+      "path": "tests/semantic-matching-provider.test.mjs",
+      "size": 27516,
+      "sha256": "dfd1a5bd51bc0c048a445bfc6c2c90665e01e1e1cc5468a151c1c084bd3423be"
+    },
+    {
+      "path": "tests/suspended-exchange-workflow.test.mjs",
+      "size": 4342,
+      "sha256": "f79d9db10e7a45f290001ff3895cbe77579219e6db7d607ef20d70aa4b3d36e2"
+    },
+    {
+      "path": "tests/swap-diversity.test.mjs",
+      "size": 2748,
+      "sha256": "b34cd19b4d492e655e205d3160c7693a40521a043b4e290a5d0c47a05567826e"
+    },
+    {
+      "path": "tests/swap-feedback-ranking.test.mjs",
+      "size": 1529,
+      "sha256": "dd93bb7ba7c7a8b74708102940572b3333b52b005166aede52efc52658d6e00f"
+    },
+    {
+      "path": "tests/swap-matching-http.test.mjs",
+      "size": 14803,
+      "sha256": "5b9c76e319c900ee16befbd4649209bc3aff708c3963d0020caae03c4381836b"
+    },
+    {
+      "path": "tests/swap-matching.test.mjs",
+      "size": 11595,
+      "sha256": "aa9cb7054ac3837c6d55883e7d5463d11f5e4a23df055a148fcf019404675f60"
+    },
+    {
+      "path": "tests/transfer-confirmation-ui-contract.test.mjs",
+      "size": 1331,
+      "sha256": "4da0a4d486def424f47c4b5f2809c10aefedbe4f675d0ba75481dbbfa2ba5dde"
+    },
+    {
+      "path": "tests/web-admin-donation-disputes-contract.test.mjs",
+      "size": 941,
+      "sha256": "fc49017d66f3cb1e5b01e2971b348b9bb426ce20e816ea7fa7848efb494fd266"
+    },
+    {
+      "path": "tests/web-admin-free-loan-disputes-contract.test.mjs",
+      "size": 921,
+      "sha256": "8dec8395a9a0b8dee42c7c5ff511d364d4a6c34d469343e6c7c81448a9a2f00f"
+    },
+    {
+      "path": "tests/web-client-contract.test.mjs",
+      "size": 6513,
+      "sha256": "eabdb75cc6a0a8dacc2e110fb115f5eb2ede30390c638006d740f609a0f77045"
+    },
+    {
+      "path": "tests/web-donation-workflow-contract.test.mjs",
+      "size": 796,
+      "sha256": "a5a26d0894a325775ae4f5f5ccdbee6415fecb4d71ac3b3f9846dcb18c312bc8"
+    },
+    {
+      "path": "tests/web-free-loan-contract.test.mjs",
+      "size": 1392,
+      "sha256": "68d8b7ac00ec1bd6fb738cf449998d32efe32fbc70f4d35050316c5ca8b1878d"
+    },
+    {
+      "path": "tests/web-loan-for-service-contract.test.mjs",
+      "size": 1401,
+      "sha256": "b36c93dc21b5bb99b0c2320c278e8856ea343dfbfff325fbad587d8473dcc77a"
+    },
+    {
+      "path": "tests/web-my-listings-management.test.mjs",
+      "size": 1272,
+      "sha256": "762136b16b418611451501749c5992fbd6039d3cb853e5e535dbc373c6f09e8b"
+    },
+    {
+      "path": "tests/web-notification-category-filter.test.mjs",
+      "size": 871,
+      "sha256": "ed3af0758c3f08c0b017ed3580ebbf00886aad41f56645b8a61850191b6d6750"
+    },
+    {
+      "path": "tests/web-notification-center.test.mjs",
+      "size": 1725,
+      "sha256": "92290e7477a1602ba1acdd89a8db33b4b2455601404e179355bbc5f13c6dbfb9"
+    },
+    {
+      "path": "tests/web-notification-refresh-contract.test.mjs",
+      "size": 1126,
+      "sha256": "8efc1e5ba4ee3a4c55d15d52d1e9311cc35b5a3653ac1e0d0e138739b616d960"
+    },
+    {
+      "path": "tests/workflow-unification.test.mjs",
+      "size": 2851,
+      "sha256": "87f1dfa20d7db49c1e3eac4fdf4a7894897ed042697e1968bcc99c68e100c869"
+    },
+    {
+      "path": "web/app.js",
+      "size": 73860,
+      "sha256": "76bb44279c931b8e0884668c03fe5c5081e304be804f095d54a4831153f55926"
+    },
+    {
+      "path": "web/index.html",
+      "size": 15896,
+      "sha256": "32f810d6575b1e18735c42ba5ee2d6fb93f608b908b92db0c581de9fa34d584a"
+    },
+    {
+      "path": "web/styles.css",
+      "size": 13635,
+      "sha256": "2c7a8a843bc52c45ea176c9957d658c086cbf1f1b584e49f4781d2fc56f69dc0"
+    }
+  ]
+}

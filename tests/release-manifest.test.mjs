@@ -1,0 +1,52 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { mkdtemp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { createManifest, verifyManifest } from '../scripts/release-manifest.js';
+
+async function fixture(t) {
+  const root = await mkdtemp(join(tmpdir(), 'troc-manifest-'));
+  t.after(() => rm(root, { recursive: true, force: true }));
+  await mkdir(join(root, 'docs'));
+  await writeFile(join(root, 'README.md'), 'TROC');
+  await writeFile(join(root, 'docs', 'state.md'), '3.5');
+  return root;
+}
+
+test('creates a sorted SHA-256 manifest with sizes', async (t) => {
+  const root = await fixture(t);
+  const manifest = await createManifest(root);
+  assert.deepEqual(manifest.files.map((x) => x.path), ['docs/state.md', 'README.md']);
+  assert.ok(manifest.files.every((x) => /^[a-f0-9]{64}$/.test(x.sha256) && x.size > 0));
+});
+
+test('verifies an unchanged release', async (t) => {
+  const root = await fixture(t);
+  const manifest = await createManifest(root);
+  assert.deepEqual(await verifyManifest(root, manifest), { ok: true, checked: 2, missing: [], added: [], changed: [] });
+});
+
+test('detects a changed file', async (t) => {
+  const root = await fixture(t);
+  const manifest = await createManifest(root);
+  await writeFile(join(root, 'README.md'), 'modified');
+  const result = await verifyManifest(root, manifest);
+  assert.equal(result.ok, false);
+  assert.deepEqual(result.changed, ['README.md']);
+});
+
+test('detects missing and added files', async (t) => {
+  const root = await fixture(t);
+  const manifest = await createManifest(root);
+  await rm(join(root, 'README.md'));
+  await writeFile(join(root, 'extra.txt'), 'extra');
+  const result = await verifyManifest(root, manifest);
+  assert.deepEqual(result.missing, ['README.md']);
+  assert.deepEqual(result.added, ['extra.txt']);
+});
+
+test('rejects an invalid manifest format', async (t) => {
+  const root = await fixture(t);
+  await assert.rejects(() => verifyManifest(root, { format: 2, files: [] }), /INVALID_RELEASE_MANIFEST/);
+});

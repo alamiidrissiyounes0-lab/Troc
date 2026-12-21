@@ -1,0 +1,27 @@
+# Dependencies and generated output
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+coverage/
+dist/
+build/
+
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Runtime data and private uploads
+var/
+*.log
+.DS_Store
+Thumbs.db
+
+# Local editor / OS state
+.vscode/
+.idea/
