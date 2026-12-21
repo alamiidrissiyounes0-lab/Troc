@@ -69,7 +69,7 @@ Dernière base de travail : **3.172.0**. Ce document est le point de reprise à 
 ## Produit et décisions stables
 - Application de troc de biens et services, particuliers et professionnels.
 - Marché initial : Maroc, pilote à Casablanca ; extension progressive aux autres villes.
-- Échanges directs à 2 et circulaires de 3 à 8 participants côté moteur serveur ; l’interface Flutter actuelle de création reste limitée à 4 participants.
+- Échanges directs à 2 et circulaires de 3 à 4 participants ; moteur serveur, SWAP, interface mobile et schéma PostgreSQL alignés sur quatre participants maximum.
 - Pas de commission sur les échanges, pas de monnaie virtuelle ni de points obligatoires.
 - Valeurs estimatives facultatives et indicatives ; négociation et consentement explicites.
 - Langue initiale française ; architecture prévue pour l'arabe et éventuellement l'anglais.
