@@ -239,8 +239,8 @@
     },
     {
       "path": "docs/EXCHANGE_WORKFLOW.md",
-      "size": 1706,
-      "sha256": "6cd2e7d030b10b0614b1dc6647de0724638d730a82fbbe67c105ef9663519448"
+      "size": 1769,
+      "sha256": "da98ee6abebe6a759df515979f7bc986e92d7bb20e7e91c469c6c32e8d9d4ed6"
     },
     {
       "path": "docs/EXPIRY_AND_NOTIFICATIONS.md",
@@ -339,8 +339,8 @@
     },
     {
       "path": "docs/PROJECT_STATE.md",
-      "size": 145010,
-      "sha256": "5d896ed501f7b20af24441f533696a4097fa5e1964c6c190081e55549dc32926"
+      "size": 145696,
+      "sha256": "e36bbe68e56d598fa720d213f1746715743c42ef6bc456de1bc5dc2a65f5e99b"
     },
     {
       "path": "docs/VALIDATION_LEDGER.md",
@@ -360,7 +360,7 @@
     {
       "path": "mobile/lib/main.dart",
       "size": 109901,
-      "sha256": "19f920a5acdc4b56994d2807816073a59d8b2a6abc83532b20196cac0e5b0b7e"
+      "sha256": "2d3a5901317e48e93a1f48ac399120e75622cf4a181192c5943e6e0fbbd64efa"
     },
     {
       "path": "mobile/lib/src/api_client.dart",
@@ -495,7 +495,7 @@
     {
       "path": "src/domain/exchange-workflow.js",
       "size": 3336,
-      "sha256": "2c836c3dd7921a9471cd545f7461ad6a0e1d6fcd1baac2c57f1ec2a314a117d9"
+      "sha256": "5199ee6444acb6591de314049be67446c6fbe1bdd19007b606634904c1655e94"
     },
     {
       "path": "src/domain/free-loan-workflow.js",
@@ -789,8 +789,8 @@
     },
     {
       "path": "tests/exchange-workflow.test.mjs",
-      "size": 22422,
-      "sha256": "da3b469fb8a1acf29db8efb307cf1f949089c7a47585e952fe20047ab4ff1c2b"
+      "size": 22738,
+      "sha256": "f3a461d0177b8281f12a2c0e1fee5c41e2f57e2f3bb74ad41fcd02da8a1030fb"
     },
     {
       "path": "tests/free-loan-product-decision.test.mjs",
@@ -934,8 +934,8 @@
     },
     {
       "path": "tests/mobile-four-member-circular-exchange-contract.test.mjs",
-      "size": 587,
-      "sha256": "ffbb7278df4fb1dd1e6be6f76ac1e86b577271b6eedb12816e8dadbc33b8945d"
+      "size": 890,
+      "sha256": "3e97047f1d0e1c84dfa827487ccb1636bc89bb7170683f81d0d36f190c061962"
     },
     {
       "path": "tests/mobile-free-loan-contract.test.mjs",
