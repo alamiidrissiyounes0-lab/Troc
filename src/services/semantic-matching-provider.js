@@ -78,6 +78,24 @@ function explicitNeedText(item) {
 function hasExplicitNeed(item) { return Boolean(explicitNeedText(item)); }
 function hasUsableOffer(item) { return Boolean(offerText(item)); }
 
+function semanticListingQuality(item) {
+  const present = values => values.filter(value => typeof value === 'string' && value.trim()).length;
+  // Prefer listings with a clear offer AND a clearly stated need. Do not use
+  // city/category as a substitute for compatibility or freshness as a proxy.
+  return present([item.title]) * 3
+    + present([item.category])
+    + present([item.offerDescription]) * 2
+    + present([item.wantedTitle, item.desiredTitle, item.lookingFor]) * 3
+    + present([item.wantedDescription, item.desiredDescription]) * 2
+    + (hasExplicitNeed(item) && present([item.description]) ? 1 : 0);
+}
+function rankSemanticListings(items) {
+  return [...items].sort((a, b) =>
+    semanticListingQuality(b) - semanticListingQuality(a) ||
+    String(a.id).localeCompare(String(b.id))
+  );
+}
+
 // A circular exchange can use only one listing per member. Keeping several
 // listings from the same owner in a node's neighbor cap wastes search slots;
 // retain that owner's strongest edge and reserve the remaining slots for
@@ -216,8 +234,11 @@ export async function discoverSemanticSwapMatches({ listings, userId, embed, thr
   // usable title/category/description after privacy filtering. Keep legacy
   // listings in deterministic matching, but exclude incomplete records here.
   const semanticEligible = eligible.filter(item => hasExplicitNeed(item) && hasUsableOffer(item));
-  const mine = semanticEligible.filter(item => item.ownerUserId === userId);
-  const others = semanticEligible.filter(item => item.ownerUserId !== userId);
+  // Rank listing completeness before applying pool limits. This prevents
+  // old/incomplete entries from occupying scarce embedding slots; ties are
+  // deterministic by listing ID, and other members remain round-robin balanced.
+  const mine = rankSemanticListings(semanticEligible.filter(item => item.ownerUserId === userId));
+  const others = rankSemanticListings(semanticEligible.filter(item => item.ownerUserId !== userId));
   const poolLimit = Math.max(2, Math.min(500, Number(maxListings) || 120));
   const maxSize = Math.max(3, Math.min(4, Number(maxChainSize) || 4));
   const neighborLimit = Math.max(1, Math.min(30, Number(maxNeighborsPerListing) || 12));
