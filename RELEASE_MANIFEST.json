@@ -339,8 +339,8 @@
     },
     {
       "path": "docs/PROJECT_STATE.md",
-      "size": 145696,
-      "sha256": "e36bbe68e56d598fa720d213f1746715743c42ef6bc456de1bc5dc2a65f5e99b"
+      "size": 145699,
+      "sha256": "40c4d115321055178b1e252cb5f34db6e4f5cbd8cbf5c9b70248374460b490f2"
     },
     {
       "path": "docs/VALIDATION_LEDGER.md",
@@ -530,7 +530,7 @@
     {
       "path": "src/domain/swap-matching.js",
       "size": 10145,
-      "sha256": "83dae52b1b15a71329099309f1b64332691e4afa3dbd553e83adff1aaa9f85d2"
+      "sha256": "9d6287a79cccc559dc7f08db54efc464781b4e4bf3c48b2884a7ddffea6a26d9"
     },
     {
       "path": "src/http/app.js",
@@ -1124,8 +1124,8 @@
     },
     {
       "path": "tests/swap-matching.test.mjs",
-      "size": 11595,
-      "sha256": "aa9cb7054ac3837c6d55883e7d5463d11f5e4a23df055a148fcf019404675f60"
+      "size": 12083,
+      "sha256": "4ca9672b4b7113e592ca9adcf6202cea77a76f63da0b5db8efaaa411a67dc33f"
     },
     {
       "path": "tests/transfer-confirmation-ui-contract.test.mjs",
