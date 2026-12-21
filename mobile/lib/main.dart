@@ -779,7 +779,7 @@ class _HomeScreenState extends State<HomeScreen> {
         content: SizedBox(width: 480, child: ConstrainedBox(constraints: const BoxConstraints(maxHeight: 440), child: Column(mainAxisSize: MainAxisSize.min, children: [
           const Text('Les photos restent privées jusqu’à leur validation. Vous pouvez consulter leur statut, les réordonner et les supprimer.'),
           const SizedBox(height: 10),
-          if (loadError != null) ListTile(leading: const Icon(Icons.error_outline), title: Text(loadError!)),
+          if (loadError != null) ListTile(leading: const Icon(Icons.error_outline), title: Text(loadError)),
           if (busy && photos.isEmpty) const Padding(padding: EdgeInsets.all(18), child: CircularProgressIndicator()),
           if (!busy && photos.isEmpty && loadError == null) const ListTile(leading: Icon(Icons.photo_library_outlined), title: Text('Aucune photo pour cette annonce.')),
           Flexible(child: ListView.builder(shrinkWrap: true, itemCount: photos.length, itemBuilder: (context, index) {
@@ -1161,7 +1161,7 @@ class _HomeScreenState extends State<HomeScreen> {
           const Text('Aucune contrepartie : seul le retour du même bien est attendu.'),
           Text('Restitution prévue : ${loan['loanDueAt'] ?? 'Non précisée'}'),
           if ((loan['disputeReason']?.toString() ?? '').isNotEmpty) Text('Litige : ${loan['disputeReason']}'),
-          if (actions.isNotEmpty) Wrap(alignment: WrapAlignment.end, spacing: 6, children: actions.map((action) => OutlinedButton(onPressed: id.isEmpty ? null : () => _actOnFreeLoan(id, action), child: Text(actionLabels[action] ?? action))).toList(),
+          if (actions.isNotEmpty) Wrap(alignment: WrapAlignment.end, spacing: 6, children: actions.map((action) => OutlinedButton(onPressed: id.isEmpty ? null : () => _actOnFreeLoan(id, action), child: Text(actionLabels[action] ?? action))).toList()),
         ])));
       }).toList());
     },
