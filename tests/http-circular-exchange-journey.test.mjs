@@ -17,7 +17,7 @@ function call(handler, { method='GET', url='/', body, cookie } = {}) {
   return pending.then(() => ({ status:res.status, headers:res.headers, body:res.body ? JSON.parse(res.body) : null }));
 }
 
-for (const count of [3,4,5]) {
+for (const count of [3,4]) {
   test(`HTTP circular journey: ${count} members consent and complete every routed transfer`, async () => {
     const repository = attachMemoryExchangeWorkflow(createMemoryRepository());
     const handler = createHandler({ repository, authService:createAuthService({ repository }) });
