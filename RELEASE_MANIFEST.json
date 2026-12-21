@@ -544,8 +544,8 @@
     },
     {
       "path": "src/http/app.js",
-      "size": 79866,
-      "sha256": "633f89e605aad9f2b444575e22caab36e67f38257c373f86163575537faabd50"
+      "size": 79896,
+      "sha256": "7157145953703160a08e1b6fd3ed49bc292121598c6eddfb594700ee3ce72abb"
     },
     {
       "path": "src/repositories/memory-donation-workflow.js",
@@ -729,8 +729,8 @@
     },
     {
       "path": "tests/admin-free-loan-dispute-resolution.test.mjs",
-      "size": 4886,
-      "sha256": "0b6a686bcec8f891b2f87888947a0c1b3dfe014a760c9eb3c296b10ac541a29b"
+      "size": 5399,
+      "sha256": "42be920908f89fd326236012d49fb2ecddc2f4f92a4628a953d84b3448983137"
     },
     {
       "path": "tests/admin-free-loan-disputes.test.mjs",
