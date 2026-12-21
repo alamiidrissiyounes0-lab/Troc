@@ -30,10 +30,12 @@ Ce document complète les notes historiques de `PROJECT_STATE.md`. En cas de con
 - Vérification du 20 décembre : dépôt vide (`size=0`), droits d'écriture disponibles.
 - Les actions GitHub disponibles savent créer des blobs, arbres et commits, mais aucun outil de transfert de fichiers depuis le conteneur local vers ces actions n'a été trouvé. Aucun fichier factice ne doit être poussé pour simuler l'import complet.
 
-## Règle métier à réconcilier
+## Règle métier confirmée — deux modalités de prêt
 
-- Le code 3.171.0 expose encore `LOAN_FOR_SERVICE` (prêt contre service) en plus de `LOAN_FREE`.
-- La décision métier exprimée par l'utilisateur est qu'un prêt doit être gratuit et impliquer uniquement la restitution du même bien, sans service en contrepartie. Cette divergence doit être traitée dans un lot dédié, avec compatibilité des données existantes et tests, sans prétendre qu'elle est déjà corrigée.
+- `LOAN_FREE` et `LOAN_FOR_SERVICE` coexistent dans TROC ; aucune ne remplace ni ne supprime l'autre.
+- `LOAN_FREE` : prêt sans argent ni service en contrepartie ; l'emprunteur restitue le même bien selon les conditions convenues.
+- `LOAN_FOR_SERVICE` : prêt distinct avec un service explicitement décrit et accepté avant la remise du bien.
+- Les deux parcours, leurs règles, leurs données et leurs tests doivent rester séparés et compatibles.
 
 ## Reprise suivante — vérifications fraîches
 
@@ -43,5 +45,5 @@ Ce document complète les notes historiques de `PROJECT_STATE.md`. En cas de con
 - `npm run release:verify` : `MANIFEST_OK checked=228 missing=0 added=0 changed=0`.
 - Neon revérifié en lecture seule sur le projet `late-scene-61906762`, branche `br-shy-pond-bna6c87u` (`troc-schema-test`), base `troc_test` : état `ready`, table `troc_schema_migrations` = 33 migrations, de `001_core_schema.sql` à `033_swap_member_feedback.sql`. Aucun SQL d'écriture ni migration lancé durant cette reprise.
 - Le script `npm run test:postgres` requiert toujours `TROC_TEST_DATABASE_URL`. Le conteneur ne possède pas cette variable ni `node_modules`; aucun test Node.js connecté à Neon n'a donc été exécuté. L'appel Neon MCP ne transmet pas automatiquement un secret de connexion au conteneur local.
-- Règle produit à respecter : l'utilisateur a précisé qu'un prêt doit être gratuit et seulement soumis à la restitution du même bien, jamais conditionné à un service. Le code conserve encore le mode historique `LOAN_FOR_SERVICE` dans les validations, API, interfaces et workflows. Ne pas le présenter comme décision produit approuvée. Une migration compatible doit d'abord préserver les anciens dossiers et annonces, puis retirer ce mode des nouvelles publications et parcours actifs, avec tests adaptés.
+- Règle produit confirmée : les deux modes `LOAN_FREE` et `LOAN_FOR_SERVICE` sont maintenus. Le prêt gratuit n'exige que la restitution du même bien ; le prêt contre service reste une possibilité distincte, avec service convenu explicitement. Ne pas supprimer l'un des deux modes ni fusionner leurs workflows.
 - Le dépôt GitHub privé reste vide ; aucun transfert de l'archive complète n'a été effectué.
