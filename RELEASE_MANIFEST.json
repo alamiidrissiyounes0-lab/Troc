@@ -219,8 +219,8 @@
     },
     {
       "path": "docs/CONTINUITY_2026-12-20.md",
-      "size": 5104,
-      "sha256": "2360d5b5a60fe1f2647aff5364a5ce2676e19a4d78eb515734e8d69c9cb3ead3"
+      "size": 4951,
+      "sha256": "ba9ce1cad620d58081fa3fa638e80db97756c4d5c9d4a46d301d26ecdd824ef1"
     },
     {
       "path": "docs/DATA_MODEL.md",
@@ -365,7 +365,7 @@
     {
       "path": "mobile/lib/main.dart",
       "size": 113437,
-      "sha256": "94e5be64162360102b7ce16e7fc9c3d57af28face483a1b32a5df099e57808e4"
+      "sha256": "30e870f13d0bec34c118878c34f5ede285340ba11abd484e8c757cbfa015c2a4"
     },
     {
       "path": "mobile/lib/src/api_client.dart",
@@ -679,8 +679,8 @@
     },
     {
       "path": "src/services/semantic-matching-provider.js",
-      "size": 19279,
-      "sha256": "b7618c6fbdc295727f28500cd895157b487a26d2d200b60e56e27f4d77672972"
+      "size": 20364,
+      "sha256": "6dff009ff2f961d0254816c978eb38d1c638e5b26db6cad67512a688167d4f37"
     },
     {
       "path": "tests/account-ownership-security.test.mjs",
@@ -979,8 +979,8 @@
     },
     {
       "path": "tests/mobile-swap-matches-contract.test.mjs",
-      "size": 2435,
-      "sha256": "ad0eafa801380f69810c5841633130ff6ddedd34967460d23bc4f306b634b56c"
+      "size": 2475,
+      "sha256": "0bf377a2040228fd3c3831a31ef36833855d170e69f9f9bf64d2b5a44f6d5652"
     },
     {
       "path": "tests/notification-delivery-worker.test.mjs",
@@ -1109,8 +1109,8 @@
     },
     {
       "path": "tests/semantic-matching-provider.test.mjs",
-      "size": 27299,
-      "sha256": "b7d44bb252d3e3861003278c35dff820b82e944ccfa69018d46ee8b81e2d22d9"
+      "size": 30695,
+      "sha256": "5962523c589447831d4ea45850529a40fc059a754fbcd89214c5f059ea93010b"
     },
     {
       "path": "tests/suspended-exchange-workflow.test.mjs",
