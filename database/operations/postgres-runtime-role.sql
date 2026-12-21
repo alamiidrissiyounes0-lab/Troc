@@ -110,7 +110,7 @@ BEGIN
 END $$;
 ALTER DEFAULT PRIVILEGES FOR ROLE neondb_owner IN SCHEMA public
   GRANT USAGE, SELECT ON SEQUENCES TO troc_app;
-ALTER DEFAULT PRIVILEGES FOR ROLE neondb_owner
+ALTER DEFAULT PRIVILEGES FOR ROLE neondb_owner IN SCHEMA public
   REVOKE EXECUTE ON FUNCTIONS FROM PUBLIC;
 
 -- If a Neon LOGIN role named troc_runtime already exists, attach it to the
