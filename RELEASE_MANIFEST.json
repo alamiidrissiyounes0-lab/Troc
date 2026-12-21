@@ -1034,8 +1034,8 @@
     },
     {
       "path": "tests/postgres-exchange-expiry.test.mjs",
-      "size": 4592,
-      "sha256": "accee2b32eee567710ba195aac9d4704e4fcb2012c9b2050d6d9997120a7256b"
+      "size": 4603,
+      "sha256": "5d993dfeb20520c24ff7ffd3f59b66520c9af1eabce1d2c6ccc06a0cb157b4ed"
     },
     {
       "path": "tests/postgres-exchange-reconciliation-contract.test.mjs",
