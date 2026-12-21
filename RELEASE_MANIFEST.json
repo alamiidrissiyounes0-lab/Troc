@@ -389,8 +389,8 @@
     },
     {
       "path": "package.json",
-      "size": 11556,
-      "sha256": "3a5ceb3fc72d1b1381342fd5e0821941f63e34e8bb7adcd9d0a193441e8871fe"
+      "size": 11631,
+      "sha256": "5fe5585ae90f247a5b653ff6adc8b0a3a9e6c1e84808bb7cb0580b9c3a2bb01a"
     },
     {
       "path": "README.md",
@@ -1026,6 +1026,11 @@
       "path": "tests/postgres-community-locking.test.mjs",
       "size": 3010,
       "sha256": "29f50ac43d28f5b341ccef78784ef6a452fe79f29e21510fe90f6474504b3b13"
+    },
+    {
+      "path": "tests/postgres-dispute-reconciliation.integration.test.mjs",
+      "size": 8499,
+      "sha256": "5232c4916c17e7f4da271e8c071cb1ed0b65adca8d2aadb8d9cb73f61211f7e8"
     },
     {
       "path": "tests/postgres-donation-workflow-contract.test.mjs",
