@@ -1,0 +1,37 @@
+# TROC — état de déploiement vérifié (3.172.0)
+
+Dernière vérification du dépôt : 21 décembre 2026.
+
+## Code et contrôles
+
+- Dépôt : `alamiidrissiyounes0-lab/Troc`, branche `main`.
+- Version applicative : `3.172.0`.
+- Commit source importé : `ee45c4b30f1c747e6ac54703486290edd4f1c947`.
+- Import de l'archive : workflow GitHub Actions réussi.
+- Manifeste de livraison : 236 fichiers vérifiés, aucun fichier manquant, ajouté ou modifié.
+- Suite automatisée de cette archive : 512 tests, 497 réussis, 0 échec, 15 ignorés.
+- Les tests PostgreSQL ignorés ne constituent pas une validation sur une base réelle.
+
+Un workflow CI supplémentaire est ajouté dans `.github/workflows/ci.yml`. Il doit exécuter les contrôles de syntaxe, les tests, la vérification du manifeste et la construction Docker à chaque push sur `main` et sur les pull requests.
+
+## État PostgreSQL connu
+
+- Branche Neon de test : `br-shy-pond-bna6c87u`, base `troc_test` ; 33 tables applicatives et migrations 001 à 033 présentes.
+- Branche Neon de production : `br-misty-block-bnasqx2p`, base `neondb` ; aucune table applicative TROC n'a été créée.
+- Le rôle technique `troc_runtime` a été vérifié sur la base de test pour les permissions applicatives attendues.
+- La production n'a pas été migrée. Aucune migration ni écriture n'a été lancée sur la base de production.
+
+## Blocages avant une vraie mise en service
+
+1. Choisir et configurer un hébergeur HTTPS pour l'API Node/Docker.
+2. Préparer la base de production et appliquer les 33 migrations après sauvegarde et validation explicite.
+3. Fournir à l'hébergeur les secrets via son gestionnaire de variables, jamais dans GitHub ou dans le code : `DATABASE_URL` (rôle applicatif dédié), `PGSSL=true`, `NODE_ENV=production`, `TROC_PUBLIC_BASE_URL`.
+4. Monter un volume persistant privé pour `PHOTO_STORAGE_ROOT` ; le système de fichiers éphémère d'un conteneur ne convient pas aux photos.
+5. Renseigner l'URL HTTPS réelle de l'API dans la configuration de build Flutter via `TROC_API_URL`.
+6. Effectuer des tests réels : santé API, inscription/connexion, annonces, échanges, photos, droits PostgreSQL, puis build et essai Android.
+
+## Limite importante
+
+Le serveur démarre en mode mémoire si `DATABASE_URL` est absent. Ce mode est réservé au développement : les données ne sont pas persistantes. Le contrôle de pré-déploiement doit donc être exécuté et le service ne doit pas être annoncé comme opérationnel tant que PostgreSQL, HTTPS et le client Android ne sont pas réellement raccordés.
+
+Aucun compte personnel, nom de société, mot de passe, jeton ou URL de connexion contenant un secret ne doit être ajouté au dépôt.
