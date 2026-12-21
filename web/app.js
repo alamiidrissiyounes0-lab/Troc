@@ -15,6 +15,7 @@ const donationsDialog = $('#donations-dialog');
 const notificationsDialog = $('#notifications-dialog');
 const adminDisputesDialog = $('#admin-disputes-dialog');
 const adminFreeLoanDisputesDialog = $('#admin-free-loan-disputes-dialog');
+const adminServiceLoanDisputesDialog = $('#admin-service-loan-disputes-dialog');
 const myListingsDialog = $('#my-listings-dialog');
 const swapMatchesDialog = $('#swap-matches-dialog');
 let notificationOffset = 0;
@@ -844,6 +845,73 @@ async function loadAdminFreeLoanDecisionJournal() {
 
 
 
+async function loadAdminServiceLoanDisputes() {
+  const status = $('#admin-service-loan-disputes-status');
+  const list = $('#admin-service-loan-disputes-list');
+  status.textContent = 'Chargement des litiges…';
+  list.replaceChildren();
+  try {
+    const data = await api('/api/v1/admin/loan-for-service-disputes?limit=100&offset=0');
+    const disputes = Array.isArray(data.disputes) ? data.disputes : [];
+    status.textContent = disputes.length ? `${disputes.length} litige(s) à examiner.` : 'Aucun litige de prêt contre service en attente.';
+    for (const dispute of disputes) {
+      const card = make('article', 'notification-item');
+      card.append(make('h3', '', `Prêt contre service ${String(dispute.id).slice(0, 8)} · ${dispute.previousState || 'état antérieur inconnu'}`));
+      card.append(make('p', 'notification-item-message', dispute.reason || 'Aucun motif communiqué.'));
+      card.append(make('p', 'fine-print', `Annonce : ${dispute.listingId} · Prêteur : ${dispute.lenderUserId} · Emprunteur : ${dispute.borrowerUserId}`));
+      if (Array.isArray(dispute.events) && dispute.events.length) {
+        const history = make('details', 'fine-print');
+        history.append(make('summary', '', `Historique (${dispute.events.length} événements)`));
+        for (const event of dispute.events) history.append(make('p', '', `${event.type} · ${event.at ? new Date(event.at).toLocaleString() : 'date inconnue'}${event.reason ? ` · ${event.reason}` : ''}`));
+        card.append(history);
+      }
+      const actions = make('div', 'notification-toolbar');
+      for (const [decision, label] of [['RESUME_WORKFLOW', 'Reprendre le parcours'], ['CLOSE_BEFORE_HANDOVER', 'Clôturer avant remise']]) {
+        const button = make('button', decision === 'RESUME_WORKFLOW' ? 'button button-dark' : 'button button-quiet', label);
+        button.type = 'button';
+        button.addEventListener('click', async () => {
+          if (decision === 'CLOSE_BEFORE_HANDOVER' && !['REQUESTED', 'ACCEPTED'].includes(dispute.previousState)) {
+            status.textContent = 'Clôture impossible : le bien a déjà pu être remis physiquement.';
+            return;
+          }
+          const reason = window.prompt('Motif de la décision administrative (5 à 500 caractères) :');
+          if (!reason || reason.trim().length < 5 || reason.trim().length > 500) return;
+          button.disabled = true;
+          try {
+            await api(`/api/v1/admin/loan-for-service-disputes/${encodeURIComponent(dispute.id)}/decision`, { method: 'PATCH', body: JSON.stringify({ decision, reason: reason.trim() }) });
+            await loadAdminServiceLoanDisputes();
+          } catch (error) {
+            button.disabled = false;
+            status.textContent = error.message === 'ITEM_ALREADY_HANDED_OVER' ? 'Clôture impossible après remise physique.' : 'La décision a échoué : le litige a peut-être déjà été traité.';
+          }
+        });
+        actions.append(button);
+      }
+      card.append(actions);
+      list.append(card);
+    }
+    const journal = make('section', 'admin-decision-journal');
+    journal.append(make('h3', '', 'Journal des décisions administratives'));
+    const journalStatus = make('p', 'fine-print', 'Chargement du journal…');
+    journal.append(journalStatus);
+    const journalRows = make('div', 'admin-decision-journal-rows');
+    journal.append(journalRows);
+    const journalData = await api('/api/v1/admin/loan-for-service-decisions?limit=50&offset=0');
+    const decisions = Array.isArray(journalData.decisions) ? journalData.decisions : [];
+    journalStatus.textContent = decisions.length ? `${decisions.length} décision(s) enregistrée(s).` : 'Aucune décision enregistrée.';
+    for (const item of decisions) journalRows.append(make('p', 'fine-print', `${item.decision} · prêt ${String(item.loanId).slice(0, 8)} · administrateur ${item.adminUserId} · ${new Date(item.createdAt).toLocaleString()} · ${item.reason}`));
+    list.append(journal);
+  } catch (error) {
+    status.textContent = error.message === 'ADMIN_REQUIRED' ? 'Accès réservé aux administrateurs.' : 'Impossible de charger les litiges ou le journal des prêts contre service.';
+  }
+}
+$('#open-admin-service-loan-disputes').addEventListener('click', async () => {
+  adminServiceLoanDisputesDialog.showModal();
+  await loadAdminServiceLoanDisputes();
+});
+
+
+
 $('#open-notifications').addEventListener('click', async () => {
   notificationsDialog.showModal();
   startNotificationRefresh();
@@ -912,6 +980,7 @@ function showAuthenticatedActions() {
   $('#open-notifications').hidden = false;
   $('#open-admin-disputes').hidden = currentUser?.role !== 'ADMIN';
   $('#open-admin-free-loan-disputes').hidden = currentUser?.role !== 'ADMIN';
+  $('#open-admin-service-loan-disputes').hidden = currentUser?.role !== 'ADMIN';
   $('#logout').hidden = false;
   loadNotifications();
 }
@@ -1113,6 +1182,8 @@ $('#logout').addEventListener('click', async () => {
   $('#open-notifications').hidden = true;
   $('#open-admin-disputes').hidden = true;
   $('#open-admin-free-loan-disputes').hidden = true;
+  $('#open-admin-service-loan-disputes').hidden = true;
+  adminServiceLoanDisputesDialog.close();
   adminDisputesDialog.close();
   updateNotificationBadge(0);
   notificationsDialog.close();
