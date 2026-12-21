@@ -193,6 +193,11 @@
       "sha256": "4a278139d0f89ae3372bac36b598a6e63c30a13e2f01effc3d4818445f4af26a"
     },
     {
+      "path": "database/migrations/035_donation_loan_audit_hardening.sql",
+      "size": 2862,
+      "sha256": "047a98830963eef6f5eac2ab6e123b0cf4784b3c33de8fd3e9a9c4c0c3462645"
+    },
+    {
       "path": "database/operations/postgres-runtime-role.sql",
       "size": 3976,
       "sha256": "4757466dbe8363739706bf3f0dac93e4c8ab771b9d04b964935300c3aca28c0a"
@@ -1029,13 +1034,13 @@
     },
     {
       "path": "tests/postgres-dispute-reconciliation.integration.test.mjs",
-      "size": 8499,
-      "sha256": "5232c4916c17e7f4da271e8c071cb1ed0b65adca8d2aadb8d9cb73f61211f7e8"
+      "size": 12458,
+      "sha256": "e9c8b579b694653d27e12f410989aea700d297e3f579e624454e1ef6a7834a83"
     },
     {
       "path": "tests/postgres-donation-workflow-contract.test.mjs",
-      "size": 3600,
-      "sha256": "6fa7fe26cf142250eff8610d7b1da8a6189f5e244c647752e71b4d64ea606279"
+      "size": 4506,
+      "sha256": "071d88b3603d10bad274a161f1dee018e5c1543fb5034224d16d94bcf84b2504"
     },
     {
       "path": "tests/postgres-exchange-expiry.test.mjs",
