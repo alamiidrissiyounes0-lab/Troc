@@ -12,7 +12,7 @@ const fixtureLoanIds = [];
 before(async () => {
   if (!liveTest) return;
   const parsed = new URL(databaseUrl);
-  const dbName = decodeURIComponent(parsed.pathname.replace(/^\\//, ''));
+  const dbName = decodeURIComponent(parsed.pathname.slice(1));
   if (!/(^|[_-])test($|[_-])/i.test(dbName)) {
     throw new Error('SAFETY_STOP: TROC_TEST_DATABASE_URL must target a database whose name clearly contains test.');
   }
