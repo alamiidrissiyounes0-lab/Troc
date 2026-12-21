@@ -1,5 +1,5 @@
 -- TROC PostgreSQL runtime privileges.
--- Run as the database owner (neondb_owner) AFTER the 33 schema migrations.
+-- Run as the database owner (neondb_owner) AFTER all 35 schema migrations.
 -- This creates a NOLOGIN group role; create the LOGIN credential separately
 -- through Neon with read_only access, then grant troc_app to that login role.
 -- Never use neondb_owner as the application's DATABASE_URL account.
@@ -25,9 +25,6 @@ GRANT USAGE ON SCHEMA public TO troc_app;
 
 -- Application tables only. Migration bookkeeping stays owner-only.
 GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE
-  admin_account_events,
-  admin_free_loan_decisions,
-  admin_role_events,
   donation_events,
   donations,
   exchange_events,
@@ -41,7 +38,6 @@ GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE
   free_loan_events,
   free_loans,
   listing_active_claims,
-  listing_photo_moderation_events,
   listing_photos,
   listing_reservations,
   listings,
@@ -54,12 +50,21 @@ GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE
   profiles,
   swap_member_feedback,
   user_blocks,
-  user_report_events,
   user_reports,
   user_sessions,
   users
 TO troc_app;
 
+-- Administrative decision records are append-only for the application role.
+-- Runtime may read and insert audit events, but cannot rewrite or erase them.
+GRANT SELECT, INSERT ON TABLE
+  admin_account_events,
+  admin_free_loan_decisions,
+  admin_role_events,
+  admin_loan_for_service_decisions,
+  listing_photo_moderation_events,
+  user_report_events
+TO troc_app;
 GRANT SELECT ON TABLE admin_audit_journal TO troc_app;
 GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA public TO troc_app;
 
