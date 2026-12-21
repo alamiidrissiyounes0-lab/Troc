@@ -1,7 +1,7 @@
 # Parcours d'un échange — TROC 2.7
 
 ## Règles
-- Un échange direct comporte deux participants ; un échange circulaire en comporte trois ou quatre.
+- Un échange direct comporte deux participants ; un échange circulaire en comporte trois ou quatre. Aucun échange ne peut dépasser quatre participants au total.
 - Chaque participant doit être associé à au moins une annonce dont il est réellement propriétaire.
 - Le créateur donne son accord en soumettant la proposition ; chaque autre participant doit consentir explicitement.
 - Les annonces sont réservées ensemble uniquement lorsque tous les participants ont consenti.
