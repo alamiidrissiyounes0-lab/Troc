@@ -365,7 +365,7 @@
     {
       "path": "mobile/lib/main.dart",
       "size": 113437,
-      "sha256": "c78fb2500a3e632c0d5cec18d40d9e3ff493823fed4f564a00c108ed82a7ecde"
+      "sha256": "4c6ea908385f03e3160d2b5cdbe6c79383bc68b5028245e001236b2458b03162"
     },
     {
       "path": "mobile/lib/src/api_client.dart",
@@ -555,7 +555,7 @@
     {
       "path": "src/repositories/memory-exchange-workflow.js",
       "size": 24780,
-      "sha256": "1d31270db77ad8346d348fb873a4a478322102d73c567d4624b4b869fa7598a6"
+      "sha256": "34e222be3c06d0a153473bd510c1025afe3325d622552afdd46ff62562d0b103"
     },
     {
       "path": "src/repositories/memory-free-loan-workflow.js",
@@ -600,7 +600,7 @@
     {
       "path": "src/repositories/postgres-exchange-workflow.js",
       "size": 41107,
-      "sha256": "034c2fec964fb75290b29d9f7adacadc4fdd7ad667ecff875cbd0c8097cec67a"
+      "sha256": "63c20fe6a745dbc11cba5ea5102ad45a3fc043cd5cf0f25cae7cf822967ffaec"
     },
     {
       "path": "src/repositories/postgres-free-loan-workflow.js",
@@ -800,7 +800,7 @@
     {
       "path": "tests/exchange-workflow.test.mjs",
       "size": 24458,
-      "sha256": "166f2fcc3151d9258889676c1effe2e87d110d56ce963745c98600c31b3dba3c"
+      "sha256": "cc0c70b4c453158636482dd783d131421854d36ae001e9544d171e706111da73"
     },
     {
       "path": "tests/free-loan-product-decision.test.mjs",
@@ -945,7 +945,7 @@
     {
       "path": "tests/mobile-four-member-circular-exchange-contract.test.mjs",
       "size": 1193,
-      "sha256": "4104ed1d9e2e6f170a825cdf5aa87722c6eeea1be1159a8f9da989d992a63f5d"
+      "sha256": "23ad60fe47b4298f59548ccf27b06f7e0cd75d98fc02b840bd87d07c765382ae"
     },
     {
       "path": "tests/mobile-free-loan-contract.test.mjs",
