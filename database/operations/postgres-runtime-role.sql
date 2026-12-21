@@ -56,6 +56,21 @@ GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE
 TO troc_app;
 
 -- Administrative decision records are append-only for the application role.
+-- Remove historical broad grants before granting the intended append-only access.
+REVOKE ALL PRIVILEGES ON TABLE
+  admin_account_events,
+  admin_free_loan_decisions,
+  admin_role_events,
+  admin_loan_for_service_decisions,
+  listing_photo_moderation_events,
+  user_report_events
+FROM troc_app;
+DO $
+BEGIN
+  IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'troc_runtime') THEN
+    EXECUTE 'REVOKE ALL PRIVILEGES ON TABLE admin_account_events, admin_free_loan_decisions, admin_role_events, admin_loan_for_service_decisions, listing_photo_moderation_events, user_report_events FROM troc_runtime';
+  END IF;
+END $;
 -- Runtime may read and insert audit events, but cannot rewrite or erase them.
 GRANT SELECT, INSERT ON TABLE
   admin_account_events,
