@@ -919,8 +919,8 @@
     },
     {
       "path": "tests/mobile-exchange-proposal-contract.test.mjs",
-      "size": 1446,
-      "sha256": "c87a671ae4d01dd1eae021b68a0ec65fcc58dd76a8a3caaf9d45523ac842e643"
+      "size": 1452,
+      "sha256": "bfaa538453aa5ad63b730b09144c9e91002762f414adeb73b2ed92f36f53c03f"
     },
     {
       "path": "tests/mobile-exchange-readiness-contract.test.mjs",
