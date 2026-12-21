@@ -82,10 +82,13 @@ REVOKE EXECUTE ON FUNCTION troc_release_terminal_exchange_claims() FROM PUBLIC;
 REVOKE EXECUTE ON FUNCTION troc_revoke_sessions_for_inactive_account() FROM PUBLIC;
 REVOKE EXECUTE ON FUNCTION troc_validate_exchange_listing_assignment() FROM PUBLIC;
 
--- Future tables receive no automatic runtime privileges: each migration
--- must grant only the access required by its application repositories. This
--- prevents newly created administrative/audit tables from inheriting UPDATE
--- and DELETE. Sequence access remains available for application inserts.
+-- Future tables receive no automatic runtime privileges: explicitly
+-- remove earlier defaults as well as avoiding any new table grants.
+-- Each migration must grant only the access required by its repositories.
+ALTER DEFAULT PRIVILEGES FOR ROLE neondb_owner IN SCHEMA public
+  REVOKE ALL ON TABLES FROM troc_app;
+ALTER DEFAULT PRIVILEGES FOR ROLE neondb_owner IN SCHEMA public
+  REVOKE ALL ON TABLES FROM troc_runtime;
 ALTER DEFAULT PRIVILEGES FOR ROLE neondb_owner IN SCHEMA public
   GRANT USAGE, SELECT ON SEQUENCES TO troc_app;
 ALTER DEFAULT PRIVILEGES FOR ROLE neondb_owner
