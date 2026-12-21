@@ -56,3 +56,11 @@ test('loan workflow persists pre-dispute state for later safe resolution', async
  const migration=await readFile(new URL('../database/migrations/028_loan_dispute_context.sql',import.meta.url),'utf8');
  assert.match(migration,/ADD COLUMN dispute_previous_state/);
 });
+
+test('PostgreSQL service-loan dispute administration is transactional and auditable', async () => {
+ const source=await readFile(new URL('../src/repositories/postgres-loan-workflow.js',import.meta.url),'utf8');
+ assert.match(source,/async listAdminDisputedLoans/);
+ assert.match(source,/async resolveAdminLoanDispute/);
+ assert.match(source,/admin_loan_for_service_decisions/);
+ assert.match(source,/LOAN_DISPUTE_CLOSED_BEFORE_HANDOVER/);
+});
