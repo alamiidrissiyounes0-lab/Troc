@@ -6,6 +6,11 @@ test('Flutter app exposes a dedicated personal loan area with role-gated lifecyc
   const source = await readFile(new URL('../mobile/lib/main.dart', import.meta.url), 'utf8');
   assert.match(source, /Future<List<dynamic>>\? _loans/);
   assert.match(source, /_loans = widget\.api\.myLoans\(\)/);
+  assert.match(source, /Demander ce prêt contre service/);
+  assert.match(source, /Future<void> _requestLoanForService\(Map listing\)/);
+  assert.match(source, /createLoanRequest\(listingId, serviceDescription: serviceDescription/);
+  assert.match(source, /Date prévue de restitution du bien/);
+  assert.match(source, /Date prévue du service convenu/);
   assert.match(source, /Widget _loanResults\(\)/);
   assert.match(source, /label: 'Mes prêts'/);
   for (const action of ['ACCEPT','REJECT','HAND_OVER_ITEM','REPORT_ITEM_RETURN','CONFIRM_ITEM_RETURN','REPORT_SERVICE_DONE','CONFIRM_SERVICE_DONE','DISPUTE']) {
