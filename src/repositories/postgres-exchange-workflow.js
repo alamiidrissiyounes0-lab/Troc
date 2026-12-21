@@ -173,7 +173,7 @@ export function createPostgresExchangeWorkflow(pool) {
         const ex = await client.query(`SELECT state,expires_at FROM exchanges WHERE id=$1 FOR UPDATE`, [exchangeId]);
         if (!ex.rows[0]) throw new Error('EXCHANGE_NOT_FOUND');
         if (!['PROPOSED','NEGOTIATING'].includes(ex.rows[0].state)) throw new Error('CONSENT_CLOSED');
-        const memberCheck = await client.query(`SELECT 1 FROM exchange_participants WHERE exchange_id=$1 AND user_id=$2`, [exchangeId, actorUserId]);
+        const memberCheck = await client.query(`SELECT consented_at FROM exchange_participants WHERE exchange_id=$1 AND user_id=$2`, [exchangeId, actorUserId]);
         if (!memberCheck.rows[0]) throw new Error('NOT_A_PARTICIPANT');
         const participantRows = await client.query(`SELECT user_id FROM exchange_participants WHERE exchange_id=$1 ORDER BY user_id`, [exchangeId]);
         await lockParticipantPairs(client, participantRows.rows.map(r => r.user_id));
@@ -196,7 +196,7 @@ export function createPostgresExchangeWorkflow(pool) {
           await client.query(`SELECT reserve_exchange_listings($1)`, [exchangeId]);
           await client.query(`UPDATE exchanges SET state='ACCEPTED',updated_at=now() WHERE id=$1`, [exchangeId]);
         } else await client.query(`UPDATE exchanges SET state='NEGOTIATING',updated_at=now() WHERE id=$1`, [exchangeId]);
-        await client.query(`INSERT INTO exchange_events(exchange_id,actor_user_id,event_type) VALUES($1,$2,'PARTICIPANT_CONSENTED')`, [exchangeId,actorUserId]);
+        if (!memberCheck.rows[0].consented_at) await client.query(`INSERT INTO exchange_events(exchange_id,actor_user_id,event_type) VALUES($1,$2,'PARTICIPANT_CONSENTED')`, [exchangeId,actorUserId]);
         await client.query('COMMIT');
         return { id: exchangeId, state: all ? 'ACCEPTED' : 'NEGOTIATING', allConsented: all };
       } catch(e) { try { await client.query('ROLLBACK'); } catch {} throw e; } finally { client.release(); }
