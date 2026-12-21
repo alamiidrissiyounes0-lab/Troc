@@ -434,8 +434,8 @@
     },
     {
       "path": "scripts/release-manifest.js",
-      "size": 3277,
-      "sha256": "d617b805fae63840e1c1d55a816cd36843863e0642a23e9b5f9014945fb19d0d"
+      "size": 3399,
+      "sha256": "e57a4168249af10ef89a092eaf0adb9e26a92eccdef56e4c8c38a51297391235"
     },
     {
       "path": "scripts/restore.sh",
