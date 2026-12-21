@@ -164,6 +164,20 @@ test('resuming a contested receipt preserves every other transfer state', async 
   assert.equal(resumed.state,'IN_PROGRESS');
 });
 
+test('an exchange cannot be cancelled after any physical handover has started',async()=>{
+  const {repo,users,listings}=await setup(2);
+  const x=await repo.createExchange(users[0],{participantIds:users,listings:listings.map((l,i)=>({listingId:l.id,offeredByUserId:users[i]}))});
+  await repo.consentExchange(x.id,users[1],true);
+  await repo.startExchange(x.id,users[0]);
+  await repo.startExchange(x.id,users[1]);
+  const transfer=x.listingAssignments[0];
+  await repo.handOverExchangeListing(x.id,transfer.listingId,transfer.offeredByUserId);
+  await assert.rejects(()=>repo.cancelExchange(x.id,users[0]),/EXCHANGE_CANCELLATION_REQUIRES_TRANSFER_RECONCILIATION/);
+  assert.equal((await repo.getWorkflowExchange(x.id)).state,'IN_PROGRESS');
+  assert.equal((await repo.getListing(listings[0].id)).status,'RESERVED');
+  assert.equal((await repo.getListing(listings[1].id)).status,'RESERVED');
+});
+
 test('cancellation releases all reserved listings',async()=>{
   const {repo,users,listings}=await setup(2);
   const x=await repo.createExchange(users[0],{participantIds:users,listings:listings.map((l,i)=>({listingId:l.id,offeredByUserId:users[i]}))});
