@@ -55,7 +55,7 @@ async function main() {
   if (mode === '--verify') {
     const manifest = JSON.parse(await readFile(manifestPath, 'utf8'));
     const result = await verifyManifest(root, manifest);
-    process.stdout.write(`MANIFEST_${result.ok ? 'OK' : 'MISMATCH'} checked=${result.checked} missing=${result.missing.length} added=${result.added.length} changed=${result.changed.length}\n`);
+    process.stdout.write(`MANIFEST_${result.ok ? 'OK' : 'MISMATCH'} checked=${result.checked} missing=${result.missing.length} added=${result.added.length} changed=${result.changed.length} changed_paths=${result.changed.join(',')} missing_paths=${result.missing.join(',')} added_paths=${result.added.join(',')}\n`);
     if (!result.ok) process.exitCode = 1;
     return;
   }
