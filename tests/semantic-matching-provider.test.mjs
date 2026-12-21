@@ -428,16 +428,16 @@ test('la découverte IA refuse une simple proximité sémantique à sens unique'
 });
 
 
-test('SWAP sémantique accepte une chaîne de huit participants et respecte le plafond', async () => {
+test('SWAP sémantique ne dépasse jamais quatre participants même si huit sont demandés', async () => {
   const { discoverSemanticSwapMatches } = await import('../src/services/semantic-matching-provider.js');
-  const labels = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'];
+  const labels = ['A', 'B', 'C', 'D', 'E'];
   const listings = labels.map((label, index) => ({
     id: label.toLowerCase(), ownerUserId: `u${index + 1}`, status: 'PUBLISHED',
     title: `Offre ${label}`, wantedTitle: `Besoin ${labels[(index + 1) % labels.length]}`
   }));
   const vectorFor = text => {
     const label = text.match(/(?:Offre|Besoin) ([A-H])/i)?.[1]?.toUpperCase();
-    const vector = Array(8).fill(0);
+    const vector = Array(5).fill(0);
     if (label) vector[labels.indexOf(label)] = 1;
     return vector;
   };
@@ -445,11 +445,8 @@ test('SWAP sémantique accepte une chaîne de huit participants et respecte le p
     listings, userId: 'u1', maxChainSize: 8, threshold: 0.99,
     embed: async texts => texts.map(vectorFor)
   });
-  const chain = result.circularChains.find(item => item.participantIds.length === 8);
-  assert.ok(chain, 'la boucle A → B → C → D → E → F → G → H → A doit être trouvée');
-  assert.equal(chain.listings.length, 8);
-  assert.equal(new Set(chain.participantIds).size, 8);
-  assert.equal(chain.directionalScores.length, 8);
+  assert.equal(result.maxChainSize, 4);
+  assert.equal(result.circularChains.some(item => item.participantIds.length > 4), false);
   assert.ok(result.pathExpansions <= result.expansionLimit);
 });
 
@@ -464,7 +461,7 @@ test('retourne les limites de recherche même lorsque le compte ne possède aucu
   assert.equal(result.pathExpansions, 0);
   assert.equal(result.searchTruncated, false);
   assert.equal(result.expansionLimit, 300);
-  assert.equal(result.maxChainSize, 6);
+  assert.equal(result.maxChainSize, 4);
   assert.equal(result.neighborLimit, 12);
 });
 
