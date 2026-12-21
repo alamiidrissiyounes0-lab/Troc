@@ -17,6 +17,6 @@ test('PostgreSQL live migration expectation matches the current numbered migrati
   const liveTest = await readFile(resolve(root, 'tests/postgres-live.integration.test.mjs'), 'utf8');
   const migrationRunnerTest = await readFile(resolve(root, 'tests/migration-runner.test.mjs'), 'utf8');
   assert.match(liveTest, /all 34 migrations are recorded/);
-  assert.match(liveTest, /assert\.equal\(result\.rows\[0\]\.count, 33\)/);
+  assert.match(liveTest, /assert\.equal\(result\.rows\[0\]\.count, 34\)/);
   assert.match(migrationRunnerTest, /files\.length >= 9/);
 });
