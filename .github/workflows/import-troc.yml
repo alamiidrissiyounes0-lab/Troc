@@ -1,0 +1,42 @@
+name: Import TROC archive
+
+on:
+  push:
+    paths:
+      - "TROC_IMPORT.zip"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Validate and extract archive
+        shell: bash
+        run: |
+          test -s TROC_IMPORT.zip
+          mkdir -p /tmp/troc-import
+          unzip -t TROC_IMPORT.zip
+          unzip -q TROC_IMPORT.zip -d /tmp/troc-import
+          test -f /tmp/troc-import/package.json
+          test -f /tmp/troc-import/RELEASE_MANIFEST.json
+          cp -a /tmp/troc-import/. .
+          rm -f TROC_IMPORT.zip
+      - name: Commit imported source
+        shell: bash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No source changes to import."
+            exit 0
+          fi
+          git commit -m "Import verified TROC 3.171.0 source"
+          git push
