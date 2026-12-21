@@ -229,8 +229,8 @@
     },
     {
       "path": "docs/DEPLOYMENT_STATUS_3_172.md",
-      "size": 3863,
-      "sha256": "a63416c660ca0c0116ae50e54cda703286fade9b6a79271bb849a1c5106703c8"
+      "size": 4648,
+      "sha256": "b7d928e82ab2179bf0a48404eb111d4ea9e3f84e3bf63fcf33032d23d54b2090"
     },
     {
       "path": "docs/EXCHANGE_NEGOTIATION.md",
@@ -339,8 +339,8 @@
     },
     {
       "path": "docs/PROJECT_STATE.md",
-      "size": 144889,
-      "sha256": "b374bf22cda6536b71a18f786e9aeab721587bfcb34e61535352ff3ac8d3197b"
+      "size": 145010,
+      "sha256": "5d896ed501f7b20af24441f533696a4097fa5e1964c6c190081e55549dc32926"
     },
     {
       "path": "docs/VALIDATION_LEDGER.md",
