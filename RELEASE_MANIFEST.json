@@ -394,8 +394,8 @@
     },
     {
       "path": "README.md",
-      "size": 64814,
-      "sha256": "ecf7e5d9e2b672ef43392dea93d6dbbbe55d4f1515624af4098d3d16c8d803ca"
+      "size": 65085,
+      "sha256": "da638d55bc60322f912ace75fa29f05edb35ddb5883743dfc96e6f83798adb66"
     },
     {
       "path": "scripts/backup.sh",
