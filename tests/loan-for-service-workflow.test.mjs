@@ -80,12 +80,13 @@ test('loan actions reject an invalid event timestamp with a domain error', () =>
 
 import { resolveLoanForServiceDispute } from '../src/domain/loan-for-service-workflow.js';
 test('administrator may resume a service-loan dispute and close only before physical handover', () => {
-  const disputed=act(act(base(),'ACCEPT','owner_1'),'DISPUTE','borrower_1',{reason:'Le service convenu pose problème'});
+  const accepted=act(base(),'ACCEPT','owner_1');
+  const disputed=act(accepted,'DISPUTE','borrower_1',{reason:'Le service convenu pose problème'});
   const resumed=resolveLoanForServiceDispute(disputed,{adminUserId:'admin',decision:'RESUME_WORKFLOW',reason:'Les deux participants ont été entendus.',now:'2030-01-02T13:00:00.000Z'});
   assert.equal(resumed.state,'ACCEPTED'); assert.equal(resumed.disputeReason,null);
   const closed=resolveLoanForServiceDispute(disputed,{adminUserId:'admin',decision:'CLOSE_BEFORE_HANDOVER',reason:'Aucun objet n’a encore été remis.',now:'2030-01-02T13:00:00.000Z'});
   assert.equal(closed.state,'CANCELLED');
-  const handed=act(act(disputed,'ACCEPT','owner_1'),'HAND_OVER_ITEM','owner_1');
+  const handed=act(accepted,'HAND_OVER_ITEM','owner_1');
   const afterHandover=act(handed,'DISPUTE','borrower_1',{reason:'Le retour de l’objet pose problème'});
   assert.throws(()=>resolveLoanForServiceDispute(afterHandover,{adminUserId:'admin',decision:'CLOSE_BEFORE_HANDOVER',reason:'Tentative de clôture après remise.'}),/ITEM_ALREADY_HANDED_OVER/);
 });
