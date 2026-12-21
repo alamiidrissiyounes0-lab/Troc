@@ -84,7 +84,7 @@ function compatibility(offered, seeker) {
  * Deterministic, explainable candidate discovery. It does not create or reserve exchanges.
  * A directed edge A -> B means A's listing text appears compatible with B's offer.
  */
-export function findSwapMatches({ listings = [], userId, maxResults = 20, maxChainSize = 8, minScore = 25, maxPathExpansions = 5_000, maxNeighborsPerListing = 12 } = {}) {
+export function findSwapMatches({ listings = [], userId, maxResults = 20, maxChainSize = 4, minScore = 25, maxPathExpansions = 5_000, maxNeighborsPerListing = 12 } = {}) {
   if (!userId || !Array.isArray(listings)) throw new TypeError('INVALID_MATCHING_INPUT');
   // IDs are graph identities: reject missing/duplicate IDs before building edges.
   const unique = uniqueListings(listings);
@@ -122,7 +122,7 @@ export function findSwapMatches({ listings = [], userId, maxResults = 20, maxCha
   const expansionLimit = Math.max(100, Math.min(20_000, Number(maxPathExpansions) || 5_000));
   let pathExpansions = 0;
   let searchTruncated = false;
-  const maxSize = Math.max(3, Math.min(8, Number(maxChainSize) || 8));
+  const maxSize = Math.max(3, Math.min(4, Number(maxChainSize) || 4));
   for (const start of mine) {
     const walk = (current, path, owners, directionalScores, reasons) => {
       if (searchTruncated) return;
