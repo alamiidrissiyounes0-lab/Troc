@@ -636,6 +636,7 @@ class _HomeScreenState extends State<HomeScreen> {
         const SizedBox(height: 16), if ((value['listingMode']?.toString() ?? 'EXCHANGE') == 'EXCHANGE' && value['ownerUserId']?.toString() != widget.userId && value['status'] == 'PUBLISHED') FilledButton.icon(onPressed: () { Navigator.pop(context); _proposeDirectExchange(value); }, icon: const Icon(Icons.swap_horiz), label: const Text('Proposer un échange')),
         if ((value['listingMode']?.toString() ?? '') == 'DONATION' && value['ownerUserId']?.toString() != widget.userId && value['status'] == 'PUBLISHED') FilledButton.icon(onPressed: () { Navigator.pop(context); _requestDonation(value); }, icon: const Icon(Icons.volunteer_activism_outlined), label: const Text('Demander ce don')),
         if ((value['listingMode']?.toString() ?? '') == 'LOAN_FREE' && value['ownerUserId']?.toString() != widget.userId && value['status'] == 'PUBLISHED') FilledButton.icon(onPressed: () { Navigator.pop(context); _requestFreeLoan(value); }, icon: const Icon(Icons.inventory_outlined), label: const Text('Demander le prêt gratuit')),
+        if ((value['listingMode']?.toString() ?? '') == 'LOAN_FOR_SERVICE' && value['ownerUserId']?.toString() != widget.userId && value['status'] == 'PUBLISHED') FilledButton.icon(onPressed: () { Navigator.pop(context); _requestLoanForService(value); }, icon: const Icon(Icons.handshake_outlined), label: const Text('Demander ce prêt contre service')),
       ])));
     });
   }
@@ -1092,6 +1093,33 @@ class _HomeScreenState extends State<HomeScreen> {
       if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Action impossible : ${e.message}')));
     } catch (_) {
       if (mounted) ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Serveur inaccessible. Réessayez.')));
+    }
+  }
+
+  Future<void> _requestLoanForService(Map listing) async {
+    final listingId = listing['id']?.toString();
+    final serviceDescription = listing['loanServiceDescription']?.toString().trim() ?? '';
+    if (listingId == null || listingId.isEmpty || serviceDescription.length < 10) return;
+    final now = DateTime.now();
+    final loanDue = await showDatePicker(context: context, initialDate: now.add(const Duration(days: 7)), firstDate: now.add(const Duration(days: 1)), lastDate: now.add(const Duration(days: 365)), helpText: 'Date prévue de restitution du bien');
+    if (loanDue == null || !mounted) return;
+    final serviceDue = await showDatePicker(context: context, initialDate: loanDue.add(const Duration(days: 1)), firstDate: loanDue, lastDate: loanDue.add(const Duration(days: 365)), helpText: 'Date prévue du service convenu');
+    if (serviceDue == null || !mounted) return;
+    final accepted = await showDialog<bool>(context: context, builder: (dialogContext) => AlertDialog(
+      title: const Text('Confirmer la demande'),
+      content: Text('Vous demandez ce bien en acceptant le service annoncé :\n\n$serviceDescription\n\nRestitution du bien : ${loanDue.day.toString().padLeft(2, '0')}/${loanDue.month.toString().padLeft(2, '0')}/${loanDue.year}\nService prévu au plus tard : ${serviceDue.day.toString().padLeft(2, '0')}/${serviceDue.month.toString().padLeft(2, '0')}/${serviceDue.year}\n\nLe propriétaire devra encore accepter votre demande.'),
+      actions: [TextButton(onPressed: () => Navigator.pop(dialogContext, false), child: const Text('Annuler')), FilledButton(onPressed: () => Navigator.pop(dialogContext, true), child: const Text('J’accepte et je demande'))],
+    ));
+    if (accepted != true || !mounted) return;
+    try {
+      await widget.api.createLoanRequest(listingId, serviceDescription: serviceDescription, loanDueAt: DateTime(loanDue.year, loanDue.month, loanDue.day, 18), serviceDueAt: DateTime(serviceDue.year, serviceDue.month, serviceDue.day, 18));
+      if (!mounted) return;
+      setState(() => _loans = widget.api.myLoans());
+      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Demande de prêt contre service envoyée. Le propriétaire doit encore l’accepter.')));
+    } on TrocApiException catch (e) {
+      if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Demande impossible : ${e.message}')));
+    } catch (_) {
+      if (mounted) ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Serveur inaccessible.')));
     }
   }
 
