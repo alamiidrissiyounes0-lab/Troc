@@ -11,7 +11,7 @@ function fakePool({ member = true } = {}) {
       if (sql.includes('SELECT state,expires_at FROM exchanges')) {
         return { rows: [{ state: 'NEGOTIATING', expires_at: '2000-01-01T00:00:00.000Z' }], rowCount: 1 };
       }
-      if (sql.includes('SELECT 1 FROM exchange_participants WHERE exchange_id=$1 AND user_id=$2')) {
+      if (sql.includes('SELECT consented_at FROM exchange_participants WHERE exchange_id=$1 AND user_id=$2')) {
         return { rows: member ? [{ '?column?': 1 }] : [], rowCount: member ? 1 : 0 };
       }
       if (sql.includes('SELECT user_id FROM exchange_participants')) {
