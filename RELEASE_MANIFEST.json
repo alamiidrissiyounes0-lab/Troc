@@ -809,8 +809,8 @@
     },
     {
       "path": "tests/http-circular-exchange-journey.test.mjs",
-      "size": 6674,
-      "sha256": "75e4b2f7cf47677e36e6228a21450028b69d24664e4212d0a8ed57e27da49881"
+      "size": 6921,
+      "sha256": "53fa9a7ab880511ac1b69a7377b030ca12ef8aa243acd52d9ec5a10a219a7e69"
     },
     {
       "path": "tests/http-exchange-journey.test.mjs",
