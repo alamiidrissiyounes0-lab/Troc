@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import 'src/api_client.dart';
@@ -63,7 +65,7 @@ class TrocApp extends StatelessWidget {
       ),
       textTheme: const TextTheme(
         headlineMedium: TextStyle(color: Color(0xFF20342D), fontWeight: FontWeight.w700, letterSpacing: -0.5),
-        titleLarge: TextStyle(color: Color(0xFF20342D), fontWeight: FontWeight.w650),
+        titleLarge: TextStyle(color: Color(0xFF20342D), fontWeight: FontWeight.w600),
         bodyLarge: TextStyle(color: Color(0xFF293A34), height: 1.35),
         bodyMedium: TextStyle(color: Color(0xFF53615A), height: 1.35),
       ),
@@ -313,7 +315,7 @@ class _HomeScreenState extends State<HomeScreen> {
         if (!isChain && otherListing != null)
           FilledButton.icon(onPressed: () {
             Navigator.pop(dialogContext);
-            _proposeDirectExchange(otherListing);
+            _proposeDirectExchange(otherListing!);
           }, icon: const Icon(Icons.swap_horiz), label: const Text('Proposer ce SWAP')),
         if (isChain)
           FilledButton.icon(onPressed: () {
@@ -438,12 +440,12 @@ class _HomeScreenState extends State<HomeScreen> {
   Future<void> _proposeDirectExchange(Map targetListing) async {
     final targetId = targetListing['id']?.toString();
     final ownerId = targetListing['ownerUserId']?.toString();
-    if (targetId == null || ownerId == null || ownerId.isEmpty || userId.isEmpty || ownerId == userId) {
+    if (targetId == null || ownerId == null || ownerId.isEmpty || widget.userId.isEmpty || ownerId == widget.userId) {
       if (mounted) ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Cette annonce ne permet pas une proposition directe.')));
       return;
     }
     List<Map<String, dynamic>> mine;
-    try { mine = (await widget.api.myListings()).where((x) => x is Map && x['status'] == 'PUBLISHED' && x['ownerUserId']?.toString() == userId).map((x) => Map<String, dynamic>.from(x as Map)).toList(); }
+    try { mine = (await widget.api.myListings()).where((x) => x is Map && x['status'] == 'PUBLISHED' && x['ownerUserId']?.toString() == widget.userId).map((x) => Map<String, dynamic>.from(x as Map)).toList(); }
     catch (_) { if (mounted) ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Impossible de charger vos annonces.'))); return; }
     if (!mounted) return;
     if (mine.isEmpty) { ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Publiez d’abord une annonce disponible pour proposer un échange.'))); return; }
@@ -466,9 +468,9 @@ class _HomeScreenState extends State<HomeScreen> {
         FilledButton(onPressed: busy || selectedId == null ? null : () async {
           setDialogState(() => busy = true);
           try {
-            await widget.api.createExchange(participantIds: [userId, ownerId], listings: [
+            await widget.api.createExchange(participantIds: [widget.userId, ownerId], listings: [
               {'listingId': targetId, 'offeredByUserId': ownerId},
-              {'listingId': selectedId!, 'offeredByUserId': userId},
+              {'listingId': selectedId!, 'offeredByUserId': widget.userId},
             ], terms: notes.text);
             if (dialogContext.mounted) Navigator.pop(dialogContext);
             if (mounted) { setState(() => _exchanges = widget.api.myExchanges()); ScaffoldMessenger.of(this.context).showSnackBar(const SnackBar(content: Text('Proposition envoyée. L’autre participant devra donner son accord.'))); }
@@ -631,9 +633,9 @@ class _HomeScreenState extends State<HomeScreen> {
         if ((value['listingMode']?.toString() ?? 'EXCHANGE') == 'DONATION') const Padding(padding: EdgeInsets.only(top: 12), child: Text('Don gratuit : aucune contrepartie ne peut être demandée au bénéficiaire.')),
         if ((value['listingMode']?.toString() ?? 'EXCHANGE') == 'LOAN_FOR_SERVICE') const Padding(padding: EdgeInsets.only(top: 12), child: Text('Le prêt est temporaire et le service convenu constitue sa contrepartie.')), 
         const SizedBox(height: 20), const Text('Les valeurs affichées sont indicatives. Les conditions d’un éventuel échange devront être négociées et acceptées explicitement par les participants.'),
-        const SizedBox(height: 16), if ((value['listingMode']?.toString() ?? 'EXCHANGE') == 'EXCHANGE' && value['ownerUserId']?.toString() != userId && value['status'] == 'PUBLISHED') FilledButton.icon(onPressed: () { Navigator.pop(context); _proposeDirectExchange(value); }, icon: const Icon(Icons.swap_horiz), label: const Text('Proposer un échange')),
-        if ((value['listingMode']?.toString() ?? '') == 'DONATION' && value['ownerUserId']?.toString() != userId && value['status'] == 'PUBLISHED') FilledButton.icon(onPressed: () { Navigator.pop(context); _requestDonation(value); }, icon: const Icon(Icons.volunteer_activism_outlined), label: const Text('Demander ce don')),
-        if ((value['listingMode']?.toString() ?? '') == 'LOAN_FREE' && value['ownerUserId']?.toString() != userId && value['status'] == 'PUBLISHED') FilledButton.icon(onPressed: () { Navigator.pop(context); _requestFreeLoan(value); }, icon: const Icon(Icons.inventory_outlined), label: const Text('Demander le prêt gratuit')),
+        const SizedBox(height: 16), if ((value['listingMode']?.toString() ?? 'EXCHANGE') == 'EXCHANGE' && value['ownerUserId']?.toString() != widget.userId && value['status'] == 'PUBLISHED') FilledButton.icon(onPressed: () { Navigator.pop(context); _proposeDirectExchange(value); }, icon: const Icon(Icons.swap_horiz), label: const Text('Proposer un échange')),
+        if ((value['listingMode']?.toString() ?? '') == 'DONATION' && value['ownerUserId']?.toString() != widget.userId && value['status'] == 'PUBLISHED') FilledButton.icon(onPressed: () { Navigator.pop(context); _requestDonation(value); }, icon: const Icon(Icons.volunteer_activism_outlined), label: const Text('Demander ce don')),
+        if ((value['listingMode']?.toString() ?? '') == 'LOAN_FREE' && value['ownerUserId']?.toString() != widget.userId && value['status'] == 'PUBLISHED') FilledButton.icon(onPressed: () { Navigator.pop(context); _requestFreeLoan(value); }, icon: const Icon(Icons.inventory_outlined), label: const Text('Demander le prêt gratuit')),
       ])));
     });
   }
@@ -794,7 +796,7 @@ class _HomeScreenState extends State<HomeScreen> {
               ))),
               title: Text('Photo ${index + 1} · $statusLabel'),
               subtitle: Text('${photo['contentType'] ?? ''} · ${((photo['byteSize'] as num?)?.toInt() ?? 0) ~/ 1024} Ko${reason != null && reason.isNotEmpty ? '\nMotif : $reason' : ''}'),
-              trailing: Wrap(mainAxisSize: MainAxisSize.min, children: [
+              trailing: Wrap(children: [
                 IconButton(tooltip: 'Monter', onPressed: busy || index == 0 ? null : () => move(index, -1), icon: const Icon(Icons.arrow_upward)),
                 IconButton(tooltip: 'Descendre', onPressed: busy || index == photos.length - 1 ? null : () => move(index, 1), icon: const Icon(Icons.arrow_downward)),
                 IconButton(tooltip: 'Supprimer', onPressed: busy ? null : () => remove(photo), icon: const Icon(Icons.delete_outline)),
@@ -1159,7 +1161,7 @@ class _HomeScreenState extends State<HomeScreen> {
           const Text('Aucune contrepartie : seul le retour du même bien est attendu.'),
           Text('Restitution prévue : ${loan['loanDueAt'] ?? 'Non précisée'}'),
           if ((loan['disputeReason']?.toString() ?? '').isNotEmpty) Text('Litige : ${loan['disputeReason']}'),
-          if (actions.isNotEmpty) Wrap(alignment: WrapAlignment.end, spacing: 6, children: actions.map((action) => OutlinedButton(onPressed: id.isEmpty ? null : () => _actOnFreeLoan(id, action), child: Text(actionLabels[action] ?? action)).toList()),
+          if (actions.isNotEmpty) Wrap(alignment: WrapAlignment.end, spacing: 6, children: actions.map((action) => OutlinedButton(onPressed: id.isEmpty ? null : () => _actOnFreeLoan(id, action), child: Text(actionLabels[action] ?? action))).toList(),
         ])));
       }).toList());
     },
