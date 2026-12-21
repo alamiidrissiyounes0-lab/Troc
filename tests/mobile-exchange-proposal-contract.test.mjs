@@ -11,9 +11,9 @@ test('mobile direct proposal uses authenticated existing exchange endpoint', () 
   assert.match(api, /createExchange\(\{required List<String> participantIds/);
   assert.match(api, /POST', '\/api\/v1\/exchanges', authenticated: true/);
   assert.match(app, /_proposeDirectExchange\(Map targetListing\)/);
-  assert.match(app, /participantIds: \[userId, ownerId\]/);
+  assert.match(app, /participantIds: [widget.userId, ownerId]/);
   assert.match(app, /'listingId': targetId, 'offeredByUserId': ownerId/);
-  assert.match(app, /'listingId': selectedId!, 'offeredByUserId': userId/);
+  assert.match(app, /'listingId': selectedId!, 'offeredByUserId': widget.userId/);
   assert.match(workflow, /repository\.createExchange\(actor\.id, body/);
   assert.match(policy, /EVERY_PARTICIPANT_MUST_OFFER_LISTING/);
 });
