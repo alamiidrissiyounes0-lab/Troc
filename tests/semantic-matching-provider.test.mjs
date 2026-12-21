@@ -508,7 +508,7 @@ test('priorise les annonces personnelles avec offre et besoin les mieux renseign
     embed: async texts => { submitted = texts; return texts.map(() => [1, 0]); }
   });
   assert.ok(submitted.some(text => text.includes('Offre complète')));
-  assert.ok(!submitted.some(text => text.includes('Offre A')));
+  assert.ok(!submitted.some(text => text.includes('Offre C')));
 });
 
 test('dans le pool limité, privilégie la meilleure annonce de chaque autre membre avant les doublons', async () => {
