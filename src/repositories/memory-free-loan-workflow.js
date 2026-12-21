@@ -3,17 +3,17 @@ import { createFreeLoan, transitionFreeLoan, resolveFreeLoanDispute } from '../d
 
 export function attachMemoryFreeLoanWorkflow(repository) {
   const loans = new Map();
-  const adminDecisions = [];
+  const adminDecisions = repository.adminAuditDecisions ??= [];
   repository.listAdminAuditJournal = async ({ limit = 30, offset = 0, category = null, adminUserId = null, action = null, from = null, to = null } = {}) => {
     const safeLimit = Math.max(1, Math.min(100, Number.parseInt(limit, 10) || 30));
     const safeOffset = Math.max(0, Number.parseInt(offset, 10) || 0);
-    const rows = adminDecisions.map((item, index) => ({ category:'FREE_LOAN', eventId:String(index + 1), targetId:item.loanId, adminUserId:item.adminUserId, action:item.decision, reason:item.reason, createdAt:item.createdAt }));
+    const rows = adminDecisions.map((item, index) => ({ category:item.category ?? 'FREE_LOAN', eventId:item.eventId ?? String(index + 1), targetId:item.targetId ?? item.loanId, adminUserId:item.adminUserId, action:item.action ?? item.decision, reason:item.reason, createdAt:item.createdAt }));
     return structuredClone(rows.filter(item => (!category || item.category === category) && (!adminUserId || item.adminUserId === adminUserId) && (!action || item.action === action) && (!from || item.createdAt >= from) && (!to || item.createdAt <= to)).sort((a,b) => b.createdAt.localeCompare(a.createdAt)).slice(safeOffset,safeOffset+safeLimit));
   };
   repository.listAdminFreeLoanDecisions = async ({ limit = 30, offset = 0, adminUserId = null, decision = null, from = null, to = null } = {}) => {
     const safeLimit = Math.max(1, Math.min(100, Number.parseInt(limit, 10) || 30));
     const safeOffset = Math.max(0, Number.parseInt(offset, 10) || 0);
-    const filtered = adminDecisions.filter(item => (!adminUserId || item.adminUserId === adminUserId) && (!decision || item.decision === decision) && (!from || item.createdAt >= from) && (!to || item.createdAt <= to));
+    const filtered = adminDecisions.filter(item => item.category === 'FREE_LOAN' && (!adminUserId || item.adminUserId === adminUserId) && (!decision || item.decision === decision) && (!from || item.createdAt >= from) && (!to || item.createdAt <= to));
     return structuredClone(filtered.sort((a,b) => b.createdAt.localeCompare(a.createdAt)).slice(safeOffset, safeOffset + safeLimit));
   };
   repository.createFreeLoanRequest = async (borrowerUserId, listingId, input = {}) => {
@@ -39,7 +39,7 @@ export function attachMemoryFreeLoanWorkflow(repository) {
       if (!repository.releaseFreeLoanListing?.(current.listingId, current.lenderUserId)) throw new Error('FREE_LOAN_LISTING_NOT_RELEASABLE');
     }
     loans.set(id, updated);
-    adminDecisions.push({ loanId:id, adminUserId, decision, reason:reason.trim(), previousState:current.disputePreviousState, resultingState:updated.state, createdAt:updated.events.at(-1).at });
+    adminDecisions.push({ category:'FREE_LOAN', eventId:id, targetId:id, loanId:id, adminUserId, decision, reason:reason.trim(), previousState:current.disputePreviousState, resultingState:updated.state, createdAt:updated.events.at(-1).at });
     return structuredClone(updated);
   };
   repository.listMyFreeLoans = async userId => [...loans.values()].filter(x => x.lenderUserId === userId || x.borrowerUserId === userId).sort((a,b) => b.events[0].at.localeCompare(a.events[0].at)).map(x => structuredClone(x));

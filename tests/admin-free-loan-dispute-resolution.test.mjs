@@ -67,4 +67,9 @@ test('administrator decision journal is paginated and inaccessible to members',a
  assert.equal(journal.body.decisions[0].adminUserId,'admin');
  assert.equal(journal.body.decisions[0].decision,'RESUME_WORKFLOW');
  assert.match(journal.body.decisions[0].reason,/Reviewed/);
+ const audit=await request(x.handler,{url:'/api/v1/admin/audit-journal',token:'admin'});
+ assert.equal(audit.status,200);
+ assert.deepEqual(audit.body.coverage,['ACCOUNT','ROLE','PHOTO_MODERATION','COMMUNITY_REPORT','FREE_LOAN','DONATION','LOAN_FOR_SERVICE']);
+ assert.equal((await request(x.handler,{url:'/api/v1/admin/audit-journal?category=DONATION',token:'admin'})).status,200);
+ assert.equal((await request(x.handler,{url:'/api/v1/admin/audit-journal?category=LOAN_FOR_SERVICE',token:'admin'})).status,200);
 });

@@ -25,3 +25,15 @@ test('admin dispute resolution serializes concurrent decisions and commits audit
   assert.match(resolution, /ROLLBACK/);
   assert.match(resolution, /finally\{c\.release\(\)\}/);
 });
+
+const hardeningMigration=await readFile(new URL('../database/migrations/035_donation_loan_audit_hardening.sql',import.meta.url),'utf8');
+test('hardening migration aligns pending donation disputes, guards free-loan due-date changes and completes the admin journal',()=>{
+ assert.match(hardeningMigration,/dispute_previous_state IN \('REQUESTED','ACCEPTED','HANDED_OVER'\)/);
+ assert.match(hardeningMigration,/CREATE TRIGGER free_loans_future_due_date_guard/);
+ assert.match(hardeningMigration,/BEFORE INSERT OR UPDATE OF loan_due_at ON free_loans/);
+ assert.match(hardeningMigration,/NEW\.loan_due_at IS DISTINCT FROM OLD\.loan_due_at/);
+ assert.match(hardeningMigration,/FREE_LOAN_DUE_DATE_MUST_BE_FUTURE/);
+ assert.match(hardeningMigration,/SELECT 'DONATION'/);
+ assert.match(hardeningMigration,/SELECT 'LOAN_FOR_SERVICE'/);
+ assert.match(hardeningMigration,/FROM admin_loan_for_service_decisions/);
+});

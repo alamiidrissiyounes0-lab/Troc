@@ -377,7 +377,7 @@ export function createHandler({ repository, authService, photoStorage = null, se
       const action = url.searchParams.get('action') || null;
       const from = url.searchParams.get('from') || null;
       const to = url.searchParams.get('to') || null;
-      const categories = ['ACCOUNT','ROLE','PHOTO_MODERATION','COMMUNITY_REPORT','FREE_LOAN'];
+      const categories = ['ACCOUNT','ROLE','PHOTO_MODERATION','COMMUNITY_REPORT','FREE_LOAN','DONATION','LOAN_FOR_SERVICE'];
       if (category && !categories.includes(category)) return send(400, { error:'INVALID_AUDIT_CATEGORY' });
       for (const value of [from,to]) if (value && (!Number.isFinite(Date.parse(value)) || value.length > 40)) return send(400, { error:'INVALID_DATE_FILTER' });
       if (from && to && Date.parse(from) > Date.parse(to)) return send(400, { error:'INVALID_DATE_RANGE' });
