@@ -95,10 +95,10 @@ class TrocApiClient {
     await _request('POST', '/api/v1/notifications/read-all', authenticated: true);
   }
 
-  Future<Map<String, dynamic>> swapMatches({int limit = 30, int maxChainSize = 8}) async {
+  Future<Map<String, dynamic>> swapMatches({int limit = 30, int maxChainSize = 4}) async {
     final query = Uri(queryParameters: {
       'limit': '${limit.clamp(1, 50)}',
-      'maxChainSize': '${maxChainSize.clamp(3, 8)}',
+      'maxChainSize': '${maxChainSize.clamp(3, 4)}',
     }).query;
     return _request('GET', '/api/v1/swaps/matches?$query', authenticated: true);
   }
