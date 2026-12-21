@@ -67,3 +67,64 @@ test('PostgreSQL service-loan dispute administration is transactional and audita
  assert.match(migration,/CREATE TABLE admin_loan_for_service_decisions/);
  assert.match(migration,/CLOSE_BEFORE_HANDOVER/);
 });
+
+
+function disputedLoanRow(previousState='ACCEPTED') {
+  return {
+    id:'loan-dispute-1', listing_id:'listing-1', lender_user_id:'lender-1',
+    borrower_user_id:'borrower-1', service_description:'Aider à déménager une armoire',
+    loan_due_at:'2030-01-03T12:00:00Z', service_due_at:'2030-01-05T12:00:00Z',
+    state:'DISPUTED', dispute_reason:'Désaccord sur les modalités du prêt',
+    dispute_previous_state:previousState, created_at:'2030-01-01T00:00:00Z'
+  };
+}
+
+function disputeResolutionPool({ listingReleaseFails=false, journalInsertFails=false }={}) {
+  const statements=[];
+  const client={
+    async query(sql) {
+      statements.push(sql);
+      if (sql.includes('SELECT * FROM loans_for_service')) return {rows:[disputedLoanRow()]};
+      if (sql.includes('SELECT actor_user_id,event_type,reason,created_at')) return {rows:[{
+        actor_user_id:'borrower-1',event_type:'LOAN_DISPUTED',reason:'Désaccord',
+        created_at:'2030-01-02T00:00:00Z'
+      }]};
+      if (sql.includes("UPDATE listings SET status='PUBLISHED'")) {
+        return {rows:listingReleaseFails?[]:[{id:'listing-1'}]};
+      }
+      if (sql.includes('INSERT INTO admin_loan_for_service_decisions')) {
+        if (journalInsertFails) throw new Error('JOURNAL_WRITE_FAILED');
+        return {rows:[]};
+      }
+      return {rows:[]};
+    },
+    release() { statements.push('RELEASE'); }
+  };
+  return {statements,pool:{query:client.query.bind(client),connect:async()=>client}};
+}
+
+test('admin dispute resolution rolls back when the reserved listing cannot be released', async () => {
+  const {pool,statements}=disputeResolutionPool({listingReleaseFails:true});
+  const repo=createPostgresLoanWorkflow(pool);
+  await assert.rejects(
+    repo.resolveAdminLoanDispute('loan-dispute-1','admin-1','CLOSE_BEFORE_HANDOVER','Clôture après vérification'),
+    /LOAN_LISTING_NOT_RELEASABLE/
+  );
+  assert.ok(statements.includes('BEGIN'));
+  assert.ok(statements.includes('ROLLBACK'));
+  assert.ok(!statements.includes('COMMIT'));
+  assert.ok(!statements.some(s=>s.includes('INSERT INTO admin_loan_for_service_decisions')));
+});
+
+test('admin dispute resolution rolls back listing release when the decision journal fails', async () => {
+  const {pool,statements}=disputeResolutionPool({journalInsertFails:true});
+  const repo=createPostgresLoanWorkflow(pool);
+  await assert.rejects(
+    repo.resolveAdminLoanDispute('loan-dispute-1','admin-1','CLOSE_BEFORE_HANDOVER','Clôture après vérification'),
+    /JOURNAL_WRITE_FAILED/
+  );
+  assert.ok(statements.some(s=>s.includes("UPDATE listings SET status='PUBLISHED'")));
+  assert.ok(statements.some(s=>s.includes('INSERT INTO admin_loan_for_service_decisions')));
+  assert.ok(statements.includes('ROLLBACK'));
+  assert.ok(!statements.includes('COMMIT'));
+});
