@@ -211,6 +211,14 @@ test('four-person circular proposal is supported',async()=>{
   assert.equal(x.exchangeType,'CIRCULAR'); assert.equal(x.participantIds.length,4);
 });
 
+test('a circular proposal with five participants is rejected',async()=>{
+  const {repo,users,listings}=await setup(5);
+  await assert.rejects(
+    ()=>repo.createExchange(users[0],{participantIds:users,listings:listings.map((l,i)=>({listingId:l.id,offeredByUserId:users[i]}))}),
+    /INVALID_PARTICIPANTS/
+  );
+});
+
 test('a revision is immutable history and invalidates every prior consent',async()=>{
   const {repo,users,listings}=await setup(2);
   const extra=await repo.createListing(users[0],listingInput('Objet de remplacement'));
