@@ -491,3 +491,57 @@ test('le reclassement IA conserve la priorité au maillon le plus faible des cha
   assert.equal(weak.directionalScores.length, 3);
   assert.equal(weak.rankingMethod, 'EMBEDDINGS_RERANKED');
 });
+
+
+test('priorise les annonces personnelles avec offre et besoin les mieux renseignés dans le pool IA', async () => {
+  const { discoverSemanticSwapMatches } = await import('../src/services/semantic-matching-provider.js');
+  const listings = [
+    { id: 'mine-a', ownerUserId: 'u1', status: 'PUBLISHED', title: 'Offre A', wantedTitle: 'Besoin A' },
+    { id: 'mine-b', ownerUserId: 'u1', status: 'PUBLISHED', title: 'Offre B', wantedTitle: 'Besoin B' },
+    { id: 'mine-c', ownerUserId: 'u1', status: 'PUBLISHED', title: 'Offre C', wantedTitle: 'Besoin C' },
+    { id: 'mine-complete', ownerUserId: 'u1', status: 'PUBLISHED', title: 'Offre complète', category: 'Maison', offerDescription: 'Détails précis', wantedTitle: 'Besoin précis', wantedDescription: 'Description du besoin' },
+    { id: 'other', ownerUserId: 'u2', status: 'PUBLISHED', title: 'Partenaire', wantedTitle: 'Offre complète' }
+  ];
+  let submitted = [];
+  await discoverSemanticSwapMatches({
+    listings, userId: 'u1', maxListings: 9,
+    embed: async texts => { submitted = texts; return texts.map(() => [1, 0]); }
+  });
+  assert.ok(submitted.some(text => text.includes('Offre complète')));
+  assert.ok(!submitted.some(text => text.includes('Offre A')));
+});
+
+test('dans le pool limité, privilégie la meilleure annonce de chaque autre membre avant les doublons', async () => {
+  const { discoverSemanticSwapMatches } = await import('../src/services/semantic-matching-provider.js');
+  const listings = [
+    { id: 'mine', ownerUserId: 'u1', status: 'PUBLISHED', title: 'Mon offre', wantedTitle: 'Besoin partenaire' },
+    { id: 'partner-basic', ownerUserId: 'u2', status: 'PUBLISHED', title: 'Annonce basique', wantedTitle: 'Mon offre' },
+    { id: 'partner-complete', ownerUserId: 'u2', status: 'PUBLISHED', title: 'Annonce complète', category: 'Loisirs', offerDescription: 'Détails', wantedTitle: 'Mon offre', wantedDescription: 'Besoin détaillé' },
+    { id: 'other-owner', ownerUserId: 'u3', status: 'PUBLISHED', title: 'Autre membre', wantedTitle: 'Mon offre' }
+  ];
+  let submitted = [];
+  const result = await discoverSemanticSwapMatches({
+    listings, userId: 'u1', maxListings: 3,
+    embed: async texts => { submitted = texts; return texts.map(() => [1, 0]); }
+  });
+  assert.equal(result.semanticCandidatePoolSize, 3);
+  assert.ok(submitted.some(text => text.includes('Annonce complète')));
+  assert.ok(!submitted.some(text => text.includes('Annonce basique')));
+  assert.ok(submitted.some(text => text.includes('Autre membre')));
+});
+
+test('le classement de complétude du pool IA reste déterministe en cas d’égalité', async () => {
+  const { discoverSemanticSwapMatches } = await import('../src/services/semantic-matching-provider.js');
+  const listings = [
+    { id: 'mine-z', ownerUserId: 'u1', status: 'PUBLISHED', title: 'Offre Z', wantedTitle: 'Besoin' },
+    { id: 'mine-a', ownerUserId: 'u1', status: 'PUBLISHED', title: 'Offre A', wantedTitle: 'Besoin' },
+    { id: 'other', ownerUserId: 'u2', status: 'PUBLISHED', title: 'Partenaire', wantedTitle: 'Besoin' }
+  ];
+  let submitted = [];
+  await discoverSemanticSwapMatches({
+    listings, userId: 'u1', maxListings: 2,
+    embed: async texts => { submitted = texts; return texts.map(() => [1, 0]); }
+  });
+  assert.ok(submitted.some(text => text.includes('Offre A')));
+  assert.ok(!submitted.some(text => text.includes('Offre Z')));
+});
