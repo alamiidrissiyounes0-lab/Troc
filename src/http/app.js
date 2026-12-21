@@ -292,7 +292,7 @@ export function createHandler({ repository, authService, photoStorage = null, se
         try {
           const discovered = await discoverSemanticSwapMatches({
             listings, userId: actor.id, embed: semanticEmbedder,
-            maxChainSize: Number.isFinite(parsedMaxChainSize) ? parsedMaxChainSize : 8,
+            maxChainSize: Number.isFinite(parsedMaxChainSize) ? parsedMaxChainSize : 4,
             maxResults: Number.isFinite(parsedMaxResults) ? parsedMaxResults : 20,
             maxListings: 240
           });
