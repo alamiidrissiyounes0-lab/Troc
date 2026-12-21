@@ -198,7 +198,7 @@ export async function rerankSwapMatchesSemantically({ matches, listings, embed }
  * the deterministic lexical filter finds nothing. It is bounded by maxListings
  * and never creates or accepts an exchange.
  */
-export async function discoverSemanticSwapMatches({ listings, userId, embed, threshold = 0.72, maxChainSize = 8, maxResults = 20, maxListings = 240, maxPathExpansions = 5_000, maxNeighborsPerListing = 12 }) {
+export async function discoverSemanticSwapMatches({ listings, userId, embed, threshold = 0.72, maxChainSize = 4, maxResults = 20, maxListings = 240, maxPathExpansions = 5_000, maxNeighborsPerListing = 12 }) {
   if (typeof embed !== 'function') throw new TypeError('EMBEDDING_PROVIDER_REQUIRED');
   if (!userId || !Array.isArray(listings)) throw new TypeError('INVALID_MATCHING_INPUT');
   // A listing ID identifies one graph node. Duplicate IDs would overwrite
@@ -219,7 +219,7 @@ export async function discoverSemanticSwapMatches({ listings, userId, embed, thr
   const mine = semanticEligible.filter(item => item.ownerUserId === userId);
   const others = semanticEligible.filter(item => item.ownerUserId !== userId);
   const poolLimit = Math.max(2, Math.min(500, Number(maxListings) || 120));
-  const maxSize = Math.max(3, Math.min(8, Number(maxChainSize) || 8));
+  const maxSize = Math.max(3, Math.min(4, Number(maxChainSize) || 4));
   const neighborLimit = Math.max(1, Math.min(30, Number(maxNeighborsPerListing) || 12));
   const expansionLimit = Math.max(100, Math.min(20_000, Number(maxPathExpansions) || 5_000));
   // Reserve at least two thirds of the bounded pool for other members. A user
