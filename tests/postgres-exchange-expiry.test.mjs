@@ -30,7 +30,7 @@ test('expired consent releases reserved listings and reservation rows before can
   const workflow = createPostgresExchangeWorkflow(pool);
   await assert.rejects(() => workflow.consentExchange('exchange-id', 'user-a', true), /EXCHANGE_EXPIRED/);
   const sql = pool.calls.map(call => call.sql);
-  const memberCheck = sql.findIndex(value => value.includes('SELECT 1 FROM exchange_participants WHERE exchange_id=$1 AND user_id=$2'));
+  const memberCheck = sql.findIndex(value => value.includes('SELECT consented_at FROM exchange_participants WHERE exchange_id=$1 AND user_id=$2'));
   const releaseListings = sql.findIndex(value => value.includes("UPDATE listings l SET status='PUBLISHED'"));
   const releaseReservations = sql.findIndex(value => value.includes('DELETE FROM listing_reservations WHERE exchange_id=$1'));
   const cancelExchange = sql.findIndex(value => value.includes("UPDATE exchanges SET state='CANCELLED'"));
