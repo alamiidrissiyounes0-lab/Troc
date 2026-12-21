@@ -490,7 +490,7 @@ class _HomeScreenState extends State<HomeScreen> {
       content: DropdownButtonFormField<int>(
         value: participantCount,
         decoration: const InputDecoration(labelText: 'Nombre de participants'),
-        items: List.generate(6, (index) => index + 3).map((count) => DropdownMenuItem(value: count, child: Text('$count participants'))).toList(),
+        items: List.generate(2, (index) => index + 3).map((count) => DropdownMenuItem(value: count, child: Text('$count participants'))).toList(),
         onChanged: (value) => setDialogState(() => participantCount = value ?? 3),
       ),
       actions: [
@@ -501,7 +501,7 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   Future<void> _proposeCircularExchange(int participantCount, {String? suggestedOwnListingId, List<String> suggestedExternalListingIds = const []}) async {
-    if (participantCount < 3 || participantCount > 8) return;
+    if (participantCount < 3 || participantCount > 4) return;
     List<Map<String, dynamic>> mine;
     List<Map<String, dynamic>> candidates;
     try {
