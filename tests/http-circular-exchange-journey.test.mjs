@@ -17,8 +17,8 @@ function call(handler, { method='GET', url='/', body, cookie } = {}) {
   return pending.then(() => ({ status:res.status, headers:res.headers, body:res.body ? JSON.parse(res.body) : null }));
 }
 
-for (const count of [3,4]) {
-  test(`HTTP circular journey: ${count} members consent and complete every routed transfer`, async () => {
+for (const count of [3,4,5]) {
+  test(count === 5 ? 'HTTP circular proposal rejects five participants' : `HTTP circular journey: ${count} members consent and complete every routed transfer`, async () => {
     const repository = attachMemoryExchangeWorkflow(createMemoryRepository());
     const handler = createHandler({ repository, authService:createAuthService({ repository }) });
     const members = [];
@@ -50,6 +50,11 @@ for (const count of [3,4]) {
       participantIds:members.map(m=>m.id),
       listings:listings.map((listing,i)=>({listingId:listing.id,offeredByUserId:members[i].id}))
     }});
+    if (count === 5) {
+      assert.equal(proposal.status,409,JSON.stringify(proposal.body));
+      assert.equal(proposal.body.error,'INVALID_PARTICIPANTS');
+      return;
+    }
     assert.equal(proposal.status,201,JSON.stringify(proposal.body));
     assert.equal(proposal.body.exchange.exchangeType,'CIRCULAR');
     const exchangeId = proposal.body.exchange.id;
