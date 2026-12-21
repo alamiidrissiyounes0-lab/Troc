@@ -12,7 +12,7 @@ Dernière vérification du dépôt : 21 décembre 2026.
 - Suite automatisée de cette archive : 512 tests, 497 réussis, 0 échec, 15 ignorés.
 - Les tests PostgreSQL ignorés ne constituent pas une validation sur une base réelle.
 
-Un workflow CI supplémentaire est ajouté dans `.github/workflows/ci.yml`. Il doit exécuter les contrôles de syntaxe, les tests, la vérification du manifeste et la construction Docker à chaque push sur `main` et sur les pull requests.
+Le workflow CI `.github/workflows/ci.yml` est configuré pour exécuter les contrôles de syntaxe, les tests, la vérification du manifeste et la construction Docker à chaque push sur `main` et sur les pull requests. Son résultat doit être vérifié dans GitHub Actions ; sa configuration seule ne prouve pas que les contrôles ont réussi.
 
 ## État PostgreSQL connu
 
@@ -32,7 +32,7 @@ Un workflow CI supplémentaire est ajouté dans `.github/workflows/ci.yml`. Il d
 
 ## Limite importante
 
-Le serveur démarre en mode mémoire si `DATABASE_URL` est absent. Ce mode est réservé au développement : les données ne sont pas persistantes. Le contrôle de pré-déploiement doit donc être exécuté et le service ne doit pas être annoncé comme opérationnel tant que PostgreSQL, HTTPS et le client Android ne sont pas réellement raccordés.
+Le serveur refuse de démarrer en production si `DATABASE_URL` ou `PGSSL=true` est absent. Le stockage mémoire est réservé au développement et ses données ne sont pas persistantes. Le contrôle de pré-déploiement doit donc être exécuté et le service ne doit pas être annoncé comme opérationnel tant que PostgreSQL, HTTPS et le client Android ne sont pas réellement raccordés.
 
 Aucun compte personnel, nom de société, mot de passe, jeton ou URL de connexion contenant un secret ne doit être ajouté au dépôt.
 
