@@ -163,6 +163,7 @@ export function attachMemoryExchangeWorkflow(repository, seed = {}) {
       if (consent !== true) throw new Error('EXPLICIT_CONSENT_REQUIRED');
       await assertActiveExchangeParticipants(x.participantIds);
       await assertNoBlockedParticipants(x.participantIds);
+      if (x.consents?.[actorUserId] === true) return structuredClone(x);
       const nextConsents = { ...x.consents, [actorUserId]: true };
       const all = x.participantIds.every(id => nextConsents[id] === true);
       if (all) {
