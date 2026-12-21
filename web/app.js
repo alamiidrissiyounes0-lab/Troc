@@ -1132,9 +1132,11 @@ function syncListingModeFields() {
   const isGoodsOnly = mode === 'LOAN_FREE' || mode === 'LOAN_FOR_SERVICE';
   const typeSelect = $('#listing-form select[name=listingType]');
   const serviceField = $('#loan-service-field');
+  const serviceInput = $('#listing-form [name=loanServiceDescription]');
   if (typeSelect && isGoodsOnly) typeSelect.value = 'GOODS';
   if (typeSelect) [...typeSelect.options].forEach(option => { option.disabled = isGoodsOnly && option.value !== 'GOODS'; });
   if (serviceField) serviceField.hidden = mode !== 'LOAN_FOR_SERVICE';
+  if (serviceInput) serviceInput.required = mode === 'LOAN_FOR_SERVICE';
 }
 listingModeSelect?.addEventListener('change', syncListingModeFields);
 syncListingModeFields();
