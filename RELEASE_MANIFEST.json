@@ -370,7 +370,7 @@
     {
       "path": "mobile/lib/src/api_client.dart",
       "size": 20519,
-      "sha256": "955878441d4ef8d24678b08ccdf3d0a2e9a99cf0435c37e5c58880fa2d577de2"
+      "sha256": "d2c4528b2be092b5981158e000f2fc9c3b2012b594499a79bf96a2e4e0def3c3"
     },
     {
       "path": "mobile/pubspec.yaml",
@@ -979,8 +979,8 @@
     },
     {
       "path": "tests/mobile-swap-matches-contract.test.mjs",
-      "size": 2341,
-      "sha256": "2510019ae8a4d4b191f26f6e125583f89becc2b68449b01b218e52a2217509e9"
+      "size": 2435,
+      "sha256": "ad0eafa801380f69810c5841633130ff6ddedd34967460d23bc4f306b634b56c"
     },
     {
       "path": "tests/notification-delivery-worker.test.mjs",
