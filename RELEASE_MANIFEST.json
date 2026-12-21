@@ -359,8 +359,8 @@
     },
     {
       "path": "mobile/lib/main.dart",
-      "size": 109849,
-      "sha256": "a13103ae93d9230fce5608c5c779ebb8d64e4808e5183afe2e53f6ea346a8a86"
+      "size": 109901,
+      "sha256": "081002b9b0a3ee3ccaeb6e2dafb4ac16ad50dac769f6e62ef3d0798759996801"
     },
     {
       "path": "mobile/lib/src/api_client.dart",
