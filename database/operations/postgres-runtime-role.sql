@@ -87,8 +87,12 @@ REVOKE EXECUTE ON FUNCTION troc_validate_exchange_listing_assignment() FROM PUBL
 -- Each migration must grant only the access required by its repositories.
 ALTER DEFAULT PRIVILEGES FOR ROLE neondb_owner IN SCHEMA public
   REVOKE ALL ON TABLES FROM troc_app;
-ALTER DEFAULT PRIVILEGES FOR ROLE neondb_owner IN SCHEMA public
-  REVOKE ALL ON TABLES FROM troc_runtime;
+DO $
+BEGIN
+  IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'troc_runtime') THEN
+    EXECUTE 'ALTER DEFAULT PRIVILEGES FOR ROLE neondb_owner IN SCHEMA public REVOKE ALL ON TABLES FROM troc_runtime';
+  END IF;
+END $;
 ALTER DEFAULT PRIVILEGES FOR ROLE neondb_owner IN SCHEMA public
   GRANT USAGE, SELECT ON SEQUENCES TO troc_app;
 ALTER DEFAULT PRIVILEGES FOR ROLE neondb_owner
