@@ -7,7 +7,9 @@ let pool;
 const fixtureUserIds = [];
 const fixtureListingIds = [];
 const fixtureExchangeIds = [];
-const fixtureLoanIds = [];\nconst fixtureDonationIds = [];\nconst fixtureFreeLoanIds = [];
+const fixtureLoanIds = [];
+const fixtureDonationIds = [];
+const fixtureFreeLoanIds = [];
 
 before(async () => {
   if (!liveTest) return;
@@ -28,7 +30,13 @@ before(async () => {
 after(async () => {
   if (!pool) return;
   try {
-    if (fixtureDonationIds.length) {\n      await pool.query('DELETE FROM donations WHERE id = ANY($1::uuid[])', [fixtureDonationIds]);\n    }\n    if (fixtureFreeLoanIds.length) {\n      await pool.query('DELETE FROM free_loans WHERE id = ANY($1::uuid[])', [fixtureFreeLoanIds]);\n    }\n    if (fixtureLoanIds.length) {
+    if (fixtureDonationIds.length) {
+      await pool.query('DELETE FROM donations WHERE id = ANY($1::uuid[])', [fixtureDonationIds]);
+    }
+    if (fixtureFreeLoanIds.length) {
+      await pool.query('DELETE FROM free_loans WHERE id = ANY($1::uuid[])', [fixtureFreeLoanIds]);
+    }
+    if (fixtureLoanIds.length) {
       await pool.query('DELETE FROM admin_loan_for_service_decisions WHERE loan_id = ANY($1::uuid[])', [fixtureLoanIds]);
       await pool.query('DELETE FROM loans_for_service WHERE id = ANY($1::uuid[])', [fixtureLoanIds]);
     }
