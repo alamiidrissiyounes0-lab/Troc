@@ -1100,7 +1100,7 @@
     {
       "path": "tests/release-version-contract.test.mjs",
       "size": 1196,
-      "sha256": "6db6014ab14c44c6541889d169b1f3843b5400ce238e584f400e58742a58579b"
+      "sha256": "ef7a7c9e08235b6053127026aa119627099a1f3ce9a360ad582d962c888e7363"
     },
     {
       "path": "tests/schema-contract.test.mjs",
