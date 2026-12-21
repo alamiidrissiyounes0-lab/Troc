@@ -1129,10 +1129,12 @@ $('#publish-cta').addEventListener('click', openPublish);
 const listingModeSelect = $('#listing-form select[name=listingMode]');
 function syncListingModeFields() {
   const mode = listingModeSelect?.value || 'EXCHANGE';
-  const isGoodsOnly = mode === 'LOAN_FREE';
+  const isGoodsOnly = mode === 'LOAN_FREE' || mode === 'LOAN_FOR_SERVICE';
   const typeSelect = $('#listing-form select[name=listingType]');
+  const serviceField = $('#loan-service-field');
   if (typeSelect && isGoodsOnly) typeSelect.value = 'GOODS';
   if (typeSelect) [...typeSelect.options].forEach(option => { option.disabled = isGoodsOnly && option.value !== 'GOODS'; });
+  if (serviceField) serviceField.hidden = mode !== 'LOAN_FOR_SERVICE';
 }
 listingModeSelect?.addEventListener('change', syncListingModeFields);
 syncListingModeFields();
@@ -1142,7 +1144,7 @@ $('#listing-form').addEventListener('submit', async (event) => {
   const form = new FormData(event.currentTarget);
   const estimated = form.get('estimatedValue');
   const body = {
-    listingType: form.get('listingType'), listingMode: form.get('listingMode') || 'EXCHANGE', title: form.get('title'), description: form.get('description'),
+    listingType: form.get('listingType'), listingMode: form.get('listingMode') || 'EXCHANGE', loanServiceDescription: form.get('listingMode') === 'LOAN_FOR_SERVICE' ? String(form.get('loanServiceDescription') || '').trim() : null, title: form.get('title'), description: form.get('description'),
     category: form.get('category'), city: form.get('city'), estimatedValue: estimated === '' ? null : Number(estimated)
   };
   const status = $('#listing-status');
