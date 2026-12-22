@@ -1,3 +1,17 @@
+# Mise à jour de référence — 22 décembre 2026 (commit `7b10fba`)
+
+- Le workflow Android GitHub Actions `51049502203` a terminé avec succès : génération de la plateforme native, analyse Flutter, tests Flutter (1 réussi), compilation `app-debug.apk`, contrôles API/release, build Docker, dépôt de l'artefact et commit du projet Android sur `main`.
+- Commit de génération : `7b10fba8d313bea752da413ffa5eb230de5d8a15`. Le dossier `mobile/android/` est désormais versionné ; 20 fichiers Android ont été ajoutés.
+- Contrôles Node du workflow : 538 tests, 520 réussis, 0 échec, 18 ignorés. Manifeste : 1 455 fichiers vérifiés, aucun fichier manquant, ajouté ou modifié. Build Docker réussi.
+- Artefact `troc-android-debug-apk` disponible jusqu'au 29 décembre 2026. C'est un APK debug, pas un APK release signé ni une publication Play Store.
+- Identifiant Android actuel `com.example.troc_mobile` : provisoire, à remplacer avant distribution. L'URL API de production n'est pas configurée.
+- Les 18 tests ignorés ne prouvent pas une intégration PostgreSQL live ; le secret GitHub `TROC_TEST_DATABASE_URL` est absent. La base Neon de test avait déjà été vérifiée pour les migrations 001–035 et les permissions du rôle runtime, mais la CI courante n'exécute pas les tests PostgreSQL live.
+- La base Neon de production reste sans tables TROC ; aucune migration de production n'a été exécutée. HTTPS/API hébergée, stockage photo persistant, sauvegarde/restauration, tests bout en bout réels, configuration Android de production et validations juridiques restent à faire.
+
+Les entrées ci-dessous sont des instantanés historiques de versions précédentes ; leurs nombres de tests, migrations et fichiers ne décrivent pas l'état courant lorsqu'ils contredisent cette mise à jour.
+
+---
+
 # TROC — état de référence du projet
 
 Dernière base de travail : **3.172.0**. Ce document est le point de reprise à lire en premier dans toute nouvelle conversation ou reprise de travail.
