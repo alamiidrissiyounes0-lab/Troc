@@ -6,7 +6,7 @@ const source = await readFile(new URL('../mobile/lib/main.dart', import.meta.url
 
 test('a build-time API URL is authoritative for account entry', () => {
   assert.match(source, /static const _configuredApiUrl = String\.fromEnvironment\('TROC_API_URL'\)/);
-  assert.match(source, /configuredUrl\.isNotEmpty \? configuredUrl : _url\.text\.trim\(\)/);
+  assert.match(source, /configuredUrl\.isNotEmpty \? configuredUrl : \(widget\.requireConfiguredApi \? '' : _url\.text\.trim\(\)\)/);
 });
 
 test('the production API URL cannot be edited in the mobile app', () => {
