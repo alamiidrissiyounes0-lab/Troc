@@ -54,6 +54,15 @@ test('PostgreSQL live: runtime role cannot alter audit records or access migrati
     assert.equal(role[attribute], false, `runtime role must not have ${attribute}`);
   }
 
+  const functions = await pool.query(`
+    SELECT has_function_privilege(current_user, 'public.reserve_exchange_listings(uuid)', 'EXECUTE') AS can_reserve,
+           has_function_privilege(current_user, 'public.copy_notification_to_inbox()', 'EXECUTE') AS can_call_notification_trigger,
+           has_function_privilege(current_user, 'public.troc_claim_exchange_listing()', 'EXECUTE') AS can_call_claim_trigger
+  `);
+  assert.equal(functions.rows[0].can_reserve, true);
+  assert.equal(functions.rows[0].can_call_notification_trigger, false);
+  assert.equal(functions.rows[0].can_call_claim_trigger, false);
+
   const audit = await pool.query(`
     SELECT table_name,
            has_table_privilege(current_user, format('public.%I', table_name), 'SELECT') AS can_select,
