@@ -330,7 +330,7 @@
     {
       "path": "docs/NEON_FUNCTIONS.md",
       "size": 2680,
-      "sha256": "a31d0aaacc4edc36bff220dd7066531941a7edddef1fcc24b2ef23309c90af03"
+      "sha256": "fcfbdcb51a53372346458a260c16d155ad3deb7c0ecf8a7316347d1aeac8f237"
     },
     {
       "path": "docs/NEON_PRIVATE_PHOTO_STORAGE.md",
@@ -525,7 +525,7 @@
     {
       "path": "package.json",
       "size": 11691,
-      "sha256": "2750476cc076fd8ae55a181bdac25722f56a2f3ee310e13530b7dfeb15393c57"
+      "sha256": "7762458f24bc7e90b47158ba1a51e267cb19afd982e0cd735cd64353d2fe60fe"
     },
     {
       "path": "README.md",
@@ -610,7 +610,7 @@
     {
       "path": "src/deployment/fetch-adapter.js",
       "size": 4518,
-      "sha256": "266abe13f9b98b72a2d0472dba466b190631f53e8f42c1c8ccd59c50ce6b79ea"
+      "sha256": "39eb4defea046cb6aa3f47805a46774d70db36d8e75cf3d85bef37d5de576065"
     },
     {
       "path": "src/deployment/persistence-mode.js",
@@ -685,7 +685,7 @@
     {
       "path": "src/neon-function.js",
       "size": 3640,
-      "sha256": "586da6fd8e43d836445a535468d0cd5b41631e858760a52b97c2cb0c674cffa8"
+      "sha256": "fdba1616eab055eb0564bfd544ea63a1de26352917e45ed8b020f11f70a369f7"
     },
     {
       "path": "src/repositories/memory-donation-workflow.js",
@@ -1155,7 +1155,7 @@
     {
       "path": "tests/neon-fetch-adapter.test.mjs",
       "size": 2592,
-      "sha256": "e98cc04f2886bfc4309bd1b32359f72b1e7909dee6ff1745a4915efce1fa6965"
+      "sha256": "c529a0aceeeb609f61f547ac1b827c7580cbae42a6aa42e4d85d36e34297f806"
     },
     {
       "path": "tests/neon-object-photo-storage.test.mjs",
