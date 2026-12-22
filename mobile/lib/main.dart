@@ -727,9 +727,6 @@ class _HomeScreenState extends State<HomeScreen> {
         if (mode == 'EXCHANGE') TextFormField(controller: wantedTitle, decoration: const InputDecoration(labelText: 'Ce que vous recherchez (important pour SWAP)'), maxLength: 140, validator: (v) => (v != null && v.trim().isNotEmpty && v.trim().length < 2) ? '2 caractères minimum' : null),
         if (mode == 'EXCHANGE') TextFormField(controller: wantedDescription, decoration: const InputDecoration(labelText: 'Précisions sur ce que vous recherchez (facultatif)'), minLines: 2, maxLines: 3, maxLength: 2000),
 
-        if (mode == 'EXCHANGE') TextFormField(controller: wantedTitle, decoration: const InputDecoration(labelText: 'Ce que vous recherchez (important pour SWAP)'), maxLength: 140, validator: (v) => (v != null && v.trim().isNotEmpty && v.trim().length < 2) ? '2 caractères minimum' : null),
-        if (mode == 'EXCHANGE') TextFormField(controller: wantedDescription, decoration: const InputDecoration(labelText: 'Précisions sur ce que vous recherchez (facultatif)'), minLines: 2, maxLines: 3, maxLength: 2000),
-
         TextFormField(controller: category, decoration: const InputDecoration(labelText: 'Catégorie'), validator: (v) => (v ?? '').trim().isEmpty ? 'Catégorie obligatoire' : null),
         TextFormField(controller: city, decoration: const InputDecoration(labelText: 'Ville'), validator: (v) => (v ?? '').trim().isEmpty ? 'Ville obligatoire' : null),
         TextFormField(controller: estimated, decoration: const InputDecoration(labelText: 'Valeur indicative (MAD, facultatif)'), keyboardType: const TextInputType.numberWithOptions(decimal: true), validator: (v) { if ((v ?? '').trim().isEmpty) return null; return num.tryParse(v!.trim()) == null || num.parse(v.trim()) < 0 ? 'Valeur invalide' : null; }),
@@ -776,6 +773,9 @@ class _HomeScreenState extends State<HomeScreen> {
         DropdownButtonFormField<String>(value: type, decoration: const InputDecoration(labelText: 'Type'), items: [const DropdownMenuItem(value: 'GOODS', child: Text('Bien')), if (mode != 'LOAN_FOR_SERVICE' && mode != 'LOAN_FREE') const DropdownMenuItem(value: 'SERVICE', child: Text('Service'))], onChanged: busy || mode == 'LOAN_FOR_SERVICE' || mode == 'LOAN_FREE' ? null : (v) => setDialogState(() => type = v ?? 'GOODS')),
         TextFormField(controller: title, decoration: const InputDecoration(labelText: 'Titre'), maxLength: 140, validator: (v) => (v ?? '').trim().length < 3 ? '3 caractères minimum' : null),
         TextFormField(controller: description, decoration: const InputDecoration(labelText: 'Description'), minLines: 2, maxLines: 5, maxLength: 5000, validator: (v) => (v ?? '').trim().length < 10 ? '10 caractères minimum' : null),
+        if (mode == 'EXCHANGE') TextFormField(controller: wantedTitle, decoration: const InputDecoration(labelText: 'Ce que vous recherchez (important pour SWAP)'), maxLength: 140, validator: (v) => (v != null && v.trim().isNotEmpty && v.trim().length < 2) ? '2 caractères minimum' : null),
+        if (mode == 'EXCHANGE') TextFormField(controller: wantedDescription, decoration: const InputDecoration(labelText: 'Précisions sur ce que vous recherchez (facultatif)'), minLines: 2, maxLines: 3, maxLength: 2000),
+
         TextFormField(controller: category, decoration: const InputDecoration(labelText: 'Catégorie'), validator: (v) => (v ?? '').trim().isEmpty ? 'Catégorie obligatoire' : null),
         TextFormField(controller: city, decoration: const InputDecoration(labelText: 'Ville'), validator: (v) => (v ?? '').trim().isEmpty ? 'Ville obligatoire' : null),
         TextFormField(controller: estimated, decoration: const InputDecoration(labelText: 'Valeur indicative (MAD, facultatif)'), keyboardType: const TextInputType.numberWithOptions(decimal: true), validator: (v) { if ((v ?? '').trim().isEmpty) return null; final n = num.tryParse(v!.trim()); return n == null || n < 0 ? 'Valeur invalide' : null; }),
