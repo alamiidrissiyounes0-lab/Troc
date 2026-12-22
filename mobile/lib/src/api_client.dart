@@ -356,6 +356,13 @@ class TrocApiClient {
     return Map<String, dynamic>.from(transfer);
   }
 
+  Future<Map<String, dynamic>> confirmExchangeCompletion(String exchangeId) async {
+    final result = await _request('POST', '/api/v1/exchanges/${Uri.encodeComponent(exchangeId)}/confirm-completion', authenticated: true, body: const {});
+    final exchange = result['exchange'];
+    if (exchange is! Map) throw const TrocApiException('INVALID_EXCHANGE_RESPONSE', 502);
+    return Map<String, dynamic>.from(exchange);
+  }
+
   Future<List<dynamic>> myExchanges() async {
     final result = await _request('GET', '/api/v1/my/exchanges', authenticated: true);
     final value = result['exchanges'];
