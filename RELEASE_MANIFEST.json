@@ -223,6 +223,11 @@
       "sha256": "0d5ec40666470e84cc59a855bc08680b88a1b198e25ff5942df93cd823b7c3b8"
     },
     {
+      "path": "docs/ANDROID-DEMO.md",
+      "size": 2565,
+      "sha256": "97fee6e40e4e870b8b69eea77fcc20957ca9036060cf7c0618d59b789532a09c"
+    },
+    {
       "path": "docs/AUTHENTICATION.md",
       "size": 2559,
       "sha256": "736a1d18db5d41eb1ae8a07be0bd0955258b8bf63a62802d6d39e247d7a3eb12"
