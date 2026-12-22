@@ -1,3 +1,9 @@
+> **État vérifié — 22 décembre 2026, après fusion de la PR #7**  
+> `main` contient le correctif du manifeste (commit `909e229bf962c86b65036a56aeac7c7962a3ff93`) : 265 fichiers reproductibles, artefacts Flutter/Android générés exclus. La CI de la PR #7 a réussi sur les trois jobs : contrôles Node et manifeste, Flutter analyse/tests, build Docker. Elle a exécuté 539 tests Node (521 réussis, 0 échec, 18 ignorés). La CI de la PR documentaire #8 (run #233) a réussi sur les trois jobs : contrôles Node et manifeste, analyse/tests Flutter et build Docker.  
+> Les PR #2 (SWAP, limite de 4 participants et confirmation finale), #3 (durcissement PostgreSQL et tests litiges), #4 et #5 (projet Android natif et correctif Flutter) sont déjà fusionnées dans `main`.  
+> La branche Neon de test a fait l'objet d'une vérification indépendante : 35 migrations (001–035) et empreintes 35/35 concordantes. Les tests PostgreSQL live ne sont pas exécutés dans la CI faute de `TROC_TEST_DATABASE_URL`. La base Neon de production reste non migrée.  
+> L'APK généré est un APK debug uniquement ; l'identifiant Android reste provisoire (`com.example.troc_mobile`), l'URL API HTTPS de production n'est pas configurée et le déploiement public n'est pas prêt.  
+
 # TROC — noyau technique (version 3.172.0)
 
 Plateforme de mise en relation pour échanger des biens et services, donner gratuitement sans contrepartie et prêter temporairement des biens selon deux modalités distinctes : `LOAN_FOR_SERVICE` (prêt contre un service convenu) et `LOAN_FREE` (prêt sans contrepartie, avec restitution du même bien). Ces deux modalités coexistent et doivent rester disponibles. Aucun paiement, crédit ou token interne ne transite dans les échanges.
@@ -7,7 +13,7 @@ Plateforme de mise en relation pour échanger des biens et services, donner grat
 - Base de code de référence : TROC 3.172.0 ; dépôt privé GitHub, branche `main`.
 - Validation de l'archive 3.172.0 : 512 tests, 497 réussis, 0 échec et 15 ignorés ; contrôle syntaxique et manifeste de 236 fichiers validés lors de l'import.
 - Validation CI du commit `d9bf0aa` : 523 tests Node exécutés (508 réussis, 0 échec, 15 ignorés), analyse Flutter et test mobile réussis, manifeste SHA-256 vérifié et image Docker construite.
-- Neon PostgreSQL 18.7 : les 33 migrations (001 à 033) sont présentes dans la base isolée `troc_test` de la branche `troc-schema-test` ; 34 tables et 99 index sont visibles. Cette vérification de schéma ne remplace pas les tests d'intégration métier PostgreSQL.
+- Neon PostgreSQL 18.7 : les 35 migrations (001 à 035) sont présentes dans la base isolée `troc_test` de la branche `troc-schema-test` ; 34 tables et 99 index sont visibles. Cette vérification de schéma ne remplace pas les tests d'intégration métier PostgreSQL.
 - La base de production `neondb` reste sans table TROC : aucune migration de production n'a été lancée.
 - Le workflow CI exécute les tests Node, le contrôle syntaxique, le manifeste, le build Docker, l'analyse Flutter et les tests Flutter. Vérifier le résultat du dernier run dans GitHub Actions avant de considérer ces contrôles comme réussis.
 - L'application n'est pas encore prête à publier : hébergement HTTPS, configuration des secrets et du stockage persistant, tests réels de bout en bout et validation Android restent nécessaires.

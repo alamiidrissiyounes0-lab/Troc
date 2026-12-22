@@ -244,8 +244,8 @@
     },
     {
       "path": "docs/DEPLOYMENT_STATUS_3_172.md",
-      "size": 5215,
-      "sha256": "17456fd126df5a2aa309a7cf9151b7b53e9b8d059c448929582082327bba28bb"
+      "size": 6304,
+      "sha256": "2d8722ba8036f3f8a651c53fbf8bf5901b5a386a7270790f58ba5d81e742f6fa"
     },
     {
       "path": "docs/EXCHANGE_NEGOTIATION.md",
@@ -339,8 +339,8 @@
     },
     {
       "path": "docs/POSTGRESQL_VALIDATION_RUNBOOK.md",
-      "size": 6435,
-      "sha256": "2daeba63eef79009f793afc73220c1c3b6ad84641726d5f680a7d1c091d47812"
+      "size": 7726,
+      "sha256": "e3c248cb26d64c6d9ef22d78647610ff9b6d3ff1f04d8b1c73671508d8a35933"
     },
     {
       "path": "docs/PRODUCT_MODES.md",
@@ -354,8 +354,8 @@
     },
     {
       "path": "docs/PROJECT_STATE.md",
-      "size": 145699,
-      "sha256": "40c4d115321055178b1e252cb5f34db6e4f5cbd8cbf5c9b70248374460b490f2"
+      "size": 146977,
+      "sha256": "0a29bf047c559a44114a45be7026cfe9ca31dff230241d40d84967ea4befba87"
     },
     {
       "path": "docs/VALIDATION_LEDGER.md",
@@ -499,8 +499,8 @@
     },
     {
       "path": "README.md",
-      "size": 65085,
-      "sha256": "da638d55bc60322f912ace75fa29f05edb35ddb5883743dfc96e6f83798adb66"
+      "size": 66363,
+      "sha256": "8ab97b724045bf1532ad5af2b2e39ab33df817a45af177c5e5c47d1132681c2f"
     },
     {
       "path": "scripts/backup.sh",
