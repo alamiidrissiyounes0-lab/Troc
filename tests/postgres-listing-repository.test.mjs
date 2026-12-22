@@ -4,9 +4,9 @@ import { createPostgresListingRepository } from '../src/repositories/postgres-li
 function poolWith(handler) { const calls=[]; return { calls, async query(sql, params) { calls.push({sql,params}); return handler(sql,params); } }; }
 test('requiert un pool compatible', () => assert.throws(() => createPostgresListingRepository(null), /pool/));
 test('crée une annonce avec paramètres SQL et valeur MAD', async () => {
- const p=poolWith((sql,params)=>({rows:[{id:'l1',owner_user_id:params[0],listing_type:params[1],listing_mode:params[2],loan_service_description:params[3],title:params[4],description:params[5],category:params[6],city:params[7],estimated_value:params[8],currency:'MAD',status:'PUBLISHED'}]}));
- const repo=createPostgresListingRepository(p); const item=await repo.createListing('u1',{listingType:'GOODS',title:'Vélo',description:'Vélo bien entretenu et disponible.',category:'Sport',city:'Rabat'});
- assert.equal(item.id,'l1'); assert.equal(p.calls.length,1); assert.match(p.calls[0].sql,/\$1/); assert.equal(p.calls[0].params[0],'u1');
+ const p=poolWith((sql,params)=>({rows:[{id:'l1',owner_user_id:params[0],listing_type:params[1],listing_mode:params[2],loan_service_description:params[3],title:params[4],description:params[5],wanted_title:params[6],wanted_description:params[7],category:params[8],city:params[9],estimated_value:params[10],currency:'MAD',status:'PUBLISHED'}]}));
+ const repo=createPostgresListingRepository(p); const item=await repo.createListing('u1',{listingType:'GOODS',title:'Vélo',description:'Vélo bien entretenu et disponible.',category:'Sport',city:'Rabat',wantedTitle:'Ordinateur',wantedDescription:'Portable en bon état'});
+ assert.equal(item.id,'l1'); assert.equal(item.wantedTitle,'Ordinateur'); assert.equal(item.wantedDescription,'Portable en bon état'); assert.equal(p.calls.length,1); assert.match(p.calls[0].sql,/\$1/); assert.equal(p.calls[0].params[0],'u1');
 });
 test('borne la pagination à 50 résultats', async () => { const p=poolWith(()=>({rows:[]})); await createPostgresListingRepository(p).searchListings({limit:500,offset:-3}); assert.equal(p.calls[0].params[4],50); assert.equal(p.calls[0].params[5],0); });
 test('public search uses case-insensitive partial city and category matching', async () => {
@@ -67,4 +67,27 @@ test('owner listings query includes all statuses but remains scoped to an active
  assert.match(p.calls[0].sql,/ORDER BY l.updated_at DESC, l.created_at DESC, l.id/);
  assert.doesNotMatch(p.calls[0].sql,/l\.status\s*=\s*'PUBLISHED'/);
  assert.deepEqual(p.calls[0].params,['u1',50,0]);
+});
+
+test('embedding persistence repository reads only requested listing IDs', async () => {
+ const p=poolWith(()=>({rows:[]})); const repo=createPostgresListingRepository(p);
+ await repo.getSwapListingEmbeddings(['l1','l2','l1']);
+ assert.match(p.calls[0].sql,/FROM swap_listing_embeddings WHERE listing_id = ANY\(\$1::uuid\[\]\)/);
+ assert.deepEqual(p.calls[0].params,[['l1','l2']]);
+});
+test('embedding persistence uses parameterized vector upsert', async () => {
+ const p=poolWith(()=>({rows:[{listing_id:'l1'}]})); const repo=createPostgresListingRepository(p);
+ assert.equal(await repo.saveSwapListingEmbedding({listingId:'l1',model:'text-embedding-3-small',dimensions:1536,offerEmbedding:'[1,0]',needEmbedding:'[0,1]',contentFingerprint:'a'.repeat(64)}),true);
+ assert.match(p.calls[0].sql,/ON CONFLICT \(listing_id\) DO UPDATE/);
+ assert.match(p.calls[0].sql,/\$4::vector/);
+ assert.equal(p.calls[0].params[5],'a'.repeat(64));
+});
+test('updateListing persists explicit requested item fields', async () => {
+ const p=poolWith((sql,params)=>sql.includes('SELECT listing_mode, status')
+   ? {rows:[{listing_mode:'EXCHANGE',status:'PUBLISHED'}]}
+   : {rows:[{id:'l1',owner_user_id:'u1',listing_type:'GOODS',listing_mode:'EXCHANGE',title:'Vélo',description:'Description du vélo',wanted_title:params[7],wanted_description:params[8],category:'Sport',city:'Rabat',currency:'MAD',status:'PUBLISHED'}]});
+ const result=await createPostgresListingRepository(p).updateListing('l1','u1',{listingType:'GOODS',title:'Vélo',description:'Description du vélo',wantedTitle:'Ordinateur',wantedDescription:'Portable',category:'Sport',city:'Rabat'});
+ assert.equal(result.wantedTitle,'Ordinateur');
+ assert.equal(p.calls[1].params[7],'Ordinateur');
+ assert.equal(p.calls[1].params[8],'Portable');
 });
