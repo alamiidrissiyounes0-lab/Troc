@@ -11,7 +11,8 @@ The function slug is permanent once first deployed. The intended slug is `api`; 
 - `src/neon-function.js` composes the existing PostgreSQL repositories, authentication service, private Neon Object Storage adapter and optional semantic matching provider.
 - `src/deployment/fetch-adapter.js` bridges the existing Node `req/res` HTTP handler to the Web `Request/Response` contract used by Neon Functions.
 - Request bodies and SSE response bodies remain streamed.
-- Closing an SSE response emits the existing cleanup events so the PostgreSQL subscription and heartbeat are released.
+- Neon SSE uses bounded PostgreSQL cursor polling (`TROC_SSE_POLL_INTERVAL_MS`, default 1200 ms), not a pinned `LISTEN` connection. The cursor is initialized before streaming, messages are delivered in ascending ID order, and cancellation clears the next poll.
+- The classic Node server retains its existing PostgreSQL `LISTEN/NOTIFY` implementation; the polling adapter is applied only by the Neon Function entrypoint.
 - The function does not start the classic server, maintenance worker or notification-delivery worker. Those background responsibilities must be scheduled or moved to durable triggers before production launch.
 
 ## Branch and deployment safeguards
@@ -19,7 +20,7 @@ The function slug is permanent once first deployed. The intended slug is `api`; 
 1. Deploy and test only on the dedicated Neon test branch first.
 2. Confirm the branch has all required migrations and a private `troc-photos` bucket.
 3. Confirm Neon injects `DATABASE_URL` and the S3-compatible Object Storage credentials.
-4. Verify login, authenticated API calls, private photo upload/download/delete, SSE messaging, and cancellation/cleanup.
+4. Verify login, authenticated API calls, private photo upload/download/delete, SSE messaging under burst load, message ordering, and cancellation/cleanup.
 5. Verify the app can reach the test URL through its build-time `TROC_API_URL` setting.
 6. Do not deploy to the production branch until its database exists, all migrations are applied, storage is configured, and the owner explicitly approves production deployment.
 
