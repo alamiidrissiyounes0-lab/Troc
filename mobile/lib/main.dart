@@ -688,6 +688,8 @@ class _HomeScreenState extends State<HomeScreen> {
         if (meta.isNotEmpty) Padding(padding: const EdgeInsets.only(top: 8), child: Text(meta, style: Theme.of(context).textTheme.labelLarge)),
         if (amount != null) Padding(padding: const EdgeInsets.only(top: 8), child: Text('Valeur indicative : $amount ${value['currency'] ?? 'MAD'}')),
         const Divider(height: 28), Text(description),
+        if ((value['listingMode']?.toString() ?? 'EXCHANGE') == 'EXCHANGE' && (value['wantedTitle']?.toString().isNotEmpty ?? false)) Padding(padding: const EdgeInsets.only(top: 12), child: Text('Recherche : ${value['wantedTitle']}', style: const TextStyle(fontWeight: FontWeight.w600))),
+        if ((value['listingMode']?.toString() ?? 'EXCHANGE') == 'EXCHANGE' && (value['wantedDescription']?.toString().isNotEmpty ?? false)) Padding(padding: const EdgeInsets.only(top: 4), child: Text(value['wantedDescription'].toString())),
         if ((value['listingMode']?.toString() ?? 'EXCHANGE') == 'LOAN_FOR_SERVICE' && (value['loanServiceDescription']?.toString().isNotEmpty ?? false)) Padding(padding: const EdgeInsets.only(top: 12), child: Text('Service attendu : ${value['loanServiceDescription']}')),
         if ((value['listingMode']?.toString() ?? '') == 'LOAN_FREE') const Padding(padding: EdgeInsets.only(top: 12), child: Text('Prêt gratuit : aucun service, argent ou échange n’est demandé. Seul le retour du même bien est attendu.')),
         if ((value['listingMode']?.toString() ?? 'EXCHANGE') == 'DONATION') const Padding(padding: EdgeInsets.only(top: 12), child: Text('Don gratuit : aucune contrepartie ne peut être demandée au bénéficiaire.')),
