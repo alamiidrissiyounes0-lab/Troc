@@ -1,3 +1,9 @@
+> **État vérifié — 22 décembre 2026, après fusion de la PR #7**  
+> `main` contient le correctif du manifeste (commit `909e229bf962c86b65036a56aeac7c7962a3ff93`) : 265 fichiers reproductibles, artefacts Flutter/Android générés exclus. La CI de la PR #7 a réussi sur les trois jobs : contrôles Node et manifeste, Flutter analyse/tests, build Docker. Elle a exécuté 539 tests Node (521 réussis, 0 échec, 18 ignorés). Le nouveau run de validation de `main` (#231) est encore en cours au moment de cette mise à jour ; ne pas le déclarer réussi avant son résultat final.  
+> Les PR #2 (SWAP, limite de 4 participants et confirmation finale), #3 (durcissement PostgreSQL et tests litiges), #4 et #5 (projet Android natif et correctif Flutter) sont déjà fusionnées dans `main`.  
+> La branche Neon de test a fait l'objet d'une vérification indépendante : 35 migrations (001–035) et empreintes 35/35 concordantes. Les tests PostgreSQL live ne sont pas exécutés dans la CI faute de `TROC_TEST_DATABASE_URL`. La base Neon de production reste non migrée.  
+> L'APK généré est un APK debug uniquement ; l'identifiant Android reste provisoire (`com.example.troc_mobile`), l'URL API HTTPS de production n'est pas configurée et le déploiement public n'est pas prêt.  
+
 # TROC — noyau technique (version 3.172.0)
 
 Plateforme de mise en relation pour échanger des biens et services, donner gratuitement sans contrepartie et prêter temporairement des biens selon deux modalités distinctes : `LOAN_FOR_SERVICE` (prêt contre un service convenu) et `LOAN_FREE` (prêt sans contrepartie, avec restitution du même bien). Ces deux modalités coexistent et doivent rester disponibles. Aucun paiement, crédit ou token interne ne transite dans les échanges.
