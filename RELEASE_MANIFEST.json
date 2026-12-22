@@ -605,7 +605,7 @@
     {
       "path": "src/repositories/postgres-exchange-workflow.js",
       "size": 40537,
-      "sha256": "f526d9939dcba98621ef327a6a3a5fd583b1601728fda622f31461a8c8e841f5"
+      "sha256": "fcb07cb6623430fd3c19f3453fb0335a89880badca33bb757feb22e9b77761c3"
     },
     {
       "path": "src/repositories/postgres-free-loan-workflow.js",
@@ -830,7 +830,7 @@
     {
       "path": "tests/http-exchange-journey.test.mjs",
       "size": 5356,
-      "sha256": "53ca88cb78bf82ff7b5b2512e53d23603ab293b68c5ed195fe2103e0e5737a1d"
+      "sha256": "98396a92a09e65266d0be0837288e2f8d8c523cdb95fabbcae67d0113474f3e5"
     },
     {
       "path": "tests/listing-mode-exchange-guard.test.mjs",
@@ -880,7 +880,7 @@
     {
       "path": "tests/memory-listing-claims.test.mjs",
       "size": 4235,
-      "sha256": "174a16d7bf3ef0e6c11c63780c802c7a1ac3b78eede7fff46eedf2e81816de04"
+      "sha256": "489f1c96ba78a96b9487664fdaba8ff4a1e7a17f674aa7c3aac6917e0fd51cb6"
     },
     {
       "path": "tests/memory-loan-workflow.test.mjs",
@@ -1090,7 +1090,7 @@
     {
       "path": "tests/postgres-transfer-completion-state.test.mjs",
       "size": 1446,
-      "sha256": "e48b9fa10acc2eb6632f3a12b044186b84276fd7f8a191467bb4670d5899e8d9"
+      "sha256": "ed9104bf6639057b9b26af79d8baa50be319f3ec8a946484f81785086ce7afb6"
     },
     {
       "path": "tests/private-photo-storage.test.mjs",
@@ -1120,7 +1120,7 @@
     {
       "path": "tests/suspended-exchange-workflow.test.mjs",
       "size": 4471,
-      "sha256": "acabaaecd3e39dcd378de9c9557f65d2c3d9b85ae5418d087284653952c806ea"
+      "sha256": "313472fd9babb755bff60f756fc475b9b4d8a660ff2084657a33f833dc5e8039"
     },
     {
       "path": "tests/swap-diversity.test.mjs",
