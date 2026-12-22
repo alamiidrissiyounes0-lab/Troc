@@ -155,6 +155,33 @@ class _ApiSetupScreenState extends State<ApiSetupScreen> {
   void dispose() { _url.dispose(); _email.dispose(); _password.dispose(); _confirmPassword.dispose(); super.dispose(); }
   @override
   Widget build(BuildContext context) {
+    if (widget.requireConfiguredApi && _configuredApiUrl.trim().isEmpty) {
+      return Scaffold(
+        backgroundColor: const Color(0xFFF7F5EF),
+        body: SafeArea(child: Center(child: Padding(
+          padding: const EdgeInsets.all(24),
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 420),
+            child: Column(mainAxisSize: MainAxisSize.min, children: [
+              Container(width: 66, height: 66, decoration: BoxDecoration(color: const Color(0xFF174B3A), borderRadius: BorderRadius.circular(21)), child: const Icon(Icons.sync_alt_rounded, color: Colors.white, size: 36)),
+              const SizedBox(height: 18),
+              const Text('TROC', style: TextStyle(color: Color(0xFF182820), fontSize: 27, fontWeight: FontWeight.w900, letterSpacing: 1.2)),
+              const SizedBox(height: 22),
+              const Text('Configuration du serveur indisponible', textAlign: TextAlign.center, style: TextStyle(color: Color(0xFF182820), fontSize: 19, fontWeight: FontWeight.w800)),
+              const SizedBox(height: 9),
+              const Text('L’adresse officielle du serveur TROC n’est pas encore intégrée à cette version. Vous pouvez découvrir l’expérience en mode démonstration.', textAlign: TextAlign.center, style: TextStyle(color: Color(0xFF68756D), fontSize: 13, height: 1.5)),
+              const SizedBox(height: 22),
+              SizedBox(width: double.infinity, child: FilledButton.icon(
+                onPressed: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const TrocDemoScreen())),
+                style: FilledButton.styleFrom(backgroundColor: const Color(0xFF174B3A), padding: const EdgeInsets.symmetric(vertical: 15), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14))),
+                icon: const Icon(Icons.explore_outlined),
+                label: const Text('Découvrir la démonstration', style: TextStyle(fontWeight: FontWeight.w800)),
+              )),
+            ]),
+          ),
+        ))),
+      );
+    }
     return Scaffold(
       backgroundColor: const Color(0xFFF7F5EF),
       body: SafeArea(
@@ -201,7 +228,7 @@ class _ApiSetupScreenState extends State<ApiSetupScreen> {
                         onPressed: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const TrocDemoScreen())),
                         style: FilledButton.styleFrom(backgroundColor: const Color(0xFFF0E6D5), foregroundColor: const Color(0xFF10382C), elevation: 0, padding: const EdgeInsets.symmetric(vertical: 15), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14))),
                         icon: const Icon(Icons.explore_outlined, size: 19),
-                        label: const Text('Découvrir TROC', style: TextStyle(fontWeight: FontWeight.w800, fontSize: 14)),
+                        label: const Text('Découvrir la démonstration', style: TextStyle(fontWeight: FontWeight.w800, fontSize: 14)),
                       ),
                     ),
                   ]),
