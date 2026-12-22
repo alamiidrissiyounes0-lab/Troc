@@ -58,11 +58,31 @@ class _TrocDemoScreenState extends State<TrocDemoScreen> {
     }
   }
 
-  Widget _discover() => ListView(padding: const EdgeInsets.all(16), children: [
-    Text('Le bon échange, près de chez vous.', style: Theme.of(context).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w800)),
-    const SizedBox(height: 6),
-    const Text('Découvrez des objets et des services proposés par la communauté.'),
-    const SizedBox(height: 16),
+  Widget _discover() => ListView(padding: const EdgeInsets.fromLTRB(18, 10, 18, 24), children: [
+    Container(
+      padding: const EdgeInsets.all(22),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(23),
+        gradient: const LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: [Color(0xFF174B3A), Color(0xFF10382C)]),
+      ),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        const Text('DONNER  ·  RECEVOIR  ·  PARTAGER', style: TextStyle(color: Color(0xFFE5D5B9), fontSize: 9, letterSpacing: 1.1, fontWeight: FontWeight.w800)),
+        const SizedBox(height: 15),
+        const Text('Ce que vous avez peut être ce qu’il vous manque.', style: TextStyle(color: Colors.white, fontSize: 25, height: 1.13, fontWeight: FontWeight.w800, letterSpacing: -.5)),
+        const SizedBox(height: 9),
+        Text('Le bon échange commence ici.', style: TextStyle(color: Colors.white.withValues(alpha: .78), fontSize: 13)),
+        const SizedBox(height: 16),
+        FilledButton.icon(
+          onPressed: () => setState(() => _tab = 1),
+          style: FilledButton.styleFrom(backgroundColor: const Color(0xFFF0E6D5), foregroundColor: const Color(0xFF10382C), elevation: 0, shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(13))),
+          icon: const Icon(Icons.auto_awesome, size: 17),
+          label: const Text('Découvrir SWAP', style: TextStyle(fontWeight: FontWeight.w800)),
+        ),
+      ]),
+    ),
+    const SizedBox(height: 22),
+    Text('À découvrir', style: Theme.of(context).textTheme.titleLarge?.copyWith(fontSize: 19, fontWeight: FontWeight.w800)),
+    const SizedBox(height: 13),
     const TextField(decoration: InputDecoration(prefixIcon: Icon(Icons.search), hintText: 'Que recherchez-vous ?', border: OutlineInputBorder())),
     const SizedBox(height: 16),
     const Wrap(spacing: 8, runSpacing: 8, children: [_DemoChip(label: 'Tout'), _DemoChip(label: 'Maison'), _DemoChip(label: 'Électronique'), _DemoChip(label: 'Services')]),
@@ -83,11 +103,24 @@ class _TrocDemoScreenState extends State<TrocDemoScreen> {
     const _DemoNote(text: 'Dans la version connectée, les annonces proviendront des membres et seront mises à jour en temps réel.'),
   ]);
 
-  Widget _swap() => ListView(padding: const EdgeInsets.all(16), children: [
-    Text('L’intelligence du troc', style: Theme.of(context).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w800)),
-    const SizedBox(height: 6),
-    const Text('SWAP repère des échanges directs et des chaînes circulaires, sans argent ni crédits.'),
-    const SizedBox(height: 16),
+  Widget _swap() => ListView(padding: const EdgeInsets.fromLTRB(18, 10, 18, 24), children: [
+    Container(
+      padding: const EdgeInsets.all(22),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(23),
+        color: const Color(0xFF174B3A),
+      ),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        const Row(children: [Icon(Icons.auto_awesome, color: Color(0xFFD6A75B), size: 17), SizedBox(width: 7), Text('LE CŒUR DE TROC', style: TextStyle(color: Color(0xFFE5D5B9), fontSize: 9, letterSpacing: 1.2, fontWeight: FontWeight.w800))]),
+        const SizedBox(height: 14),
+        const Text('Un échange qui trouve son chemin.', style: TextStyle(color: Colors.white, fontSize: 25, height: 1.13, fontWeight: FontWeight.w800, letterSpacing: -.5)),
+        const SizedBox(height: 9),
+        Text('SWAP rapproche les besoins et les offres, en direct ou en chaîne circulaire.', style: TextStyle(color: Colors.white.withValues(alpha: .78), fontSize: 13, height: 1.4)),
+      ]),
+    ),
+    const SizedBox(height: 19),
+    Text('Suggestions de correspondances', style: Theme.of(context).textTheme.titleLarge?.copyWith(fontSize: 18, fontWeight: FontWeight.w800)),
+    const SizedBox(height: 10),
     const Card(child: ListTile(leading: Icon(Icons.auto_awesome, color: Color(0xFF145A43)), title: Text('Suggestions de correspondances'), subtitle: Text('Exemple simulé · classement heuristique'))),
     Card(child: Padding(padding: const EdgeInsets.all(16), child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
       const Row(children: [Icon(Icons.swap_horiz, color: Color(0xFF145A43)), SizedBox(width: 8), Text('Échange direct', style: TextStyle(fontWeight: FontWeight.w700))]),
