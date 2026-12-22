@@ -24,6 +24,7 @@ void main() {
     await tester.tap(find.text('Découvrir la démonstration'));
     await tester.pumpAndSettle();
     expect(find.text('DÉMONSTRATION — données fictives, aucune opération réelle'), findsOneWidget);
+    await tester.scrollUntilVisible(find.text('Vélo urbain'), 260, scrollable: find.byType(Scrollable).last);
     expect(find.text('Vélo urbain'), findsOneWidget);
     await tester.tap(find.text('SWAP').last);
     await tester.pumpAndSettle();
