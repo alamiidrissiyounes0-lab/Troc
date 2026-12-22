@@ -56,11 +56,13 @@ const photoStorageDriver = process.env.PHOTO_STORAGE_DRIVER ?? 'local';
 let photoStorage;
 if (photoStorageDriver === 'neon-s3') {
   photoStorage = createNeonObjectPhotoStorage({
-    endpoint: process.env.NEON_STORAGE_ENDPOINT,
-    region: process.env.NEON_STORAGE_REGION,
-    bucket: process.env.NEON_STORAGE_BUCKET,
-    accessKeyId: process.env.NEON_STORAGE_ACCESS_KEY_ID,
-    secretAccessKey: process.env.NEON_STORAGE_SECRET_ACCESS_KEY
+    // Neon injects AWS-standard S3 variables for each branch. Keep the
+    // NEON_STORAGE_* aliases for explicit host configuration/backward compatibility.
+    endpoint: process.env.AWS_ENDPOINT_URL_S3 ?? process.env.NEON_STORAGE_ENDPOINT,
+    region: process.env.AWS_REGION ?? process.env.NEON_STORAGE_REGION,
+    bucket: process.env.NEON_STORAGE_BUCKET ?? process.env.TROC_PHOTO_BUCKET ?? 'troc-photos',
+    accessKeyId: process.env.AWS_ACCESS_KEY_ID ?? process.env.NEON_STORAGE_ACCESS_KEY_ID,
+    secretAccessKey: process.env.AWS_SECRET_ACCESS_KEY ?? process.env.NEON_STORAGE_SECRET_ACCESS_KEY
   });
   process.stdout.write('TROC photo storage: private Neon object storage enabled\\n');
 } else if (photoStorageDriver === 'local') {
