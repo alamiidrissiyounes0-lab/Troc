@@ -479,8 +479,8 @@
     },
     {
       "path": "mobile/lib/main.dart",
-      "size": 120978,
-      "sha256": "dccf1ff19c9fa3dd7c9a222c1223b41d9fde67415b27b5b539810857cdf6f5fb"
+      "size": 121088,
+      "sha256": "86b341b2c2ae79b5628d4acb38c21afd758efc016827e15aa1c4e4788a7a6b09"
     },
     {
       "path": "mobile/lib/src/api_client.dart",
@@ -1259,8 +1259,8 @@
     },
     {
       "path": "tests/semantic-matching-provider.test.mjs",
-      "size": 31709,
-      "sha256": "20a8744fa93bb7adee6e1050efe39e855f358cfca3ae0bc6dac00753aa8612cb"
+      "size": 32734,
+      "sha256": "f9bef0f50327a9a81e96dfb3ec475ee83d554ebd39abf71153397bc0c00aea9d"
     },
     {
       "path": "tests/suspended-exchange-workflow.test.mjs",
