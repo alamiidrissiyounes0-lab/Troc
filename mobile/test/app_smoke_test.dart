@@ -75,6 +75,7 @@ void main() {
     await tester.tap(find.text('SWAP').last);
     await tester.pumpAndSettle();
 
+    await tester.scrollUntilVisible(find.text('Parcourir les 4 étapes').last, 300, scrollable: find.byType(Scrollable).first);
     await tester.tap(find.text('Parcourir les 4 étapes').last);
     await tester.pumpAndSettle();
     expect(find.text('SWAP circulaire · 3 membres'), findsOneWidget);
