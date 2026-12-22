@@ -108,22 +108,18 @@ const notificationProvider = process.env.NOTIFICATION_DELIVERY_URL
 const notificationWorker = notificationProvider
   ? createNotificationDeliveryWorker({ repository, provider: notificationProvider, batchSize: 25, leaseSeconds: 300 })
   : null;
-const scheduledTasks = process.env.TROC_SCHEDULED_TASK_SECRET
-  ? createScheduledTasksHandler({
+const scheduledTasks = createScheduledTasksHandler({
       repository,
       notificationWorker,
       cleanupRateLimits: async () => {
         const result = await pool.query('DELETE FROM auth_rate_limit_buckets WHERE reset_at < now() - interval \'1 day\'');
         return result.rowCount ?? 0;
-      },
-      secret: process.env.TROC_SCHEDULED_TASK_SECRET
-    })
-  : null;
+      }
+    });
 
 export default async function fetchHandler(request) {
   const url = new URL(request.url);
   if (url.pathname === '/internal/scheduled-tasks') {
-    if (!scheduledTasks) return new Response(null, { status: 503 });
     return scheduledTasks(request);
   }
   return fetchApi(request);
