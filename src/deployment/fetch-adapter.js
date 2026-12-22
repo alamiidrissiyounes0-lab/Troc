@@ -27,11 +27,9 @@ export function createFetchHandler(nodeHandler) {
     const parsedUrl = new URL(request.url);
     incoming.url = parsedUrl.pathname + parsedUrl.search;
     incoming.headers = requestHeaders(request.headers);
-    incoming.socket = {
-      remoteAddress: request.headers.get('x-real-ip')
-        ?? request.headers.get('x-forwarded-for')?.split(',')[0]?.trim()
-        ?? 'unknown'
-    };
+    // Do not trust caller-supplied forwarding headers as an authenticated IP.
+    // A shared, durable login limiter is a separate production-hardening task.
+    incoming.socket = { remoteAddress: 'unknown' };
 
     const outgoing = new EventEmitter();
     let status = 200;
