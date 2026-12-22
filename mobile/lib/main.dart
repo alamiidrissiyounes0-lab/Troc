@@ -81,7 +81,8 @@ class ApiSetupScreen extends StatefulWidget {
 }
 
 class _ApiSetupScreenState extends State<ApiSetupScreen> {
-  final _url = TextEditingController(text: const String.fromEnvironment('TROC_API_URL'));
+  static const _configuredApiUrl = String.fromEnvironment('TROC_API_URL');
+  final _url = TextEditingController(text: _configuredApiUrl);
   final _email = TextEditingController();
   final _password = TextEditingController();
   final _confirmPassword = TextEditingController();
@@ -90,7 +91,9 @@ class _ApiSetupScreenState extends State<ApiSetupScreen> {
   String? _error;
 
   Future<void> _login() async {
-    final uri = Uri.tryParse(_url.text.trim());
+    final configuredUrl = _configuredApiUrl.trim();
+    final selectedUrl = configuredUrl.isNotEmpty ? configuredUrl : _url.text.trim();
+    final uri = Uri.tryParse(selectedUrl);
     if (uri == null || uri.scheme != 'https' || uri.host.isEmpty) {
       setState(() => _error = 'Indiquez l’adresse HTTPS de l’API TROC.'); return;
     }
@@ -132,7 +135,10 @@ class _ApiSetupScreenState extends State<ApiSetupScreen> {
       const Icon(Icons.swap_horiz_rounded, size: 64), const SizedBox(height: 12),
       Text('TROC', textAlign: TextAlign.center, style: Theme.of(context).textTheme.headlineLarge),
       const Text('Échangez autrement.', textAlign: TextAlign.center), const SizedBox(height: 32),
-      TextField(controller: _url, keyboardType: TextInputType.url, decoration: const InputDecoration(labelText: 'Adresse du serveur TROC (HTTPS)', hintText: 'À renseigner après le déploiement', border: OutlineInputBorder())),
+      if (_configuredApiUrl.trim().isEmpty)
+        TextField(controller: _url, keyboardType: TextInputType.url, decoration: const InputDecoration(labelText: 'Adresse du serveur TROC (HTTPS)', hintText: 'Configuration de développement uniquement', border: OutlineInputBorder()))
+      else
+        const Card(child: ListTile(leading: Icon(Icons.verified_user_outlined), title: Text('Serveur TROC sécurisé'), subtitle: Text('Adresse officielle intégrée à cette version. Elle ne peut pas être modifiée depuis l’application.'))),
       const SizedBox(height: 12), TextField(controller: _email, keyboardType: TextInputType.emailAddress, decoration: const InputDecoration(labelText: 'Adresse e-mail', border: OutlineInputBorder())),
       const SizedBox(height: 12), TextField(controller: _password, obscureText: true, decoration: InputDecoration(labelText: 'Mot de passe', helperText: _creatingAccount ? '12 caractères minimum, majuscule, minuscule et chiffre' : null, border: const OutlineInputBorder())),
       if (_creatingAccount) ...[const SizedBox(height: 12), TextField(controller: _confirmPassword, obscureText: true, decoration: const InputDecoration(labelText: 'Confirmer le mot de passe', border: OutlineInputBorder()))],
