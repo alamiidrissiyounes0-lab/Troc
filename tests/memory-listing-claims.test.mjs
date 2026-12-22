@@ -47,9 +47,12 @@ test('completed exchanges release their active listing claims', async()=>{
   const exchange = await repo.getWorkflowExchange(first.id);
   for (const transfer of exchange.listingAssignments) {
     await repo.handOverExchangeListing(first.id, transfer.listingId, transfer.offeredByUserId);
-    await repo.confirmExchangeListingReceipt(first.id, transfer.listingId, transfer.recipientUserId, true);
+    const receipt = await repo.confirmExchangeListingReceipt(first.id, transfer.listingId, transfer.recipientUserId, true);
+    assert.equal(receipt.state,'IN_PROGRESS');
   }
-  assert.equal((await repo.getWorkflowExchange(first.id)).state,'COMPLETED');
+  await repo.confirmExchangeCompletion(first.id,users[0]);
+  const completed = await repo.confirmExchangeCompletion(first.id,users[1]);
+  assert.equal(completed.state,'COMPLETED');
   // EXCHANGED listings are not publishable; the important invariant is that claims are released,
   // verified by the repository's claim-aware state rather than changing exchanged listing status.
   assert.equal((await repo.getListing(listings[0].id)).status,'EXCHANGED');
