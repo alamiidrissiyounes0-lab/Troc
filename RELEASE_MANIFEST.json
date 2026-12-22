@@ -314,8 +314,8 @@
     },
     {
       "path": "docs/NEON_PRIVATE_PHOTO_STORAGE.md",
-      "size": 1919,
-      "sha256": "593c8fd4fb7fa10f17c7c5474044e2a4d7d91701b54c26d1362fc77323bb11c0"
+      "size": 2223,
+      "sha256": "f3bc03ce3e8752c1d5bd536a6cb5a0bcc65ac442fb4ce13df524eebcc3b63559"
     },
     {
       "path": "docs/NOTIFICATION_OUTBOX_LEASES.md",
