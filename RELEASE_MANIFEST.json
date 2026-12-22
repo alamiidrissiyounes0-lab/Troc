@@ -220,7 +220,7 @@
     {
       "path": "database/migrations/039_shared_auth_rate_limit.sql",
       "size": 614,
-      "sha256": "94a2880dd7d70a55f57f7cb87708b5880722be88f81198cb6f04c98f94e66826"
+      "sha256": "82dcf8990975b5fe9b921ad663809d4433ee45d8a30483a1a3077be5a5bc61c2"
     },
     {
       "path": "database/operations/postgres-runtime-role.sql",
@@ -630,7 +630,7 @@
     {
       "path": "src/deployment/postgres-polling-subscription.js",
       "size": 2997,
-      "sha256": "f3aef469ca5cd6f0a13841cc7a27c0b3fba0d2012caca4e8b44158e19ce83dcc"
+      "sha256": "39b3a988a0ec335ede844d1b25b4916a520d494d853c88f68f2091af520befc4"
     },
     {
       "path": "src/deployment/scheduled-tasks.js",
@@ -800,7 +800,7 @@
     {
       "path": "src/security/auth-service.js",
       "size": 5797,
-      "sha256": "a2540d84ad354e521b6e03c18ffd44c6e48979ee80430e75e52dd2ccc51d88d1"
+      "sha256": "b48d2450e4b25044c1bdb3414c03351c791db7baae0e18eebab35d5fa7d9ad3e"
     },
     {
       "path": "src/security/credentials.js",
@@ -815,7 +815,7 @@
     {
       "path": "src/security/postgres-login-rate-limiter.js",
       "size": 2215,
-      "sha256": "660cf0c4386908a61f6a50cbb59d3b1b7f89712d5a55dc2adaf82dbd9a6b5eb9"
+      "sha256": "7b1bdb331b78678150bc947a8c2c06802dad69fbfb753e9075c25630eccd3e14"
     },
     {
       "path": "src/server.js",
