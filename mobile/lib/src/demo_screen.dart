@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 class TrocDemoScreen extends StatefulWidget {
   const TrocDemoScreen({super.key});
@@ -8,6 +9,7 @@ class TrocDemoScreen extends StatefulWidget {
 
 class _TrocDemoScreenState extends State<TrocDemoScreen> {
   int _tab = 0;
+  bool _soundEnabled = true;
   static const _ink = Color(0xFF20272B);
   static const _muted = Color(0xFF77736C);
   static const _paper = Color(0xFFF5F1E9);
@@ -63,7 +65,7 @@ class _TrocDemoScreenState extends State<TrocDemoScreen> {
             const Text('DÉMO', style: TextStyle(fontSize: 9, letterSpacing: 1.1, fontWeight: FontWeight.w800, color: _muted)),
           ]),
           actions: [
-            IconButton(onPressed: () => _showInfo('Votre espace', 'Cette démonstration utilise des données fictives.'), icon: const Icon(Icons.account_circle_outlined, size: 24)),
+            IconButton(onPressed: _showSettings, tooltip: 'Réglages', icon: const Icon(Icons.tune_rounded, size: 23)),
             const SizedBox(width: 7),
           ],
         ),
@@ -72,7 +74,11 @@ class _TrocDemoScreenState extends State<TrocDemoScreen> {
         ])),
         bottomNavigationBar: NavigationBar(
           selectedIndex: _tab,
-          onDestinationSelected: (value) => setState(() => _tab = value),
+          onDestinationSelected: (value) {
+            if (value == _tab) return;
+            setState(() => _tab = value);
+            if (_soundEnabled) SystemSound.play(SystemSoundType.click);
+          },
           destinations: const [
             NavigationDestination(icon: Icon(Icons.grid_view_rounded), selectedIcon: Icon(Icons.grid_view_rounded), label: 'Découvrir'),
             NavigationDestination(icon: Icon(Icons.hub_outlined), selectedIcon: Icon(Icons.hub_rounded), label: 'SWAP'),
@@ -330,6 +336,31 @@ class _TrocDemoScreenState extends State<TrocDemoScreen> {
               )),
             ]),
           ])),
+        ),
+      ),
+    );
+  }
+
+  Future<void> _showSettings() async {
+    await showDialog<void>(
+      context: context,
+      builder: (dialogContext) => StatefulBuilder(
+        builder: (context, setDialogState) => AlertDialog(
+          backgroundColor: const Color(0xFFFFFCF7),
+          title: const Text('Réglages de TROC', style: TextStyle(color: _ink, fontWeight: FontWeight.w900)),
+          content: SwitchListTile(
+            contentPadding: EdgeInsets.zero,
+            value: _soundEnabled,
+            activeThumbColor: _teal,
+            title: const Text('Sons de navigation', style: TextStyle(color: _ink, fontWeight: FontWeight.w700)),
+            subtitle: const Text('Petit son discret lors du changement d’onglet.', style: TextStyle(color: _muted, fontSize: 11)),
+            onChanged: (enabled) {
+              setState(() => _soundEnabled = enabled);
+              setDialogState(() {});
+              if (enabled) SystemSound.play(SystemSoundType.click);
+            },
+          ),
+          actions: [TextButton(onPressed: () => Navigator.pop(dialogContext), child: const Text('Fermer'))],
         ),
       ),
     );
