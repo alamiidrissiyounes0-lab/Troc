@@ -19,7 +19,9 @@ class _TrocDemoScreenState extends State<TrocDemoScreen> {
     final titles = ['Découvrir', 'SWAP intelligent', 'Échanges', 'Prêts'];
     return Scaffold(
       appBar: AppBar(
-        title: Text(titles[_tab], style: const TextStyle(fontWeight: FontWeight.w700)),
+        toolbarHeight: 66,
+        surfaceTintColor: Colors.transparent,
+        title: Text(titles[_tab], style: const TextStyle(fontWeight: FontWeight.w800, letterSpacing: -.25)),
         leading: IconButton(tooltip: 'Retour à l’accueil', icon: const Icon(Icons.arrow_back), onPressed: () => Navigator.of(context).maybePop()),
         actions: const [Padding(padding: EdgeInsets.only(right: 16), child: Icon(Icons.swap_horiz_rounded, size: 28))],
       ),
