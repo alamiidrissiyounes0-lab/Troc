@@ -24,6 +24,8 @@ void main() {
     await tester.tap(find.text('Découvrir la démonstration'));
     await tester.pumpAndSettle();
     expect(find.text('DÉMONSTRATION — données fictives, aucune opération réelle'), findsOneWidget);
+    expect(find.byType(Image), findsNWidgets(3));
+    expect(find.text('Photographies d’illustration : Unsplash.'), findsOneWidget);
     await tester.tap(find.text('Découvrir SWAP'));
     await tester.pumpAndSettle();
     expect(find.text('Découvrir SWAP'), findsOneWidget);
