@@ -1,12 +1,13 @@
-> **État vérifié — 22 décembre 2026, après fusion de la PR #7**  
-> `main` contient le correctif du manifeste (commit `909e229bf962c86b65036a56aeac7c7962a3ff93`) : 265 fichiers reproductibles, artefacts Flutter/Android générés exclus. La CI de la PR #7 a réussi sur les trois jobs : contrôles Node et manifeste, Flutter analyse/tests, build Docker. Elle a exécuté 539 tests Node (521 réussis, 0 échec, 18 ignorés). La CI de la PR documentaire #8 (run #233) a réussi sur les trois jobs : contrôles Node et manifeste, analyse/tests Flutter et build Docker.  
-> Les PR #2 (SWAP, limite de 4 participants et confirmation finale), #3 (durcissement PostgreSQL et tests litiges), #4 et #5 (projet Android natif et correctif Flutter) sont déjà fusionnées dans `main`.  
-> La branche Neon de test a fait l'objet d'une vérification indépendante : 35 migrations (001–035) et empreintes 35/35 concordantes. Les tests PostgreSQL live ne sont pas exécutés dans la CI faute de `TROC_TEST_DATABASE_URL`. La base Neon de production reste non migrée.  
-> L'APK généré est un APK debug uniquement ; l'identifiant Android reste provisoire (`com.example.troc_mobile`), l'URL API HTTPS de production n'est pas configurée et le déploiement public n'est pas prêt.  
+> **État vérifié — 22 décembre 2026, après réussite du workflow Android #51058145076.**  
+> `main` est au commit `f5f4d96a216ab19372c66788afb2c2a7bacce503` et le manifeste recense 266 fichiers. Les PR #8 (documentation) et #9 (permission Internet Android) sont fusionnées. La CI qualité #51058145216 a réussi ses trois jobs avant le commit automatique du manifeste ; le workflow Android #51058145076 a ensuite réussi Flutter analyse/tests, build APK debug, contrôles Node, tests Node, vérification du manifeste, build Docker, téléversement de l’artefact et commit du manifeste.
+> Artefact vérifié : `troc-android-debug-apk` (77 803 209 octets), contenant `app-debug.apk` (156 733 298 octets). Conservation GitHub jusqu’au 29 décembre 2026 à 12:38 UTC. Il s’agit d’un APK **debug**, pas d’une version signée de publication.
+> Neon test : migrations 001–035 présentes, empreintes 35/35 concordantes. Les tests PostgreSQL live restent non exécutés faute de `TROC_TEST_DATABASE_URL`/`TROC_RUNTIME_TEST_DATABASE_URL`. La base de production reste non migrée.
+> L’identifiant Android `com.example.troc_mobile` et la signature debug sont provisoires ; l’URL HTTPS de l’API de production n’est pas configurée. Aucun déploiement public n’est prêt.
+> Règles produit maintenues : échanges directs à 2, circulaires à 3 ou 4 participants maximum (initiateur inclus), sans argent dans le troc ni crédits/tokens internes ; prêts gratuits et prêts contre service conservés.
 
 # TROC — état de déploiement vérifié (3.172.0)
 
-Dernière vérification du dépôt : 21 décembre 2026.
+Dernière vérification du dépôt : 22 décembre 2026.
 
 ## Code et contrôles
 
@@ -22,7 +23,7 @@ Le workflow CI `.github/workflows/ci.yml` est configuré pour exécuter les cont
 
 ## État PostgreSQL connu
 
-- Branche Neon de test : `br-shy-pond-bna6c87u`, base `troc_test` ; 33 tables applicatives et migrations 001 à 033 présentes.
+- Branche Neon de test : `br-shy-pond-bna6c87u`, base `troc_test` ; migrations 001 à 035 présentes et empreintes 35/35 concordantes.
 - Branche Neon de production : `br-misty-block-bnasqx2p`, base `neondb` ; aucune table applicative TROC n'a été créée.
 - Le rôle technique `troc_runtime` a été vérifié sur la base de test pour les permissions applicatives attendues.
 - La production n'a pas été migrée. Aucune migration ni écriture n'a été lancée sur la base de production.
@@ -30,7 +31,7 @@ Le workflow CI `.github/workflows/ci.yml` est configuré pour exécuter les cont
 ## Blocages avant une vraie mise en service
 
 1. Choisir et configurer un hébergeur HTTPS pour l'API Node/Docker.
-2. Préparer la base de production et appliquer les 33 migrations après sauvegarde et validation explicite.
+2. Préparer la base de production et appliquer les 35 migrations après sauvegarde vérifiée, plan relu et validation explicite.
 3. Fournir à l'hébergeur les secrets via son gestionnaire de variables, jamais dans GitHub ou dans le code : `DATABASE_URL` (rôle applicatif dédié), `PGSSL=true`, `NODE_ENV=production`, `TROC_PUBLIC_BASE_URL`.
 4. Monter un volume persistant privé pour `PHOTO_STORAGE_ROOT` ; le système de fichiers éphémère d'un conteneur ne convient pas aux photos.
 5. Renseigner l'URL HTTPS réelle de l'API dans la configuration de build Flutter via `TROC_API_URL`.
