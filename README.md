@@ -1,8 +1,9 @@
-> **État vérifié — 22 décembre 2026, après fusion de la PR #7**  
-> `main` contient le correctif du manifeste (commit `909e229bf962c86b65036a56aeac7c7962a3ff93`) : 265 fichiers reproductibles, artefacts Flutter/Android générés exclus. La CI de la PR #7 a réussi sur les trois jobs : contrôles Node et manifeste, Flutter analyse/tests, build Docker. Elle a exécuté 539 tests Node (521 réussis, 0 échec, 18 ignorés). La CI de la PR documentaire #8 (run #233) a réussi sur les trois jobs : contrôles Node et manifeste, analyse/tests Flutter et build Docker.  
-> Les PR #2 (SWAP, limite de 4 participants et confirmation finale), #3 (durcissement PostgreSQL et tests litiges), #4 et #5 (projet Android natif et correctif Flutter) sont déjà fusionnées dans `main`.  
-> La branche Neon de test a fait l'objet d'une vérification indépendante : 35 migrations (001–035) et empreintes 35/35 concordantes. Les tests PostgreSQL live ne sont pas exécutés dans la CI faute de `TROC_TEST_DATABASE_URL`. La base Neon de production reste non migrée.  
-> L'APK généré est un APK debug uniquement ; l'identifiant Android reste provisoire (`com.example.troc_mobile`), l'URL API HTTPS de production n'est pas configurée et le déploiement public n'est pas prêt.  
+> **État vérifié — 22 décembre 2026, après réussite du workflow Android #51058145076.**  
+> `main` est au commit `f5f4d96a216ab19372c66788afb2c2a7bacce503` et le manifeste recense 266 fichiers. Les PR #8 (documentation) et #9 (permission Internet Android) sont fusionnées. La CI qualité #51058145216 a réussi ses trois jobs avant le commit automatique du manifeste ; le workflow Android #51058145076 a ensuite réussi Flutter analyse/tests, build APK debug, contrôles Node, tests Node, vérification du manifeste, build Docker, téléversement de l’artefact et commit du manifeste.
+> Artefact vérifié : `troc-android-debug-apk` (77 803 209 octets), contenant `app-debug.apk` (156 733 298 octets). Conservation GitHub jusqu’au 29 décembre 2026 à 12:38 UTC. Il s’agit d’un APK **debug**, pas d’une version signée de publication.
+> Neon test : migrations 001–035 présentes, empreintes 35/35 concordantes. Les tests PostgreSQL live restent non exécutés faute de `TROC_TEST_DATABASE_URL`/`TROC_RUNTIME_TEST_DATABASE_URL`. La base de production reste non migrée.
+> L’identifiant Android `com.example.troc_mobile` et la signature debug sont provisoires ; l’URL HTTPS de l’API de production n’est pas configurée. Aucun déploiement public n’est prêt.
+> Règles produit maintenues : échanges directs à 2, circulaires à 3 ou 4 participants maximum (initiateur inclus), sans argent dans le troc ni crédits/tokens internes ; prêts gratuits et prêts contre service conservés.
 
 # TROC — noyau technique (version 3.172.0)
 
