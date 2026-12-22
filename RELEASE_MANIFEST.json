@@ -784,8 +784,8 @@
     },
     {
       "path": "src/server.js",
-      "size": 5845,
-      "sha256": "04afa8d366171191686f98a2ab7341ebd5fc996993b30a8018471b1d7f2b8025"
+      "size": 7151,
+      "sha256": "2f9b87e9d6e6be929aae5c44e08afcad23409067cc7e2262e7b8742d11ff7e7c"
     },
     {
       "path": "src/services/http-notification-provider.js",
