@@ -134,6 +134,40 @@ class _ApiSetupScreenState extends State<ApiSetupScreen> {
   Widget build(BuildContext context) {
     if (widget.requireConfiguredApi && _configuredApiUrl.trim().isEmpty) {
       return Scaffold(
+        body: SafeArea(
+          child: Center(
+            child: Padding(
+              padding: const EdgeInsets.all(28),
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 440),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    const Icon(Icons.swap_horiz_rounded, size: 64),
+                    const SizedBox(height: 12),
+                    Text('TROC', style: Theme.of(context).textTheme.headlineMedium),
+                    const SizedBox(height: 20),
+                    const Icon(Icons.settings_suggest_outlined, size: 36),
+                    const SizedBox(height: 12),
+                    Text(
+                      'Configuration du serveur indisponible',
+                      textAlign: TextAlign.center,
+                      style: Theme.of(context).textTheme.titleLarge,
+                    ),
+                    const SizedBox(height: 8),
+                    const Text(
+                      'Cette version ne peut pas se connecter : l’adresse officielle du serveur TROC n’a pas été intégrée. Veuillez installer une version correctement configurée.',
+                      textAlign: TextAlign.center,
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+    }
+    return Scaffold(
         body: SafeArea(child: Center(child: Padding(padding: const EdgeInsets.all(28), child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: 440), child: Column(mainAxisSize: MainAxisSize.min, children: [
           const Icon(Icons.swap_horiz_rounded, size: 64),
           const SizedBox(height: 12),
