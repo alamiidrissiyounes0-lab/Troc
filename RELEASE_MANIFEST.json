@@ -1144,8 +1144,8 @@
     },
     {
       "path": "tests/transfer-confirmation-ui-contract.test.mjs",
-      "size": 1696,
-      "sha256": "d64f5b36076e105747796e60cdf57f823291c8336cf3b44678f1fe3f404f2f9f"
+      "size": 1698,
+      "sha256": "6874a78d40ec8eb6c326b666ff08b6a85dab2e137ae7c2f678663352ee3d6e08"
     },
     {
       "path": "tests/web-admin-donation-disputes-contract.test.mjs",
