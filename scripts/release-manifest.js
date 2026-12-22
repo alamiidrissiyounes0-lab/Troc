@@ -4,7 +4,15 @@ import { join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const DEFAULT_MANIFEST = 'RELEASE_MANIFEST.json';
-const EXCLUDED = new Set(['.git', 'node_modules', '.DS_Store']);
+const EXCLUDED = new Set([
+  '.git',
+  'node_modules',
+  '.DS_Store',
+  '.dart_tool',
+  '.flutter-plugins',
+  '.flutter-plugins-dependencies',
+  'build',
+]);
 
 async function walk(root, current = root) {
   const entries = await readdir(current, { withFileTypes: true });
@@ -48,14 +56,14 @@ async function main() {
   const manifestPath = resolve(root, process.argv[3] || DEFAULT_MANIFEST);
   if (mode === '--write') {
     const manifest = await createManifest(root);
-    await writeFile(manifestPath, `${JSON.stringify(manifest, null, 2)}\n`, { flag: 'w' });
-    process.stdout.write(`MANIFEST_WRITTEN ${manifest.files.length}\n`);
+    await writeFile(manifestPath, `${JSON.stringify(manifest, null, 2)}\\n`, { flag: 'w' });
+    process.stdout.write(`MANIFEST_WRITTEN ${manifest.files.length}\\n`);
     return;
   }
   if (mode === '--verify') {
     const manifest = JSON.parse(await readFile(manifestPath, 'utf8'));
     const result = await verifyManifest(root, manifest);
-    process.stdout.write(`MANIFEST_${result.ok ? 'OK' : 'MISMATCH'} checked=${result.checked} missing=${result.missing.length} added=${result.added.length} changed=${result.changed.length} changed_paths=${result.changed.join(',')} missing_paths=${result.missing.join(',')} added_paths=${result.added.join(',')}\n`);
+    process.stdout.write(`MANIFEST_${result.ok ? 'OK' : 'MISMATCH'} checked=${result.checked} missing=${result.missing.length} added=${result.added.length} changed=${result.changed.length} changed_paths=${result.changed.join(',')} missing_paths=${result.missing.join(',')} added_paths=${result.added.join(',')}\\n`);
     if (!result.ok) process.exitCode = 1;
     return;
   }
@@ -63,5 +71,5 @@ async function main() {
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  main().catch((error) => { process.stderr.write(`${error.message}\n`); process.exitCode = 1; });
+  main().catch((error) => { process.stderr.write(`${error.message}\\n`); process.exitCode = 1; });
 }
