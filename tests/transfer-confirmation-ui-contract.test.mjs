@@ -28,5 +28,5 @@ test('Flutter exposes final collective completion only after every transfer is r
   assert.match(api, /confirm-completion/);
   assert.match(mobile, /completionConfirmations/);
   assert.match(mobile, /allReceived/);
-  assert.match(mobile, /Confirmer la fin de l'échange/);
+  assert.match(mobile, /Confirmer la fin de l’échange/);
 });
