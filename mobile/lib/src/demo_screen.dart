@@ -133,7 +133,7 @@ class _TrocDemoScreenState extends State<TrocDemoScreen> {
         SizedBox(height: 42, child: FilledButton(
           onPressed: () => setState(() => _tab = 1),
           style: FilledButton.styleFrom(backgroundColor: const Color(0xFFE9D7B9), foregroundColor: _ink, padding: const EdgeInsets.symmetric(horizontal: 16), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12))),
-          child: const Row(mainAxisSize: MainAxisSize.min, children: [Text('Explorer SWAP', style: TextStyle(fontWeight: FontWeight.w800, fontSize: 12)), SizedBox(width: 9), Icon(Icons.arrow_forward_rounded, size: 16)]),
+          child: const Row(mainAxisSize: MainAxisSize.min, children: [Text('Découvrir SWAP', style: TextStyle(fontWeight: FontWeight.w800, fontSize: 12)), SizedBox(width: 9), Icon(Icons.arrow_forward_rounded, size: 16)]),
         )),
       ]),
     ),
@@ -245,7 +245,7 @@ class _TrocDemoScreenState extends State<TrocDemoScreen> {
     const _ActivityCard(title: 'Chaîne circulaire', detail: '4 membres · 4 annonces', status: 'Accords en cours', progress: .65, color: _coral, icon: Icons.hub_outlined),
     const _ActivityCard(title: 'Remise et réception', detail: 'Confirmation par chaque membre', status: 'À confirmer', progress: .85, color: _teal, icon: Icons.fact_check_outlined),
     const SizedBox(height: 10),
-    _infoPanel('Des règles claires', 'Une chaîne n’est validée qu’après l’accord de tous. Une modification impose de nouveaux accords. Les remises et réceptions sont confirmées individuellement.'),
+    _infoPanel('Des règles claires', 'Une chaîne n’est validée qu’après le consentement de tous. Une modification impose de nouveaux accords. Les remises et réceptions sont confirmées individuellement.'),
     const SizedBox(height: 10),
     _infoPanel('Frais de l’opération', 'Le principe envisagé est un paiement individuel après acceptation. Les montants et les règles en cas d’annulation restent à finaliser.'),
   ]);
@@ -414,6 +414,8 @@ class _SwapOption extends StatelessWidget {
           Text(description, style: const TextStyle(color: Color(0xFF77736C), fontSize: 10, height: 1.35)),
           const SizedBox(height: 5),
           Text(people, style: const TextStyle(color: Color(0xFF77736C), fontSize: 9, fontWeight: FontWeight.w700)),
+          const SizedBox(height: 7),
+          const Text('Parcourir les étapes', style: TextStyle(color: Color(0xFFC65D47), fontSize: 10, fontWeight: FontWeight.w800)),
         ])),
         const Icon(Icons.arrow_forward_ios_rounded, color: Color(0xFF9A9286), size: 14),
       ]),
