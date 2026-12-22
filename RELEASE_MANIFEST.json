@@ -389,8 +389,8 @@
     },
     {
       "path": "mobile/android/app/src/main/AndroidManifest.xml",
-      "size": 2192,
-      "sha256": "ce030b89d6121fcf59b5a59bd9f8ce5a76c4ea9af5cb41f7b7ae6be38b8fa6ef"
+      "size": 2259,
+      "sha256": "d5e7b2f50498d817913fe8f1f8ea84ac5f103217b93c0c423c16d4657eb9e1dd"
     },
     {
       "path": "mobile/android/app/src/main/kotlin/com/example/troc_mobile/MainActivity.kt",
@@ -846,6 +846,11 @@
       "path": "tests/admin-photo-moderation.test.mjs",
       "size": 3009,
       "sha256": "b178e6b8ab0f855eae88c951e14ada7374b6d481db34555f2e82b4958f8a575b"
+    },
+    {
+      "path": "tests/android-release-manifest.test.mjs",
+      "size": 473,
+      "sha256": "6af97ce56b9af8e2ce642032f9d2837a1dd0e3db1c447ef307624bab3ccdb8d1"
     },
     {
       "path": "tests/auth-security.test.mjs",
