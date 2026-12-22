@@ -18,17 +18,16 @@ void main() {
     expect(find.text('Adresse e-mail'), findsOneWidget);
     expect(find.text('Découvrir la démonstration'), findsOneWidget);
   });
+
+  testWidgets('opens an offline demo from the production guard without an API URL', (tester) async {
+    await tester.pumpWidget(const MaterialApp(home: ApiSetupScreen(requireConfiguredApi: true)));
+    await tester.tap(find.text('Découvrir la démonstration'));
+    await tester.pumpAndSettle();
+    expect(find.text('DÉMONSTRATION — données fictives, aucune opération réelle'), findsOneWidget);
+    expect(find.text('Vélo urbain'), findsOneWidget);
+    await tester.tap(find.text('SWAP').last);
+    await tester.pumpAndSettle();
+    expect(find.text('Chaîne circulaire · 4 personnes'), findsOneWidget);
+    expect(find.textContaining('Maximum : 4 participants, initiateur compris.'), findsOneWidget);
+  });
 }
-
-
-testWidgets('opens an offline demo from the production guard without an API URL', (tester) async {
-  await tester.pumpWidget(const MaterialApp(home: ApiSetupScreen(requireConfiguredApi: true)));
-  await tester.tap(find.text('Découvrir la démonstration'));
-  await tester.pumpAndSettle();
-  expect(find.text('DÉMONSTRATION — données fictives, aucune opération réelle'), findsOneWidget);
-  expect(find.text('Vélo urbain'), findsOneWidget);
-  await tester.tap(find.text('SWAP').last);
-  await tester.pumpAndSettle();
-  expect(find.text('Chaîne circulaire · 4 personnes'), findsOneWidget);
-  expect(find.textContaining('Maximum : 4 participants, initiateur compris.'), findsOneWidget);
-});
