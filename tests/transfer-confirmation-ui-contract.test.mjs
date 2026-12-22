@@ -22,3 +22,11 @@ test('Flutter client exposes separate transfer actions and role-gated controls',
   assert.match(mobile, /_contestListingReceipt/);
   assert.match(mobile, /Remises et réceptions/);
 });
+
+test('Flutter exposes final collective completion only after every transfer is received', () => {
+  assert.match(api, /confirmExchangeCompletion\(String exchangeId\)/);
+  assert.match(api, /confirm-completion/);
+  assert.match(mobile, /completionConfirmations/);
+  assert.match(mobile, /allReceived/);
+  assert.match(mobile, /Confirmer la fin de l’échange/);
+});

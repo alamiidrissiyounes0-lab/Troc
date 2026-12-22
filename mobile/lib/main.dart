@@ -1047,6 +1047,20 @@ class _HomeScreenState extends State<HomeScreen> {
     }
   }
 
+  Future<void> _confirmExchangeCompletion(String exchangeId) async {
+    try {
+      final result = await widget.api.confirmExchangeCompletion(exchangeId);
+      await _refresh();
+      if (!mounted) return;
+      final completed = result['state'] == 'COMPLETED';
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(completed ? 'Tous les participants ont confirmé. Échange terminé.' : 'Votre confirmation est enregistrée. Attendez celles des autres participants.')));
+    } on TrocApiException catch (e) {
+      if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Confirmation impossible : ${e.message}')));
+    } catch (_) {
+      if (mounted) ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Serveur inaccessible. Réessayez.')));
+    }
+  }
+
   Future<void> _contestListingReceipt(String exchangeId, String listingId) async {
     final controller = TextEditingController();
     final reason = await showDialog<String>(context: context, builder: (dialogContext) => AlertDialog(
@@ -1394,6 +1408,24 @@ class _HomeScreenState extends State<HomeScreen> {
               ]));
             }),
           ],
+          if (state == 'IN_PROGRESS' && value['transfers'] is List) Builder(builder: (context) {
+            final transfers = (value['transfers'] as List).whereType<Map>().toList();
+            final allReceived = transfers.isNotEmpty && transfers.every((item) => item['status'] == 'RECEIVED');
+            final confirmations = value['completionConfirmations'] is Map
+                ? Map<String, dynamic>.from(value['completionConfirmations'] as Map)
+                : <String, dynamic>{};
+            final alreadyConfirmed = confirmations[widget.userId] == true;
+            if (!allReceived) return const SizedBox.shrink();
+            return Padding(padding: const EdgeInsets.only(top: 8), child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text('Toutes les réceptions sont confirmées. Chaque participant doit maintenant confirmer la réalisation globale de l’échange.'),
+              if (alreadyConfirmed) const Text('Votre confirmation finale est enregistrée.'),
+              if (!alreadyConfirmed) Align(alignment: Alignment.centerRight, child: FilledButton.icon(
+                onPressed: () => _confirmExchangeCompletion(id),
+                icon: const Icon(Icons.task_alt),
+                label: const Text('Confirmer la fin de l’échange'),
+              )),
+            ]));
+          }),
           if (value['terms'] is String && (value['terms'] as String).trim().isNotEmpty) Padding(padding: const EdgeInsets.only(top: 6), child: Text(value['terms'].toString())),
           if (id.isNotEmpty && (state == 'PROPOSED' || state == 'NEGOTIATING')) Wrap(alignment: WrapAlignment.end, spacing: 8, children: [TextButton.icon(onPressed: () => _showExchangeHistory(id), icon: const Icon(Icons.history), label: const Text('Historique')), OutlinedButton.icon(onPressed: () => _reviseExchangeTerms(value), icon: const Icon(Icons.edit_note), label: const Text('Négocier')), TextButton.icon(onPressed: () => _rejectExchange(id), icon: const Icon(Icons.close), label: const Text('Refuser'))]),
           if (id.isNotEmpty && (state == 'ACCEPTED' || state == 'IN_PROGRESS')) Align(alignment: Alignment.centerRight, child: TextButton.icon(onPressed: () => _showExchangeHistory(id), icon: const Icon(Icons.history), label: const Text('Historique des conditions'))),

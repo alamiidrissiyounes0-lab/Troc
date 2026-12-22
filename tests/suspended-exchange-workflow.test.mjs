@@ -54,8 +54,11 @@ test('a suspended participant can be reactivated and the frozen exchange can res
   for (const transfer of current.listingAssignments) {
     await repo.handOverExchangeListing(exchange.id, transfer.listingId, transfer.offeredByUserId);
     const result = await repo.confirmExchangeListingReceipt(exchange.id, transfer.listingId, transfer.recipientUserId, true);
-    if (transfer === current.listingAssignments.at(-1)) assert.equal(result.state, 'COMPLETED');
+    assert.equal(result.state, 'IN_PROGRESS');
   }
+  await repo.confirmExchangeCompletion(exchange.id,a.id);
+  const completed = await repo.confirmExchangeCompletion(exchange.id,b.id);
+  assert.equal(completed.state,'COMPLETED');
 });
 
 test('PostgreSQL workflow checks and share-locks every participant before member actions', async () => {

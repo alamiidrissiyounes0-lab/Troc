@@ -4,15 +4,19 @@ import { readFile } from 'node:fs/promises';
 
 const source = await readFile(new URL('../src/repositories/postgres-exchange-workflow.js', import.meta.url), 'utf8');
 
-test('PostgreSQL receipt response reports COMPLETED when the last transfer completes the exchange', () => {
-  assert.match(source, /let resultingState = 'IN_PROGRESS'/);
-  assert.match(source, /resultingState = 'COMPLETED'/);
-  assert.match(source, /state: received \? resultingState : 'DISPUTED'/);
+test('PostgreSQL receipt confirmation never closes an exchange by itself', () => {
+  const receipt = source.slice(source.indexOf('async confirmExchangeListingReceipt'), source.indexOf('async confirmExchangeCompletion'));
+  assert.match(receipt, /state: received \? resultingState : 'DISPUTED'/);
+  assert.match(receipt, /All physical receipts are required before the final collective/);
+  assert.doesNotMatch(receipt, /UPDATE exchanges SET state='COMPLETED'/);
+  assert.doesNotMatch(receipt, /UPDATE listings l SET status='EXCHANGED'/);
 });
 
-test('PostgreSQL transfer completion is gated by every listing receipt', () => {
-  assert.match(source, /pending\.rows\[0\]\.total === pending\.rows\[0\]\.received/);
-  assert.match(source, /ALL_LISTING_RECEIPTS_REQUIRED/);
+test('PostgreSQL final completion requires every receipt and every participant confirmation', () => {
+  const completion = source.slice(source.indexOf('async confirmExchangeCompletion'), source.indexOf('async openExchangeDispute'));
+  assert.match(completion, /ALL_LISTING_RECEIPTS_REQUIRED/);
+  assert.match(completion, /completion_confirmed_at/);
+  assert.match(completion, /UPDATE exchanges SET state='COMPLETED'/);
 });
 
 test('PostgreSQL dispute resume only restores transfers explicitly marked DISPUTED', () => {

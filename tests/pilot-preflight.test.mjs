@@ -28,5 +28,5 @@ test('pilot preflight rejects malformed URLs and URL credentials or query string
 import { EXPECTED_MIGRATION_COUNT } from '../src/db/postgres-preflight.js';
 
 test('pilot migration requirement matches the shipped schema migration count', () => {
-  assert.equal(EXPECTED_MIGRATION_COUNT, 33);
+  assert.equal(EXPECTED_MIGRATION_COUNT, 35);
 });

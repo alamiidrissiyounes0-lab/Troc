@@ -239,8 +239,8 @@
     },
     {
       "path": "docs/DEPLOYMENT_STATUS_3_172.md",
-      "size": 4648,
-      "sha256": "b7d928e82ab2179bf0a48404eb111d4ea9e3f84e3bf63fcf33032d23d54b2090"
+      "size": 5215,
+      "sha256": "17456fd126df5a2aa309a7cf9151b7b53e9b8d059c448929582082327bba28bb"
     },
     {
       "path": "docs/EXCHANGE_NEGOTIATION.md",
@@ -249,8 +249,8 @@
     },
     {
       "path": "docs/EXCHANGE_WORKFLOW.md",
-      "size": 1769,
-      "sha256": "da98ee6abebe6a759df515979f7bc986e92d7bb20e7e91c469c6c32e8d9d4ed6"
+      "size": 2575,
+      "sha256": "f35f69f142e737a2b0b56a85d9eb7b09d91fb79b3b1b03b73a81cfc68fe359a8"
     },
     {
       "path": "docs/EXPIRY_AND_NOTIFICATIONS.md",
@@ -320,7 +320,7 @@
     {
       "path": "docs/PILOT_PREFLIGHT.md",
       "size": 1330,
-      "sha256": "88754f7e9855c24b7dc807df37282ec0e8c395567df48960f4573d5d70144793"
+      "sha256": "640ffe5f68a77999224e87c42a4b5d19819f4f1031c872024b19765b099b134a"
     },
     {
       "path": "docs/POSTGRES_ADAPTER.md",
@@ -369,13 +369,13 @@
     },
     {
       "path": "mobile/lib/main.dart",
-      "size": 113437,
-      "sha256": "4c6ea908385f03e3160d2b5cdbe6c79383bc68b5028245e001236b2458b03162"
+      "size": 115610,
+      "sha256": "e898e5c858ae25c9a29390419a1da62eefe8d17b17899294ca5db39ba616a81e"
     },
     {
       "path": "mobile/lib/src/api_client.dart",
-      "size": 20519,
-      "sha256": "d2c4528b2be092b5981158e000f2fc9c3b2012b594499a79bf96a2e4e0def3c3"
+      "size": 20942,
+      "sha256": "8795174744623ed9d0c80c4267f3a71b217dd28c20e36cc3208d7a495d37e065"
     },
     {
       "path": "mobile/pubspec.yaml",
@@ -465,7 +465,7 @@
     {
       "path": "src/db/postgres-preflight.js",
       "size": 1717,
-      "sha256": "0bfce8b1a1fe607cd6a0311e601fd93ba7a3484d738b6d52a48da3d974ec9d8d"
+      "sha256": "51295e9ee3fd77cdf346f8ffb0c4f79bbc50d62b07260863729b48558a6a7c38"
     },
     {
       "path": "src/db/run-child-process.js",
@@ -544,8 +544,8 @@
     },
     {
       "path": "src/http/app.js",
-      "size": 79896,
-      "sha256": "14c012c88c035b98044003082b82ac1c8a754759345ffe7787f1f2b729e8816e"
+      "size": 80012,
+      "sha256": "b0bd4b58f4e5df6ce5ab491c4ec65a10605a504a83c610dfb5b1d57cc9ad14d1"
     },
     {
       "path": "src/repositories/memory-donation-workflow.js",
@@ -559,8 +559,8 @@
     },
     {
       "path": "src/repositories/memory-exchange-workflow.js",
-      "size": 24780,
-      "sha256": "34e222be3c06d0a153473bd510c1025afe3325d622552afdd46ff62562d0b103"
+      "size": 24536,
+      "sha256": "fe7486b72407c5d55c856a5de06597bf85035c07540f7e523bd9a0b627be6c52"
     },
     {
       "path": "src/repositories/memory-free-loan-workflow.js",
@@ -604,8 +604,8 @@
     },
     {
       "path": "src/repositories/postgres-exchange-workflow.js",
-      "size": 41107,
-      "sha256": "63c20fe6a745dbc11cba5ea5102ad45a3fc043cd5cf0f25cae7cf822967ffaec"
+      "size": 40537,
+      "sha256": "bd79fd8295796ba0de16e4c91ade9db4bebb86a98904cce350c01152e512389e"
     },
     {
       "path": "src/repositories/postgres-free-loan-workflow.js",
@@ -804,8 +804,8 @@
     },
     {
       "path": "tests/exchange-workflow.test.mjs",
-      "size": 24458,
-      "sha256": "cc0c70b4c453158636482dd783d131421854d36ae001e9544d171e706111da73"
+      "size": 24738,
+      "sha256": "992ad6a3ef13d7fc4fdacc4e86bed6a065570bd752ba3e6c14569d862dea9150"
     },
     {
       "path": "tests/free-loan-product-decision.test.mjs",
@@ -824,13 +824,13 @@
     },
     {
       "path": "tests/http-circular-exchange-journey.test.mjs",
-      "size": 6921,
-      "sha256": "53fa9a7ab880511ac1b69a7377b030ca12ef8aa243acd52d9ec5a10a219a7e69"
+      "size": 7455,
+      "sha256": "232d93bc098374ae79c13f19ed403470739fc46197ae3c1f7df3470e8bcd57e4"
     },
     {
       "path": "tests/http-exchange-journey.test.mjs",
-      "size": 4906,
-      "sha256": "570e3173a9b10c4792e40fc86dec7578db273d01ab7ef199f385efa69479475b"
+      "size": 6003,
+      "sha256": "f9a4d44f1adc123c7cef5839eb78ce428560920bd43cafa86b549e87dc1797e1"
     },
     {
       "path": "tests/listing-mode-exchange-guard.test.mjs",
@@ -879,8 +879,8 @@
     },
     {
       "path": "tests/memory-listing-claims.test.mjs",
-      "size": 4069,
-      "sha256": "c73dbc116498d96413033c5af34da2e1cebf0d2cf5643119d29a3acf2db8897b"
+      "size": 4235,
+      "sha256": "7afb4f9ddd1c3ff97965013949c48fa95008843b3f5c31ad641e7f49dceacc69"
     },
     {
       "path": "tests/memory-loan-workflow.test.mjs",
@@ -1010,7 +1010,7 @@
     {
       "path": "tests/pilot-preflight.test.mjs",
       "size": 1910,
-      "sha256": "0aa70a4e73ad861b8c6e178bd453e1560f4ac0bc5c1dd3be2646e7d4a3ca35e5"
+      "sha256": "181e8d2cd5faf706b838365c4a86436d0ceae4efa3f428f1173db2dabd2d8927"
     },
     {
       "path": "tests/postgres-admin-disputes.test.mjs",
@@ -1089,8 +1089,8 @@
     },
     {
       "path": "tests/postgres-transfer-completion-state.test.mjs",
-      "size": 1014,
-      "sha256": "6f8d1e996fa163f34e20f32d5eec41a351a10c3b260b3f5cfbdaffc6263d4d55"
+      "size": 1446,
+      "sha256": "d0cf499c22b92c375703034e5fe23319732cf72bdc9fe5924cdf501abafc1403"
     },
     {
       "path": "tests/private-photo-storage.test.mjs",
@@ -1114,13 +1114,13 @@
     },
     {
       "path": "tests/semantic-matching-provider.test.mjs",
-      "size": 30695,
-      "sha256": "5962523c589447831d4ea45850529a40fc059a754fbcd89214c5f059ea93010b"
+      "size": 31709,
+      "sha256": "20a8744fa93bb7adee6e1050efe39e855f358cfca3ae0bc6dac00753aa8612cb"
     },
     {
       "path": "tests/suspended-exchange-workflow.test.mjs",
-      "size": 4342,
-      "sha256": "f79d9db10e7a45f290001ff3895cbe77579219e6db7d607ef20d70aa4b3d36e2"
+      "size": 4471,
+      "sha256": "d137527786c6575ec24e41ffdd8e62f4c4b1c8a39dc02ec9b427f74a5690a959"
     },
     {
       "path": "tests/swap-diversity.test.mjs",
@@ -1144,8 +1144,8 @@
     },
     {
       "path": "tests/transfer-confirmation-ui-contract.test.mjs",
-      "size": 1331,
-      "sha256": "4da0a4d486def424f47c4b5f2809c10aefedbe4f675d0ba75481dbbfa2ba5dde"
+      "size": 1698,
+      "sha256": "18ece8d39878a72a2b8ac568022d9696efced35cdc53967b962c838139b6d7eb"
     },
     {
       "path": "tests/web-admin-donation-disputes-contract.test.mjs",

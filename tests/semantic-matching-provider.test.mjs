@@ -545,3 +545,31 @@ test('le classement de complétude du pool IA reste déterministe en cas d’ég
   assert.ok(submitted.some(text => text.includes('Offre A')));
   assert.ok(!submitted.some(text => text.includes('Offre Z')));
 });
+
+
+test('la découverte sémantique plafonne strictement les chaînes à quatre participants', async () => {
+  const { discoverSemanticSwapMatches } = await import('../src/services/semantic-matching-provider.js');
+  const goods = ['Vélo', 'Ordinateur', 'Guitare', 'Appareil photo', 'Téléphone'];
+  const listings = goods.map((good, index) => ({
+    id: `member-${index + 1}`,
+    ownerUserId: `u${index + 1}`,
+    status: 'PUBLISHED',
+    listingMode: 'EXCHANGE',
+    title: good,
+    wantedTitle: goods[(index + 1) % goods.length]
+  }));
+  const result = await discoverSemanticSwapMatches({
+    listings,
+    userId: 'u1',
+    maxChainSize: 8,
+    threshold: 0.5,
+    embed: async texts => texts.map(() => [1, 0])
+  });
+  assert.equal(result.maxChainSize, 4);
+  assert.ok(result.circularChains.length > 0);
+  assert.ok(result.circularChains.every(chain =>
+    chain.participantIds.length <= 4 &&
+    chain.listings.length <= 4 &&
+    new Set(chain.participantIds).size === chain.participantIds.length
+  ));
+});
