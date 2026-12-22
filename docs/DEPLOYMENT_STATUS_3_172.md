@@ -1,3 +1,18 @@
+# Mise à jour vérifiée — 22 décembre 2026
+
+- Commit courant de génération Android sur `main` : `7b10fba8d313bea752da413ffa5eb230de5d8a15`.
+- Workflow Android #`51049502203` : succès intégral. Le dossier natif `mobile/android/` est désormais commité (20 fichiers) et l'APK debug a été construit et téléversé.
+- Analyse Flutter et tests Flutter : succès (1 test). Contrôles Node : 538 tests, 520 réussis, 0 échec, 18 ignorés. Manifeste : 1 455 fichiers, 0 manquant, 0 ajouté, 0 modifié. Build Docker : succès.
+- Artefact : `troc-android-debug-apk`, ID `17543048045`, taille 77 803 203 octets, expiration le 29 décembre 2026. Il s'agit d'un build debug uniquement.
+- L'identifiant d'application Android `com.example.troc_mobile` est un identifiant Flutter provisoire. La signature release et l'identifiant final doivent être définis avant distribution.
+- Aucun endpoint API HTTPS de production n'est configuré dans l'application. La génération/compilation Android ne prouve donc pas un parcours utilisateur raccordé à un backend déployé.
+- Les 18 tests ignorés incluent les tests PostgreSQL live non exécutés faute de secret de base de test GitHub. La base Neon de test a été vérifiée séparément ; cela ne remplace pas une exécution live de la suite sur cette CI.
+- La base Neon de production reste non migrée. Aucun déploiement de l'API ni migration de production n'a été effectué.
+
+Les informations historiques plus bas décrivent les vérifications effectuées à leurs dates respectives et ne doivent pas être lues comme l'état courant si elles diffèrent de cette mise à jour.
+
+---
+
 # TROC — état de déploiement vérifié (3.172.0)
 
 Dernière vérification du dépôt : 21 décembre 2026.
