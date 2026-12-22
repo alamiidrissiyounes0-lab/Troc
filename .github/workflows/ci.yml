@@ -11,8 +11,9 @@ permissions:
   contents: read
 
 concurrency:
-  group: troc-ci-${{ github.ref }}
-  cancel-in-progress: false
+  # Keep CI independent per pull request and let the newest commit supersede stale checks.
+  group: troc-ci-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 
 jobs:
   verify:
