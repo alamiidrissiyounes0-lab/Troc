@@ -6,5 +6,5 @@ const manifestUrl = new URL('../mobile/android/app/src/main/AndroidManifest.xml'
 
 test('Android release manifest declares INTERNET permission for API access', async () => {
   const manifest = await readFile(manifestUrl, 'utf8');
-  assert.match(manifest, /<uses-permission\\s+android:name="android\\.permission\\.INTERNET"\\s*\\/>/);
+  assert.ok(manifest.includes('<uses-permission android:name="android.permission.INTERNET" />'));
 });
