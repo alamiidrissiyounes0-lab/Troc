@@ -40,14 +40,15 @@ export function createNeonObjectPhotoStorage({
     const payloadHash = sha256(body ?? Buffer.alloc(0));
     const path = objectPath(bucket, key);
     const host = base.host;
+    // Fetch supplies Host from the URL; it is a forbidden request header.
     const headers = {
-      host,
       'x-amz-content-sha256': payloadHash,
       'x-amz-date': date
     };
     if (contentType) headers['content-type'] = contentType;
-    const signedHeaders = Object.keys(headers).sort().join(';');
-    const canonicalHeaders = Object.keys(headers).sort().map((name) => name + ':' + String(headers[name]).trim() + '\n').join('');
+    const canonicalValues = { ...headers, host };
+    const signedHeaders = Object.keys(canonicalValues).sort().join(';');
+    const canonicalHeaders = Object.keys(canonicalValues).sort().map((name) => name + ':' + String(canonicalValues[name]).trim() + '\n').join('');
     const canonicalRequest = [method, path, '', canonicalHeaders, signedHeaders, payloadHash].join('\n');
     const scope = day + '/' + region + '/s3/aws4_request';
     const stringToSign = ['AWS4-HMAC-SHA256', date, scope, sha256(canonicalRequest)].join('\n');
