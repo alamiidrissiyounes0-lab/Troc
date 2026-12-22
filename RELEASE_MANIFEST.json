@@ -244,8 +244,8 @@
     },
     {
       "path": "docs/DEPLOYMENT_STATUS_3_172.md",
-      "size": 6304,
-      "sha256": "2d8722ba8036f3f8a651c53fbf8bf5901b5a386a7270790f58ba5d81e742f6fa"
+      "size": 6571,
+      "sha256": "54040c839c1e95f358fa2dbd29b3c76c15c87886adf5d459208587e6348ad4c1"
     },
     {
       "path": "docs/EXCHANGE_NEGOTIATION.md",
@@ -339,8 +339,8 @@
     },
     {
       "path": "docs/POSTGRESQL_VALIDATION_RUNBOOK.md",
-      "size": 7726,
-      "sha256": "e3c248cb26d64c6d9ef22d78647610ff9b6d3ff1f04d8b1c73671508d8a35933"
+      "size": 7964,
+      "sha256": "8f9a99eccdcec47d3187dec4c2f5db89749ff09171ecb86cc815200e5bf9fc03"
     },
     {
       "path": "docs/PRODUCT_MODES.md",
@@ -354,8 +354,8 @@
     },
     {
       "path": "docs/PROJECT_STATE.md",
-      "size": 146977,
-      "sha256": "0a29bf047c559a44114a45be7026cfe9ca31dff230241d40d84967ea4befba87"
+      "size": 147644,
+      "sha256": "126ba36cc884690912a608c0f493a3ab2d45f77e5cedb1c729d37cdf6014283c"
     },
     {
       "path": "docs/VALIDATION_LEDGER.md",
@@ -369,8 +369,8 @@
     },
     {
       "path": "mobile/analysis_options.yaml",
-      "size": 172,
-      "sha256": "25009f67203e161710d604c55b4ca216de4208146defc2e4ec192c8db13ad3d8"
+      "size": 119,
+      "sha256": "160e3a51a05d2670a371de8b6a35b6eed716ac1ff6a27ff7c602ec9cda98d114"
     },
     {
       "path": "mobile/android/.gitignore",
@@ -499,8 +499,8 @@
     },
     {
       "path": "README.md",
-      "size": 66363,
-      "sha256": "8ab97b724045bf1532ad5af2b2e39ab33df817a45af177c5e5c47d1132681c2f"
+      "size": 66601,
+      "sha256": "7475ef2d4e0bc267deb59cbe22fb060432aa00d3839ddd345920c4e43f9b4aef"
     },
     {
       "path": "scripts/backup.sh",
