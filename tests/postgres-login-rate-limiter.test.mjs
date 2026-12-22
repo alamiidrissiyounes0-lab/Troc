@@ -4,12 +4,13 @@ import { createPostgresLoginRateLimiter } from '../src/security/postgres-login-r
 
 test('PostgreSQL limiter reserves attempts atomically and blocks after the configured maximum', async () => {
   let attempts = 0;
+  let deleted = false;
   const pool = { async query(sql, params) {
     if (sql.includes('INSERT INTO auth_rate_limit_buckets')) {
       attempts = Math.min(attempts + 1, params[2] + 1);
       return { rows: [{ attempts, reset_at: new Date(Date.now() + 60_000).toISOString() }] };
     }
-    if (sql.startsWith('DELETE')) { attempts = 0; return { rows: [] }; }
+    if (sql.startsWith('DELETE')) { deleted = true; return { rows: [] }; }
     throw new Error('UNEXPECTED_QUERY');
   }};
   const limiter = createPostgresLoginRateLimiter({ pool, maxAttempts: 2 });
@@ -17,7 +18,7 @@ test('PostgreSQL limiter reserves attempts atomically and blocks after the confi
   assert.equal((await limiter.check('user@example.com', 'ip')).allowed, true);
   assert.equal((await limiter.check('user@example.com', 'ip')).allowed, false);
   await limiter.reset((await limiter.check('other@example.com', 'ip')).key);
-  assert.ok(attempts > 0);
+  assert.equal(deleted, true);
 });
 
 test('PostgreSQL limiter hashes identity and source before persistence', async () => {
