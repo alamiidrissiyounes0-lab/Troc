@@ -369,8 +369,8 @@
     },
     {
       "path": "mobile/analysis_options.yaml",
-      "size": 172,
-      "sha256": "25009f67203e161710d604c55b4ca216de4208146defc2e4ec192c8db13ad3d8"
+      "size": 119,
+      "sha256": "cda0ae5e16352a9faa1001300b197e6722a651312f01e44aa8fd6ffe27c63cb7"
     },
     {
       "path": "mobile/android/.gitignore",
@@ -469,8 +469,8 @@
     },
     {
       "path": "mobile/lib/main.dart",
-      "size": 116434,
-      "sha256": "0f35a8aa3daeb07070597e9d1681d81b3fd0447e6cc0274fe34555d92fa1a722"
+      "size": 119081,
+      "sha256": "8e3be1d404f77f7d1ae73b4b41d4e73601b43767ba87435caffc2174740eafdb"
     },
     {
       "path": "mobile/lib/src/api_client.dart",
@@ -489,8 +489,8 @@
     },
     {
       "path": "mobile/test/app_smoke_test.dart",
-      "size": 381,
-      "sha256": "51701c94526b6c2dbb38b7391a5395ff3da911fb6d00778aeae6d2efe5859352"
+      "size": 854,
+      "sha256": "44f2810546928281097f863091a68283e8950add7963556aa1eaa9b019bda159"
     },
     {
       "path": "package.json",
@@ -1014,8 +1014,8 @@
     },
     {
       "path": "tests/mobile-api-url-lock-contract.test.mjs",
-      "size": 969,
-      "sha256": "6bf0a1b272a970bb89f7f1bf5b648090cc6598e611573ab8dc417f0a5d0a804e"
+      "size": 1010,
+      "sha256": "3da6e14fafb2fa19382b20359d3b7c9c9b3a5ad6462a7f1a67b67b705bfe57cc"
     },
     {
       "path": "tests/mobile-circular-exchange-contract.test.mjs",
