@@ -96,6 +96,13 @@ for (const count of [3,4,5]) {
       const received = await call(handler,{method:'POST',url:`/api/v1/exchanges/${exchangeId}/transfers/${assignment.listingId}/receipt`,cookie:members[recipientIndex].cookie,body:{received:true}});
       assert.equal(received.status,200,JSON.stringify(received.body));
     }
+    const beforeCompletion = await call(handler,{method:'GET',url:'/api/v1/my/exchanges',cookie:members[0].cookie});
+    assert.equal(beforeCompletion.status,200);
+    assert.equal(beforeCompletion.body.exchanges.find(x=>x.id===exchangeId)?.state,'IN_PROGRESS');
+    for (const member of members) {
+      const confirmation = await call(handler,{method:'POST',url:`/api/v1/exchanges/${exchangeId}/confirm-completion`,cookie:member.cookie,body:{}});
+      assert.equal(confirmation.status,200,JSON.stringify(confirmation.body));
+    }
     const final = await call(handler,{method:'GET',url:'/api/v1/my/exchanges',cookie:members[0].cookie});
     assert.equal(final.status,200);
     assert.equal(final.body.exchanges.find(x=>x.id===exchangeId)?.state,'COMPLETED');
