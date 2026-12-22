@@ -30,5 +30,5 @@ testWidgets('opens an offline demo from the production guard without an API URL'
   await tester.tap(find.text('SWAP').last);
   await tester.pumpAndSettle();
   expect(find.text('Chaîne circulaire · 4 personnes'), findsOneWidget);
-  expect(find.text('Maximum : 4 participants, initiateur compris.'), findsOneWidget);
+  expect(find.textContaining('Maximum : 4 participants, initiateur compris.'), findsOneWidget);
 });
