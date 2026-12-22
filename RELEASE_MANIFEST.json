@@ -489,8 +489,8 @@
     },
     {
       "path": "mobile/test/app_smoke_test.dart",
-      "size": 1716,
-      "sha256": "4c365757efab6b9fa1cfd6f16050168a5028cd8d6a7a01c5e8483f2cd6a1fb1d"
+      "size": 1985,
+      "sha256": "6640ebc3dfb6f58121684d826ff84d5a5382e3cc95fd0da52b4831a999ee4c6e"
     },
     {
       "path": "package.json",
