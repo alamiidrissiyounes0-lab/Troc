@@ -28,6 +28,16 @@
       "sha256": "2d40de25db9c2a54bc273cdff4712fce185b5cbebe3ba33ea5f4e3342384982b"
     },
     {
+      "path": "Dockerfile",
+      "size": 638,
+      "sha256": "714016b6d763f7e649f246fe06ac157bb3ff5c4cd860aa22bdbae62aa83a14e4"
+    },
+    {
+      "path": "README.md",
+      "size": 66706,
+      "sha256": "56175204433276ead1e29285c4a5a455325168842628c4a0ecc0a6217390deaa"
+    },
+    {
       "path": "database/migrations/001_core_schema.sql",
       "size": 4592,
       "sha256": "07febf12f19efcdb6c55d6153ba5bc18ab3c61644f090311b1c7433c2d12a3c4"
@@ -213,19 +223,19 @@
       "sha256": "4ddfc747b3934728f3b6cffcbd801ae6d880e3f04b9a4b8911191b151f4d05e3"
     },
     {
+      "path": "database/migrations/038_swap_embedding_runtime_privileges.sql",
+      "size": 473,
+      "sha256": "26921d1338003b68a56ecc038546f1ed973c40f31313ffebf6ebba8fcc99d42b"
+    },
+    {
       "path": "database/operations/postgres-runtime-role.sql",
-      "size": 5010,
-      "sha256": "c4eb28da985219505f998c93a3256af443b285cab7bb57a085789334987067f2"
+      "size": 5037,
+      "sha256": "e2f724cce62f90f7ba67cccbec3030bcd15f1c2acadb2d4f531679eb9d05b08c"
     },
     {
       "path": "docker-compose.yml",
       "size": 610,
       "sha256": "af6595e3360d2af43557487cc4857ec2c796b5021ab9351e14ed9dc20e71e969"
-    },
-    {
-      "path": "Dockerfile",
-      "size": 638,
-      "sha256": "714016b6d763f7e649f246fe06ac157bb3ff5c4cd860aa22bdbae62aa83a14e4"
     },
     {
       "path": "docs/ACTIVE_LISTING_CLAIMS.md",
@@ -248,14 +258,14 @@
       "sha256": "ba9ce1cad620d58081fa3fa638e80db97756c4d5c9d4a46d301d26ecdd824ef1"
     },
     {
-      "path": "docs/DATA_MODEL.md",
-      "size": 1729,
-      "sha256": "99b76cce87385ff8303758e637ae0558b8b80d42b4b2eba5fe7de3eb959e28cb"
-    },
-    {
       "path": "docs/DATABASE_OPERATIONS.md",
       "size": 2900,
       "sha256": "714d13155dc362cc88bb3a4f34967a2877a1b6d9a3d7a058842be308b9afa303"
+    },
+    {
+      "path": "docs/DATA_MODEL.md",
+      "size": 1729,
+      "sha256": "99b76cce87385ff8303758e637ae0558b8b80d42b4b2eba5fe7de3eb959e28cb"
     },
     {
       "path": "docs/DEPLOYMENT_STATUS_3_172.md",
@@ -343,11 +353,6 @@
       "sha256": "640ffe5f68a77999224e87c42a4b5d19819f4f1031c872024b19765b099b134a"
     },
     {
-      "path": "docs/POSTGRES_ADAPTER.md",
-      "size": 1282,
-      "sha256": "fb95e3aca6b6c5e9c1596ff54000986d404f16368927e47a7c644e3ca808bc80"
-    },
-    {
       "path": "docs/POSTGRESQL_RUNTIME_ACCESS.md",
       "size": 3923,
       "sha256": "da0f45587893d8819566b383989a1e41c0356cd0ea230a1215d6022d971a4090"
@@ -356,6 +361,11 @@
       "path": "docs/POSTGRESQL_VALIDATION_RUNBOOK.md",
       "size": 8069,
       "sha256": "24ea4834def9aec1e9c498542620148d2c33f959a72bf69352ac0978ed278c36"
+    },
+    {
+      "path": "docs/POSTGRES_ADAPTER.md",
+      "size": 1282,
+      "sha256": "fb95e3aca6b6c5e9c1596ff54000986d404f16368927e47a7c644e3ca808bc80"
     },
     {
       "path": "docs/PRODUCT_MODES.md",
@@ -381,6 +391,11 @@
       "path": "docs/WEB_CLIENT_3_22.md",
       "size": 2312,
       "sha256": "d9a8d9078752d568e2bcd26bdccbcccb267284496cb3dbd4837ed51f5cae2454"
+    },
+    {
+      "path": "mobile/README.md",
+      "size": 1640,
+      "sha256": "b412fd74f9201c31e048d3310d76ef771459d9ed7e4a7f011b3135a363196893"
     },
     {
       "path": "mobile/android/.gitignore",
@@ -498,11 +513,6 @@
       "sha256": "de85cba7e3db8e68a81dbccc329e71941d12c5482b0e31a1fe74d8579ec7284c"
     },
     {
-      "path": "mobile/README.md",
-      "size": 1640,
-      "sha256": "b412fd74f9201c31e048d3310d76ef771459d9ed7e4a7f011b3135a363196893"
-    },
-    {
       "path": "mobile/test/app_smoke_test.dart",
       "size": 3880,
       "sha256": "b2ddd350228595747fc3e4dace94ccb252eb9fcd5f5212ec099bd12b74fb9a08"
@@ -511,11 +521,6 @@
       "path": "package.json",
       "size": 11556,
       "sha256": "3a5ceb3fc72d1b1381342fd5e0821941f63e34e8bb7adcd9d0a193441e8871fe"
-    },
-    {
-      "path": "README.md",
-      "size": 66706,
-      "sha256": "56175204433276ead1e29285c4a5a455325168842628c4a0ecc0a6217390deaa"
     },
     {
       "path": "scripts/backup.sh",
@@ -1271,6 +1276,11 @@
       "path": "tests/swap-diversity.test.mjs",
       "size": 2748,
       "sha256": "b34cd19b4d492e655e205d3160c7693a40521a043b4e290a5d0c47a05567826e"
+    },
+    {
+      "path": "tests/swap-embedding-runtime-privileges.test.mjs",
+      "size": 966,
+      "sha256": "41694d540df583deb5eaa08b00ad3f6cb2e0a4b6ff3185c97375260967eaae29"
     },
     {
       "path": "tests/swap-feedback-ranking.test.mjs",
