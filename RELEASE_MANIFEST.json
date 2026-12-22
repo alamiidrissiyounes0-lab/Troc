@@ -1115,7 +1115,7 @@
     {
       "path": "tests/semantic-matching-provider.test.mjs",
       "size": 31744,
-      "sha256": "aaa0432725814c45e80db28131fe9192da88936442e84a27ab6253185be0cd19"
+      "sha256": "20a8744fa93bb7adee6e1050efe39e855f358cfca3ae0bc6dac00753aa8612cb"
     },
     {
       "path": "tests/suspended-exchange-workflow.test.mjs",
