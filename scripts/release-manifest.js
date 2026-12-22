@@ -11,7 +11,7 @@ const EXCLUDED = new Set([
   'gradlew', 'gradlew.bat', 'gradle-wrapper.jar',
   'GeneratedPluginRegistrant.java',
 ]);
-const EXCLUDED_PATHS = new Set(['mobile/.gitignore', 'mobile/pubspec.lock']);
+const EXCLUDED_PATHS = new Set(['mobile/.gitignore', 'mobile/pubspec.lock', 'mobile/analysis_options.yaml']);
 
 async function walk(root, current = root) {
   const entries = await readdir(current, { withFileTypes: true });

@@ -3,6 +3,7 @@ import 'dart:typed_data';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import 'src/api_client.dart';
+import 'src/demo_screen.dart';
 
 Map<String, dynamic>? _findListingById(List<Map<String, dynamic>> items, String? id) {
   for (final item in items) { if (item['id']?.toString() == id) return item; }
@@ -156,8 +157,14 @@ class _ApiSetupScreenState extends State<ApiSetupScreen> {
                     ),
                     const SizedBox(height: 8),
                     const Text(
-                      'Cette version ne peut pas se connecter : l’adresse officielle du serveur TROC n’a pas été intégrée. Veuillez installer une version correctement configurée.',
+                      'Cette version ne peut pas se connecter : l’adresse officielle du serveur TROC n’a pas été intégrée.',
                       textAlign: TextAlign.center,
+                    ),
+                    const SizedBox(height: 20),
+                    OutlinedButton.icon(
+                      onPressed: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const TrocDemoScreen())),
+                      icon: const Icon(Icons.visibility_outlined),
+                      label: const Text('Découvrir la démonstration'),
                     ),
                   ],
                 ),
@@ -182,6 +189,11 @@ class _ApiSetupScreenState extends State<ApiSetupScreen> {
       if (_error != null) ...[const SizedBox(height: 12), Text(_error!, style: TextStyle(color: Theme.of(context).colorScheme.error))],
       const SizedBox(height: 20), FilledButton(onPressed: _busy ? null : _login, child: Text(_busy ? 'Veuillez patienter…' : _creatingAccount ? 'Créer mon compte' : 'Se connecter')),
       TextButton(onPressed: _busy ? null : () => setState(() { _creatingAccount = !_creatingAccount; _error = null; }), child: Text(_creatingAccount ? 'J’ai déjà un compte : me connecter' : 'Nouveau sur TROC ? Créer un compte')),
+      OutlinedButton.icon(
+        onPressed: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const TrocDemoScreen())),
+        icon: const Icon(Icons.visibility_outlined),
+        label: const Text('Découvrir la démonstration'),
+      ),
       const SizedBox(height: 8), const Text('Le serveur TROC doit être déployé pour permettre la connexion et la création de comptes.', textAlign: TextAlign.center),
     ])))),
   );
