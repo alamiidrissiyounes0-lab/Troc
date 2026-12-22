@@ -244,8 +244,8 @@
     },
     {
       "path": "docs/DEPLOYMENT_STATUS_3_172.md",
-      "size": 6506,
-      "sha256": "f22f4a80e9272c5c07507969c51e4242acd9c5e6f0fdd4a19531d7da59237262"
+      "size": 6304,
+      "sha256": "2d8722ba8036f3f8a651c53fbf8bf5901b5a386a7270790f58ba5d81e742f6fa"
     },
     {
       "path": "docs/EXCHANGE_NEGOTIATION.md",
@@ -340,7 +340,7 @@
     {
       "path": "docs/POSTGRESQL_VALIDATION_RUNBOOK.md",
       "size": 7726,
-      "sha256": "039e4987c88931ed3cf0d5603748de0ac3c74a5668807f76062ed3e19392e490"
+      "sha256": "e3c248cb26d64c6d9ef22d78647610ff9b6d3ff1f04d8b1c73671508d8a35933"
     },
     {
       "path": "docs/PRODUCT_MODES.md",
@@ -499,8 +499,8 @@
     },
     {
       "path": "README.md",
-      "size": 66376,
-      "sha256": "40ce368537136cfc8fee738a09d1b00afd09e0102ff1b4f34519ba19716e8b2a"
+      "size": 66363,
+      "sha256": "8ab97b724045bf1532ad5af2b2e39ab33df817a45af177c5e5c47d1132681c2f"
     },
     {
       "path": "scripts/backup.sh",
