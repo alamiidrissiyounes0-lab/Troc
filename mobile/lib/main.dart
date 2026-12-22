@@ -249,7 +249,9 @@ class _ApiSetupScreenState extends State<ApiSetupScreen> {
                     const Text('Connectez-vous pour retrouver vos annonces et vos échanges.', style: TextStyle(color: Color(0xFF68756D), fontSize: 12, height: 1.4)),
                     const SizedBox(height: 15),
                     if (_configuredApiUrl.trim().isEmpty && !widget.requireConfiguredApi)
-                      ExpansionTile(
+                      Material(
+                        color: Colors.transparent,
+                        child: ExpansionTile(
                         tilePadding: EdgeInsets.zero,
                         childrenPadding: const EdgeInsets.only(bottom: 10),
                         title: const Text('Configuration technique', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: Color(0xFF68756D))),
@@ -257,6 +259,7 @@ class _ApiSetupScreenState extends State<ApiSetupScreen> {
                         children: [
                           TextField(controller: _url, keyboardType: TextInputType.url, decoration: const InputDecoration(labelText: 'Adresse HTTPS de l’API TROC', prefixIcon: Icon(Icons.link_rounded))),
                         ],
+                      ),
                       ),
                     if (_configuredApiUrl.trim().isNotEmpty)
                       const Padding(padding: EdgeInsets.only(bottom: 12), child: Row(children: [Icon(Icons.verified_user_outlined, color: Color(0xFF174B3A), size: 18), SizedBox(width: 8), Expanded(child: Text('Serveur TROC sécurisé', style: TextStyle(color: Color(0xFF174B3A), fontSize: 12, fontWeight: FontWeight.w700)))])),
