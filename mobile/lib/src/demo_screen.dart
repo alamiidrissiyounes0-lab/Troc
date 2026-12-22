@@ -121,7 +121,7 @@ class _TrocDemoScreenState extends State<TrocDemoScreen> {
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Row(children: [
           Container(padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 5), decoration: BoxDecoration(color: Colors.white.withValues(alpha: .12), borderRadius: BorderRadius.circular(20)),
-            child: const Text('L’INTELLIGENCE DU TROc'.toUpperCase(), style: TextStyle(color: Color(0xFFE9D7B9), fontSize: 8, letterSpacing: 1.1, fontWeight: FontWeight.w800))),
+            child: const Text('L’INTELLIGENCE DU TROC', style: TextStyle(color: Color(0xFFE9D7B9), fontSize: 8, letterSpacing: 1.1, fontWeight: FontWeight.w800))),
           const Spacer(),
           const Icon(Icons.north_east_rounded, color: Color(0xFFE9D7B9), size: 19),
         ]),
