@@ -14,8 +14,8 @@
     },
     {
       "path": ".github/workflows/ci.yml",
-      "size": 2697,
-      "sha256": "8bc1050f4d7fe091e540f9ed6b79ed42e3105ebe1f49fa3fa2a2130c07f10b5f"
+      "size": 2846,
+      "sha256": "95a0df619cc04c0a1ab486a92fcf6d6c857748dfcbdd19fa036560cb3b54cc13"
     },
     {
       "path": ".github/workflows/import-troc.yml",
@@ -213,9 +213,14 @@
       "sha256": "4ddfc747b3934728f3b6cffcbd801ae6d880e3f04b9a4b8911191b151f4d05e3"
     },
     {
+      "path": "database/migrations/038_swap_embedding_runtime_privileges.sql",
+      "size": 473,
+      "sha256": "26921d1338003b68a56ecc038546f1ed973c40f31313ffebf6ebba8fcc99d42b"
+    },
+    {
       "path": "database/operations/postgres-runtime-role.sql",
-      "size": 5010,
-      "sha256": "c4eb28da985219505f998c93a3256af443b285cab7bb57a085789334987067f2"
+      "size": 5037,
+      "sha256": "e2f724cce62f90f7ba67cccbec3030bcd15f1c2acadb2d4f531679eb9d05b08c"
     },
     {
       "path": "docker-compose.yml",
@@ -484,8 +489,8 @@
     },
     {
       "path": "mobile/lib/main.dart",
-      "size": 121088,
-      "sha256": "86b341b2c2ae79b5628d4acb38c21afd758efc016827e15aa1c4e4788a7a6b09"
+      "size": 128072,
+      "sha256": "1da52d5a3e682c11cecabaf2ea4b9da4032770ee43f752cb568787b1863809ac"
     },
     {
       "path": "mobile/lib/src/api_client.dart",
@@ -494,8 +499,8 @@
     },
     {
       "path": "mobile/lib/src/demo_screen.dart",
-      "size": 16789,
-      "sha256": "49130a6e7fe9dff262643e0d31e024cdbff472490902ec0094216c89af18ba87"
+      "size": 30713,
+      "sha256": "7d4c6b6f301ac2f7625ce715ad99f6543c9764ebae290f872fd91e01fba66b80"
     },
     {
       "path": "mobile/pubspec.yaml",
@@ -509,8 +514,8 @@
     },
     {
       "path": "mobile/test/app_smoke_test.dart",
-      "size": 4809,
-      "sha256": "be351a3c8770bbf6a4c49d80adb13132cafe0c6bb2523dced816fc1fab3939af"
+      "size": 5260,
+      "sha256": "9560caffd7098c98b04f7b463dc095bd2a19bd74f0cc2e68f805f1e2044913f3"
     },
     {
       "path": "package.json",
@@ -1039,13 +1044,13 @@
     },
     {
       "path": "tests/mobile-account-entry-contract.test.mjs",
-      "size": 1073,
-      "sha256": "f0f9f6529c707acefef62f82f4098447f7f04fc409b91ac625dfe99eca9bec4a"
+      "size": 1129,
+      "sha256": "39767c064f96e1d4638ffd28f0ede8e9c8c099c094e11fe0399671ef7198f1ba"
     },
     {
       "path": "tests/mobile-api-url-lock-contract.test.mjs",
-      "size": 1010,
-      "sha256": "fb0d93ed1ae12e89397b6de6a272b286f6e52d54ab63920915d10cb41d3c5def"
+      "size": 1084,
+      "sha256": "2987cf3fa933cde94dae75dff5f20d75f5b5c093770d3d56ce2958eb96e70b0f"
     },
     {
       "path": "tests/mobile-circular-exchange-contract.test.mjs",
@@ -1286,6 +1291,11 @@
       "path": "tests/swap-diversity.test.mjs",
       "size": 2748,
       "sha256": "b34cd19b4d492e655e205d3160c7693a40521a043b4e290a5d0c47a05567826e"
+    },
+    {
+      "path": "tests/swap-embedding-runtime-privileges.test.mjs",
+      "size": 966,
+      "sha256": "41694d540df583deb5eaa08b00ad3f6cb2e0a4b6ff3185c97375260967eaae29"
     },
     {
       "path": "tests/swap-feedback-ranking.test.mjs",

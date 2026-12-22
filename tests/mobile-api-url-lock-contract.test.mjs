@@ -10,9 +10,10 @@ test('a build-time API URL is authoritative for account entry', () => {
 });
 
 test('the production API URL cannot be edited in the mobile app', () => {
-  assert.match(source, /if \(_configuredApiUrl\.trim\(\)\.isEmpty\)/);
-  assert.match(source, /Adresse officielle intégrée à cette version/);
-  assert.match(source, /Configuration de développement uniquement/);
+  assert.match(source, /if \(widget\.requireConfiguredApi && _configuredApiUrl\.trim\(\)\.isEmpty\)/);
+  assert.match(source, /Configuration du serveur indisponible/);
+  assert.match(source, /Configuration technique/);
+  assert.match(source, /Réservée à la version de développement/);
 });
 
 test('development can still configure an HTTPS endpoint before deployment', () => {
