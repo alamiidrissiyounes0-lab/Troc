@@ -24,11 +24,27 @@ void main() {
     await tester.tap(find.text('Découvrir la démonstration'));
     await tester.pumpAndSettle();
     expect(find.text('DÉMONSTRATION — données fictives, aucune opération réelle'), findsOneWidget);
-    expect(find.byKey(const ValueKey('listing-photo-Vélo urbain')), findsOneWidget);
-    expect(find.byKey(const ValueKey('listing-photo-Machine à café')), findsOneWidget);
-    expect(find.byKey(const ValueKey('listing-photo-Cours de guitare')), findsOneWidget);
-    expect(find.byKey(const ValueKey('listing-photo-Caftan marocain brodé')), findsOneWidget);
-    expect(find.text('Photographies : Unsplash et Pexels (illustrations de démonstration).'), findsOneWidget);
+    for (final listingKey in [
+      'listing-photo-Vélo urbain',
+      'listing-photo-Machine à café',
+      'listing-photo-Cours de guitare',
+      'listing-photo-Caftan marocain brodé',
+    ]) {
+      final listingPhoto = find.byKey(ValueKey(listingKey));
+      await tester.scrollUntilVisible(
+        listingPhoto,
+        240,
+        scrollable: find.byType(Scrollable).first,
+      );
+      expect(listingPhoto, findsOneWidget);
+    }
+    final photoCredit = find.text('Photographies : Unsplash et Pexels (illustrations de démonstration).');
+    await tester.scrollUntilVisible(
+      photoCredit,
+      240,
+      scrollable: find.byType(Scrollable).first,
+    );
+    expect(photoCredit, findsOneWidget);
     await tester.tap(find.text('Découvrir SWAP'));
     await tester.pumpAndSettle();
     expect(find.text('Découvrir SWAP'), findsOneWidget);
