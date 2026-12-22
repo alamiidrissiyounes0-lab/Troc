@@ -75,4 +75,37 @@ void main() {
     expect(find.text('Frais de l’opération'), findsOneWidget);
     expect(find.textContaining('Une chaîne n’est validée qu’après le consentement de tous.'), findsOneWidget);
   });
+
+  
+  testWidgets('parcourt aussi le SWAP direct à deux et la chaîne circulaire à trois', (tester) async {
+    await tester.pumpWidget(const MaterialApp(home: ApiSetupScreen(requireConfiguredApi: true)));
+    await tester.tap(find.text('Découvrir la démonstration'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('SWAP').last);
+    await tester.pumpAndSettle();
+
+    final direct = find.text('Échange à deux');
+    await tester.ensureVisible(direct);
+    await tester.pumpAndSettle();
+    await tester.tap(direct);
+    await tester.pumpAndSettle();
+    expect(find.text('SWAP DIRECT'), findsOneWidget);
+    expect(find.text('2 participants'), findsOneWidget);
+    await tester.tap(find.text('Continuer'));
+    await tester.pumpAndSettle();
+    expect(find.text('Accord des deux membres'), findsOneWidget);
+    await tester.tap(find.byIcon(Icons.close_rounded));
+    await tester.pumpAndSettle();
+
+    final three = find.text('Chaîne à trois');
+    await tester.ensureVisible(three);
+    await tester.pumpAndSettle();
+    await tester.tap(three);
+    await tester.pumpAndSettle();
+    expect(find.text('SWAP CIRCULAIRE'), findsOneWidget);
+    expect(find.text('3 participants'), findsOneWidget);
+    await tester.tap(find.text('Continuer'));
+    await tester.pumpAndSettle();
+    expect(find.text('Accord individuel'), findsOneWidget);
+  });
 }
