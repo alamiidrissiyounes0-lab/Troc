@@ -9,8 +9,8 @@
     },
     {
       "path": ".github/workflows/ci.yml",
-      "size": 1699,
-      "sha256": "f062f7bfd18ac21c9668b956c9d7c466157461a27232cefc04f61c5b6d94da3f"
+      "size": 2035,
+      "sha256": "2a1fb26d2d45125d91c6ac550ebe20b7a3330ea78ac63851edb06bd8dae7cacf"
     },
     {
       "path": ".github/workflows/import-troc.yml",
@@ -199,8 +199,8 @@
     },
     {
       "path": "database/operations/postgres-runtime-role.sql",
-      "size": 3976,
-      "sha256": "4757466dbe8363739706bf3f0dac93e4c8ab771b9d04b964935300c3aca28c0a"
+      "size": 5010,
+      "sha256": "c4eb28da985219505f998c93a3256af443b285cab7bb57a085789334987067f2"
     },
     {
       "path": "docker-compose.yml",
@@ -1033,6 +1033,11 @@
       "sha256": "29f50ac43d28f5b341ccef78784ef6a452fe79f29e21510fe90f6474504b3b13"
     },
     {
+      "path": "tests/postgres-dispute-reconciliation.integration.test.mjs",
+      "size": 12450,
+      "sha256": "c373d7095feac45d24fac847579def0fed2e8b3fe3f8fa71745095710933bf78"
+    },
+    {
       "path": "tests/postgres-donation-workflow-contract.test.mjs",
       "size": 4506,
       "sha256": "071d88b3603d10bad274a161f1dee018e5c1543fb5034224d16d94bcf84b2504"
@@ -1059,8 +1064,8 @@
     },
     {
       "path": "tests/postgres-live.integration.test.mjs",
-      "size": 33665,
-      "sha256": "a899bd0d9a6b8e118027d9cb25f48903221f93d545bf9068ddafaf00f240f4cb"
+      "size": 33889,
+      "sha256": "767f8fd5b78137883ce4a7fd4ec2d3d71fa7b662bda70e00741fc1f10fc9a897"
     },
     {
       "path": "tests/postgres-loan-workflow-contract.test.mjs",
@@ -1104,8 +1109,8 @@
     },
     {
       "path": "tests/release-version-contract.test.mjs",
-      "size": 1196,
-      "sha256": "ef7a7c9e08235b6053127026aa119627099a1f3ce9a360ad582d962c888e7363"
+      "size": 1224,
+      "sha256": "4efb909ec0fe38f6a7bdbcbab160dac4009fb7647125dcf6c9c77b9a422a42e4"
     },
     {
       "path": "tests/schema-contract.test.mjs",

@@ -1,5 +1,5 @@
 -- TROC PostgreSQL runtime privileges.
--- Run as the database owner (neondb_owner) AFTER the 33 schema migrations.
+-- Run as the database owner (neondb_owner) AFTER all 35 schema migrations.
 -- This creates a NOLOGIN group role; create the LOGIN credential separately
 -- through Neon with read_only access, then grant troc_app to that login role.
 -- Never use neondb_owner as the application's DATABASE_URL account.
@@ -25,9 +25,6 @@ GRANT USAGE ON SCHEMA public TO troc_app;
 
 -- Application tables only. Migration bookkeeping stays owner-only.
 GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE
-  admin_account_events,
-  admin_free_loan_decisions,
-  admin_role_events,
   donation_events,
   donations,
   exchange_events,
@@ -41,7 +38,6 @@ GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE
   free_loan_events,
   free_loans,
   listing_active_claims,
-  listing_photo_moderation_events,
   listing_photos,
   listing_reservations,
   listings,
@@ -54,12 +50,36 @@ GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE
   profiles,
   swap_member_feedback,
   user_blocks,
-  user_report_events,
   user_reports,
   user_sessions,
   users
 TO troc_app;
 
+-- Administrative decision records are append-only for the application role.
+-- Remove historical broad grants before granting the intended append-only access.
+REVOKE ALL PRIVILEGES ON TABLE
+  admin_account_events,
+  admin_free_loan_decisions,
+  admin_role_events,
+  admin_loan_for_service_decisions,
+  listing_photo_moderation_events,
+  user_report_events
+FROM troc_app;
+DO $$
+BEGIN
+  IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'troc_runtime') THEN
+    EXECUTE 'REVOKE ALL PRIVILEGES ON TABLE admin_account_events, admin_free_loan_decisions, admin_role_events, admin_loan_for_service_decisions, listing_photo_moderation_events, user_report_events FROM troc_runtime';
+  END IF;
+END $$;
+-- Runtime may read and insert audit events, but cannot rewrite or erase them.
+GRANT SELECT, INSERT ON TABLE
+  admin_account_events,
+  admin_free_loan_decisions,
+  admin_role_events,
+  admin_loan_for_service_decisions,
+  listing_photo_moderation_events,
+  user_report_events
+TO troc_app;
 GRANT SELECT ON TABLE admin_audit_journal TO troc_app;
 GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA public TO troc_app;
 
@@ -77,14 +97,20 @@ REVOKE EXECUTE ON FUNCTION troc_release_terminal_exchange_claims() FROM PUBLIC;
 REVOKE EXECUTE ON FUNCTION troc_revoke_sessions_for_inactive_account() FROM PUBLIC;
 REVOKE EXECUTE ON FUNCTION troc_validate_exchange_listing_assignment() FROM PUBLIC;
 
--- New application tables/sequences created by the migration owner inherit the
--- runtime grants. The migration runner explicitly revokes access to its own
--- troc_schema_migrations table from both troc_app and troc_runtime after creating it.
+-- Future tables receive no automatic runtime privileges: explicitly
+-- remove earlier defaults as well as avoiding any new table grants.
+-- Each migration must grant only the access required by its repositories.
 ALTER DEFAULT PRIVILEGES FOR ROLE neondb_owner IN SCHEMA public
-  GRANT SELECT, INSERT, UPDATE, DELETE ON TABLES TO troc_app;
+  REVOKE ALL ON TABLES FROM troc_app;
+DO $$
+BEGIN
+  IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'troc_runtime') THEN
+    EXECUTE 'ALTER DEFAULT PRIVILEGES FOR ROLE neondb_owner IN SCHEMA public REVOKE ALL ON TABLES FROM troc_runtime';
+  END IF;
+END $$;
 ALTER DEFAULT PRIVILEGES FOR ROLE neondb_owner IN SCHEMA public
   GRANT USAGE, SELECT ON SEQUENCES TO troc_app;
-ALTER DEFAULT PRIVILEGES FOR ROLE neondb_owner
+ALTER DEFAULT PRIVILEGES FOR ROLE neondb_owner IN SCHEMA public
   REVOKE EXECUTE ON FUNCTIONS FROM PUBLIC;
 
 -- If a Neon LOGIN role named troc_runtime already exists, attach it to the
