@@ -1,3 +1,5 @@
+> **État courant — 22 décembre 2026 :** le dépôt contient 35 migrations (001 à 035). La validation de la branche Neon de test et des rôles applicatifs est documentée séparément ; la base de production reste non migrée. Le workflow Android/CI du 22 décembre a exécuté 538 tests Node : 520 réussis, 0 échec, 18 ignorés. Les tests PostgreSQL live n'ont pas été exécutés par ce workflow faute de secret GitHub `TROC_TEST_DATABASE_URL`. Ne pas interpréter le succès CI comme une validation live PostgreSQL. Toute exécution `npm run test:postgres` doit cibler une base jetable explicitement dédiée aux tests.
+
 # TROC — procédure de validation PostgreSQL réelle
 
 Ce document décrit une validation d'intégration sur une base **jetable dédiée aux tests**. Il ne constitue pas une preuve que PostgreSQL a été exécuté : la preuve doit venir d'un journal d'exécution conservé dans `docs/VALIDATION_LEDGER.md`.
