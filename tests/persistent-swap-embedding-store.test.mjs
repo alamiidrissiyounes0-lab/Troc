@@ -2,16 +2,26 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createPersistentSwapEmbeddingStore } from '../src/services/persistent-swap-embedding-store.js';
 
-function fakeRepository(rows = []) {
+function fakeRepository() {
   const saved = [];
   return {
     saved,
-    async getSwapListingEmbeddings(ids) { return rows.filter(row => ids.includes(row.listing_id)); },
-    async saveSwapListingEmbedding(row) { saved.push(row); }
+    async getSwapListingEmbeddings(ids) {
+      return saved.filter(row => ids.includes(row.listingId)).map(row => ({
+        listing_id: row.listingId,
+        embedding_model: row.model,
+        embedding_dimensions: row.dimensions,
+        offer_embedding: row.offerEmbedding,
+        need_embedding: row.needEmbedding,
+        content_fingerprint: row.contentFingerprint
+      }));
+    },
+    async saveSwapListingEmbedding(row) {
+      const index = saved.findIndex(item => item.listingId === row.listingId);
+      if (index < 0) saved.push(row); else saved[index] = row;
+    }
   };
 }
-
-const vectors = texts => texts.map((_, index) => index % 2 === 0 ? [1,0] : [0,1]);
 
 test('génère et persiste deux vecteurs par annonce lorsque le cache est vide', async () => {
   const repository = fakeRepository();
@@ -29,33 +39,19 @@ test('génère et persiste deux vecteurs par annonce lorsque le cache est vide',
 });
 
 test('réutilise les vecteurs enregistrés sans rappeler le fournisseur', async () => {
+  const repository = fakeRepository();
   const vector = Array(1536).fill(0.1);
-  const repository = fakeRepository([{
-    listing_id:'listing-1', embedding_model:'text-embedding-3-small',
-    embedding_dimensions:1536, offer_embedding:`[${vector.join(',')}]`,
-    need_embedding:`[${vector.join(',')}]`,
-    content_fingerprint: 'PLACEHOLDER'
-  }]);
   const store = createPersistentSwapEmbeddingStore({
     repository, dimensions:1536,
-    embed: async () => { throw new Error('PROVIDER_MUST_NOT_BE_CALLED'); }
-  });
-  // First compute the canonical fingerprint using a fresh store, then inject the matching row.
-  const seedRepo = fakeRepository();
-  const seedStore = createPersistentSwapEmbeddingStore({
-    repository:seedRepo, dimensions:1536,
     embed: async texts => texts.map(() => vector)
   });
   const item = {id:'listing-1',offerText:'Vélo',needText:'Ordinateur'};
-  const seed = await seedStore.getOrCreateForListings([item]);
-  repository.saved.push(seedRepo.saved[0]);
-  const row = repository.saved[0];
-  repository.getSwapListingEmbeddings = async () => [{
-    listing_id:'listing-1', embedding_model:'text-embedding-3-small', embedding_dimensions:1536,
-    offer_embedding:`[${vector.join(',')}]`, need_embedding:`[${vector.join(',')}]`,
-    content_fingerprint:row.contentFingerprint
-  }];
-  const cached = await store.getOrCreateForListings([item]);
+  await store.getOrCreateForListings([item]);
+  const cachedStore = createPersistentSwapEmbeddingStore({
+    repository, dimensions:1536,
+    embed: async () => { throw new Error('PROVIDER_MUST_NOT_BE_CALLED'); }
+  });
+  const cached = await cachedStore.getOrCreateForListings([item]);
   assert.equal(cached.get('listing-1').offer.length,1536);
   assert.equal(repository.saved.length,1);
 });
@@ -70,7 +66,7 @@ test('recalcule les vecteurs quand le besoin de l’annonce change', async () =>
   await store.getOrCreateForListings([{id:'listing-1',offerText:'Vélo',needText:'Ordinateur'}]);
   await store.getOrCreateForListings([{id:'listing-1',offerText:'Vélo',needText:'Guitare'}]);
   assert.equal(calls,2);
-  assert.equal(repository.saved.length,2);
+  assert.equal(repository.saved.length,1);
 });
 
 test('refuse une dimension incompatible avant de persister', async () => {
