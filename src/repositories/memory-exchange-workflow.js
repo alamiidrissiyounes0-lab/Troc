@@ -245,15 +245,8 @@ export function attachMemoryExchangeWorkflow(repository, seed = {}) {
         transfer.status = 'RECEIVED'; transfer.receivedAt = at;
         x.events.push({ type: 'LISTING_RECEIVED', actorId: actorUserId, data: { listingId }, at });
         enqueueTransferUpdate(x, actorUserId, 'LISTING_RECEIVED', listingId, at);
-        if ((x.transfers ?? []).length && x.transfers.every(t => t.status === 'RECEIVED')) {
-          x.state = 'COMPLETED';
-          for (const a of x.listingAssignments) {
-            if (setListingStatus) await setListingStatus(a.listingId, a.offeredByUserId, 'EXCHANGED');
-            else listings.get(a.listingId).status = 'EXCHANGED';
-          }
-          releaseClaims(x);
-          x.events.push({ type: 'EXCHANGE_COMPLETED', actorId: actorUserId, at });
-        }
+        // Receipt of every listing is necessary but not sufficient: each participant
+        // must still confirm the overall exchange through confirmExchangeCompletion().
       } else if (received === false) {
         const checked = validateDisputeReason(reason);
         if (!checked.valid) throw new Error(checked.code);
