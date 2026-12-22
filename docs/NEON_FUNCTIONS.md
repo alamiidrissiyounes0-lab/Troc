@@ -28,7 +28,15 @@ The function slug is permanent once first deployed. The intended slug is `api`; 
 
 The function URL is public. The existing application authentication and participant authorization remain mandatory; the URL itself is not a secret. Never place database or Object Storage credentials in the Android app.
 
-The current login limiter is process-local. It is not a durable cross-instance rate limiter and must be replaced with a shared atomic limiter before a public production launch.
+The Neon entrypoint injects a PostgreSQL-backed atomic limiter for login and password-change attempts. It stores only SHA-256 identity/source keys in auth_rate_limit_buckets; the schema is introduced by migration 039_shared_auth_rate_limit.sql. The migration must be applied to the test branch and verified before deploying this revision.
+
+## Shared security and scheduled operations
+
+- Authentication throttling uses PostgreSQL atomic reservations, so multiple Neon instances share the same attempt window. Migration 039_shared_auth_rate_limit.sql must be applied before this function revision is deployed.
+- Neon Functions do not start the classic process-local workers. The function exposes POST /internal/scheduled-tasks, protected by the TROC_SCHEDULED_TASK_SECRET bearer secret.
+- An external scheduler must call that endpoint periodically (recommended every 60 seconds). Each invocation runs bounded exchange expiry and, when NOTIFICATION_DELIVERY_URL is configured, the leased notification outbox worker.
+- Outbox claims use PostgreSQL leases and FOR UPDATE SKIP LOCKED; overlapping invocations are safe and abandoned leases can be reclaimed. Delivery is at-least-once, so the downstream gateway must honor the Idempotency-Key header.
+- The scheduler is not active merely because the endpoint exists. Before public launch, configure the secret and a real scheduler, then verify repeated calls, overlap, retries, and expiry on the test branch.
 
 ## Android configuration
 
