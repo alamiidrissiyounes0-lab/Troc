@@ -110,6 +110,7 @@ class _TrocDemoScreenState extends State<TrocDemoScreen> {
       const Text('Chaque participant reçoit le bien qu’il recherche. Maximum : 4 participants, initiateur compris.'),
       Align(alignment: Alignment.centerRight, child: TextButton(onPressed: () => _showInfo('Chaîne circulaire', 'La proposition ne devient effective que lorsque les quatre participants ont donné leur accord.'), child: const Text('Comprendre la chaîne'))),
     ]))),
+    const Card(child: ListTile(leading: Icon(Icons.volunteer_activism_outlined), title: Text('Don gratuit'), subtitle: Text('Une annonce peut aussi être proposée gratuitement, sans contrepartie.'))),
     const _DemoNote(text: 'Les personnes, annonces et scores affichés ici sont entièrement fictifs.'),
   ]);
 
@@ -119,7 +120,9 @@ class _TrocDemoScreenState extends State<TrocDemoScreen> {
     const _StepCard(title: 'Proposition envoyée', subtitle: 'Vélo urbain contre ordinateur portable', state: 'En attente de réponse', icon: Icons.hourglass_top, progress: .25),
     const _StepCard(title: 'Chaîne circulaire', subtitle: '4 participants · 4 annonces', state: 'Accords en cours', icon: Icons.hub_outlined, progress: .65),
     const _StepCard(title: 'Remise et réception', subtitle: 'Confirmation par chaque participant', state: 'Étape de confirmation', icon: Icons.fact_check_outlined, progress: .85),
-    const _DemoNote(text: 'Les étapes réelles comprennent les propositions, les accords individuels, la remise des biens et la confirmation de réception.'),
+    const Card(child: ListTile(leading: Icon(Icons.payments_outlined), title: Text('Frais de l’opération'), subtitle: Text('Après acceptation collective, chaque participant règle individuellement les frais prévus. Le montant et les règles de remboursement en cas d’annulation restent à finaliser.'))),
+    const _DemoNote(text: 'Une chaîne n’est validée qu’après le consentement de tous. Les annonces ne sont réservées qu’après tous les accords. Toute modification annule les consentements et préparations ; un retrait ou un litige bloque la clôture normale.'),
+    const _DemoNote(text: 'Les étapes réelles comprennent les propositions, les accords individuels, la préparation par chacun, la remise des biens et la confirmation de réception.'),
   ]);
 
   Widget _loans() => ListView(padding: const EdgeInsets.all(16), children: [
