@@ -573,3 +573,25 @@ test('la découverte sémantique plafonne strictement les chaînes à quatre par
     new Set(chain.participantIds).size === chain.participantIds.length
   ));
 });
+
+test('la découverte SWAP réutilise le magasin persistant sans rappeler directement le fournisseur', async () => {
+  const { discoverSemanticSwapMatches } = await import('../src/services/semantic-matching-provider.js');
+  const listings = [
+    { id:'mine', ownerUserId:'u1', status:'PUBLISHED', listingMode:'EXCHANGE', title:'Vélo', wantedTitle:'Ordinateur' },
+    { id:'other', ownerUserId:'u2', status:'PUBLISHED', listingMode:'EXCHANGE', title:'Ordinateur', wantedTitle:'Vélo' }
+  ];
+  let storedItems = [];
+  const embeddingStore = {
+    async getOrCreateForListings(items) {
+      storedItems = items;
+      return new Map(items.map(item => [item.id, {offer:[1,0], need:[1,0]}]));
+    }
+  };
+  const result = await discoverSemanticSwapMatches({
+    listings, userId:'u1', embeddingStore,
+    embed: async () => { throw new Error('DIRECT_PROVIDER_CALL_NOT_EXPECTED'); }
+  });
+  assert.equal(storedItems.length, 2);
+  assert.equal(storedItems[0].offerText, 'Vélo. ');
+  assert.ok(result.directMatches.length > 0);
+});
