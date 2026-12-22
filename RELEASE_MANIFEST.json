@@ -369,8 +369,8 @@
     },
     {
       "path": "mobile/analysis_options.yaml",
-      "size": 172,
-      "sha256": "25009f67203e161710d604c55b4ca216de4208146defc2e4ec192c8db13ad3d8"
+      "size": 119,
+      "sha256": "160e3a51a05d2670a371de8b6a35b6eed716ac1ff6a27ff7c602ec9cda98d114"
     },
     {
       "path": "mobile/android/.gitignore",
