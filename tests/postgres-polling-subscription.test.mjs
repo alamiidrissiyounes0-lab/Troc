@@ -8,12 +8,13 @@ function makePool({ highWater = '10', messages = [] } = {}) {
     queries,
     async query(sql, params) {
       queries.push({ sql, params });
-      if (sql.includes('FROM exchange_participants ep')) return { rows: [{ ok: 1 }] };
-      if (sql.includes('COALESCE(MAX(id)')) return { rows: [{ id: highWater }] };
-      if (sql.includes('FROM exchanges')) return { rows: [{ id: 'exchange-1' }] };
+      // The polling query also contains an EXISTS subquery against participants.
       if (sql.includes('FROM exchange_messages m')) {
         return { rows: messages.filter(row => BigInt(row.messageId) > BigInt(params[1])).slice(0, params[3]) };
       }
+      if (sql.includes('FROM exchange_participants ep')) return { rows: [{ ok: 1 }] };
+      if (sql.includes('COALESCE(MAX(id)')) return { rows: [{ id: highWater }] };
+      if (sql.includes('FROM exchanges')) return { rows: [{ id: 'exchange-1' }] };
       throw new Error('UNEXPECTED_QUERY');
     }
   };
