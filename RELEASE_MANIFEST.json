@@ -559,8 +559,8 @@
     },
     {
       "path": "src/repositories/memory-exchange-workflow.js",
-      "size": 24780,
-      "sha256": "34e222be3c06d0a153473bd510c1025afe3325d622552afdd46ff62562d0b103"
+      "size": 24477,
+      "sha256": "a8f5503415e95d679bdad9a14a0f285745207daa476392ba59eaacdc83741423"
     },
     {
       "path": "src/repositories/memory-free-loan-workflow.js",
@@ -804,8 +804,8 @@
     },
     {
       "path": "tests/exchange-workflow.test.mjs",
-      "size": 24458,
-      "sha256": "cc0c70b4c453158636482dd783d131421854d36ae001e9544d171e706111da73"
+      "size": 24738,
+      "sha256": "949271d81e24cb21d4e970cbbd0cde7ab50bf4108fe2e908e975ce39e241d9d6"
     },
     {
       "path": "tests/free-loan-product-decision.test.mjs",
