@@ -64,6 +64,7 @@ test('excludes generated Flutter and Android workspace artifacts', async (t) => 
   await writeFile(join(root, 'mobile', '.idea', 'libraries', 'Dart_SDK.xml'), 'generated IDE config');
   await writeFile(join(root, 'mobile', 'android', '.gradle', 'cache', 'state.bin'), 'generated Gradle cache');
   await writeFile(join(root, 'mobile', '.metadata'), 'generated Flutter metadata');
+  await writeFile(join(root, 'mobile', 'analysis_options.yaml'), 'Flutter linter configuration');
   await writeFile(join(root, 'mobile', '.gitignore'), 'generated Flutter ignore');
   await writeFile(join(root, 'mobile', 'pubspec.lock'), 'generated dependency lock');
   await writeFile(join(root, 'mobile', 'troc_mobile.iml'), 'generated IDE project');
