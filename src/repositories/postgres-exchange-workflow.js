@@ -289,13 +289,8 @@ export function createPostgresExchangeWorkflow(pool) {
           await client.query(`INSERT INTO exchange_events(exchange_id,actor_user_id,event_type,event_data) VALUES($1,$2,'LISTING_RECEIVED',$3::jsonb)`, [exchangeId, actorUserId, JSON.stringify({ listingId })]);
           await enqueueTransferNotifications(client, exchangeId, actorUserId, 'LISTING_RECEIVED', listingId);
           const pending = await client.query(`SELECT count(*)::int AS total,count(*) FILTER (WHERE status='RECEIVED')::int AS received FROM exchange_listing_transfers WHERE exchange_id=$1`, [exchangeId]);
-          if (pending.rows[0].total > 0 && pending.rows[0].total === pending.rows[0].received) {
-            await client.query(`UPDATE listings l SET status='EXCHANGED',updated_at=now() FROM exchange_listings el WHERE el.exchange_id=$1 AND el.listing_id=l.id`, [exchangeId]);
-            await client.query(`DELETE FROM listing_reservations WHERE exchange_id=$1`, [exchangeId]);
-            await client.query(`UPDATE exchanges SET state='COMPLETED',updated_at=now() WHERE id=$1`, [exchangeId]);
-            await client.query(`INSERT INTO exchange_events(exchange_id,actor_user_id,event_type) VALUES($1,$2,'EXCHANGE_COMPLETED')`, [exchangeId, actorUserId]);
-            resultingState = 'COMPLETED';
-          }
+          // All physical receipts are required before the final collective
+          // completion confirmation; listings remain reserved until that step.
         } else {
           await client.query(`UPDATE exchange_listing_transfers SET status='DISPUTED',disputed_at=now() WHERE exchange_id=$1 AND listing_id=$2`, [exchangeId, listingId]);
           await client.query(`UPDATE exchanges SET state='DISPUTED',updated_at=now() WHERE id=$1`, [exchangeId]);
