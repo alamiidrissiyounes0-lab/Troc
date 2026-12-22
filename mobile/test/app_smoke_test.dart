@@ -8,6 +8,7 @@ void main() {
     expect(find.text('Configuration du serveur indisponible'), findsOneWidget);
     expect(find.text('Adresse du serveur TROC (HTTPS)'), findsNothing);
     expect(find.text('Se connecter'), findsNothing);
+    expect(find.text('Découvrir la démonstration'), findsOneWidget);
   });
 
   testWidgets('shows the TROC sign-in screen in development mode', (tester) async {
@@ -15,5 +16,19 @@ void main() {
     expect(find.text('TROC'), findsOneWidget);
     expect(find.text('Se connecter'), findsOneWidget);
     expect(find.text('Adresse e-mail'), findsOneWidget);
+    expect(find.text('Découvrir la démonstration'), findsOneWidget);
   });
 }
+
+
+testWidgets('opens an offline demo from the production guard without an API URL', (tester) async {
+  await tester.pumpWidget(const MaterialApp(home: ApiSetupScreen(requireConfiguredApi: true)));
+  await tester.tap(find.text('Découvrir la démonstration'));
+  await tester.pumpAndSettle();
+  expect(find.text('DÉMONSTRATION — données fictives, aucune opération réelle'), findsOneWidget);
+  expect(find.text('Vélo urbain'), findsOneWidget);
+  await tester.tap(find.text('SWAP').last);
+  await tester.pumpAndSettle();
+  expect(find.text('Chaîne circulaire · 4 personnes'), findsOneWidget);
+  expect(find.text('Maximum : 4 participants, initiateur compris.'), findsOneWidget);
+});
