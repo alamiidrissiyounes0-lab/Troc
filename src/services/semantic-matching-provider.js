@@ -5,7 +5,7 @@ export function createHttpEmbeddingProvider({ endpoint, apiKey, model = 'text-em
   if (url.protocol !== 'https:' && url.hostname !== 'localhost' && url.hostname !== '127.0.0.1') {
     throw new Error('EMBEDDING_ENDPOINT_MUST_USE_HTTPS');
   }
-  return async function embed(texts) {
+  const embed = async function embed(texts) {
     if (!Array.isArray(texts) || texts.length === 0 || texts.some(text => typeof text !== 'string' || !text.trim())) {
       throw new TypeError('INVALID_EMBEDDING_INPUT');
     }
@@ -37,6 +37,8 @@ export function createHttpEmbeddingProvider({ endpoint, apiKey, model = 'text-em
       clearTimeout(timer);
     }
   };
+  embed.model = model;
+  return embed;
 }
 
 function cosine(a, b) {
@@ -216,7 +218,7 @@ export async function rerankSwapMatchesSemantically({ matches, listings, embed }
  * the deterministic lexical filter finds nothing. It is bounded by maxListings
  * and never creates or accepts an exchange.
  */
-export async function discoverSemanticSwapMatches({ listings, userId, embed, threshold = 0.72, maxChainSize = 4, maxResults = 20, maxListings = 240, maxPathExpansions = 5_000, maxNeighborsPerListing = 12 }) {
+export async function discoverSemanticSwapMatches({ listings, userId, embed, embeddingStore = null, threshold = 0.72, maxChainSize = 4, maxResults = 20, maxListings = 240, maxPathExpansions = 5_000, maxNeighborsPerListing = 12 }) {
   if (typeof embed !== 'function') throw new TypeError('EMBEDDING_PROVIDER_REQUIRED');
   if (!userId || !Array.isArray(listings)) throw new TypeError('INVALID_MATCHING_INPUT');
   // A listing ID identifies one graph node. Duplicate IDs would overwrite
@@ -256,16 +258,28 @@ export async function discoverSemanticSwapMatches({ listings, userId, embed, thr
     excludedWithoutExplicitNeed: withoutExplicitNeed, excludedWithoutUsableOffer: withoutUsableOffer,
     pathExpansions: 0, searchTruncated: false, expansionLimit, neighborLimit, maxChainSize: maxSize
   };
-  const texts = bounded.flatMap(item => [offerText(item), explicitNeedText(item)]);
-  // Identical offer/need phrases occur frequently. Embed each distinct text
-  // once per search, then restore the original positional vector layout.
-  const uniqueTexts = [...new Set(texts)];
-  const uniqueVectors = await embed(uniqueTexts);
-  if (!Array.isArray(uniqueVectors) || uniqueVectors.length !== uniqueTexts.length || uniqueVectors.some(vector => !Array.isArray(vector) || !vector.length || vector.some(value => !Number.isFinite(value)))) throw new Error('INVALID_EMBEDDING_RESULT');
-  const dimension = uniqueVectors[0].length;
-  if (uniqueVectors.some(vector => vector.length !== dimension)) throw new Error('EMBEDDING_DIMENSION_MISMATCH');
-  const vectorByText = new Map(uniqueTexts.map((text, index) => [text, uniqueVectors[index]]));
-  const vectors = texts.map(text => vectorByText.get(text));
+  let vectors;
+  if (embeddingStore) {
+    const cached = await embeddingStore.getOrCreateForListings(bounded.map(item => ({
+      id: item.id, offerText: offerText(item), needText: explicitNeedText(item)
+    })));
+    vectors = bounded.flatMap(item => {
+      const pair = cached.get(item.id);
+      if (!pair?.offer || !pair?.need) throw new Error('PERSISTED_EMBEDDING_MISSING');
+      return [pair.offer, pair.need];
+    });
+  } else {
+    // Identical offer/need phrases occur frequently. Embed each distinct text
+    // once per search, then restore the original positional vector layout.
+    const texts = bounded.flatMap(item => [offerText(item), explicitNeedText(item)]);
+    const uniqueTexts = [...new Set(texts)];
+    const uniqueVectors = await embed(uniqueTexts);
+    if (!Array.isArray(uniqueVectors) || uniqueVectors.length !== uniqueTexts.length || uniqueVectors.some(vector => !Array.isArray(vector) || !vector.length || vector.some(value => !Number.isFinite(value)))) throw new Error('INVALID_EMBEDDING_RESULT');
+    const dimension = uniqueVectors[0].length;
+    if (uniqueVectors.some(vector => vector.length !== dimension)) throw new Error('EMBEDDING_DIMENSION_MISMATCH');
+    const vectorByText = new Map(uniqueTexts.map((text, index) => [text, uniqueVectors[index]]));
+    vectors = texts.map(text => vectorByText.get(text));
+  }
   const indexById = new Map(bounded.map((item, index) => [item.id, index]));
   const edgeScore = (from, to) => {
     if (!from || !to || from.ownerUserId === to.ownerUserId) return 0;

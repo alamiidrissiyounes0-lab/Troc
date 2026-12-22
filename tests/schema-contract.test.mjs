@@ -137,3 +137,25 @@ test('listing modes distinguish exchange, unconditional donation and goods lent 
   assert.match(listingModesMigration, /loan_service_description/);
   assert.match(listingModesMigration, /length\(btrim\(loan_service_description\)\) BETWEEN 10 AND 1000/);
 });
+
+const swapEmbeddingsMigration = await readFile(new URL('../database/migrations/036_swap_listing_embeddings.sql', import.meta.url), 'utf8');
+test('semantic SWAP migration stores private offer and need vectors with a fixed model dimension', () => {
+  assert.match(swapEmbeddingsMigration, /CREATE EXTENSION IF NOT EXISTS vector/);
+  assert.match(swapEmbeddingsMigration, /CREATE TABLE swap_listing_embeddings/);
+  assert.match(swapEmbeddingsMigration, /listing_id uuid PRIMARY KEY REFERENCES listings\(id\) ON DELETE CASCADE/);
+  assert.match(swapEmbeddingsMigration, /offer_embedding vector\(1536\) NOT NULL/);
+  assert.match(swapEmbeddingsMigration, /need_embedding vector\(1536\) NOT NULL/);
+  assert.match(swapEmbeddingsMigration, /embedding_model text NOT NULL DEFAULT 'text-embedding-3-small'/);
+  assert.match(swapEmbeddingsMigration, /embedding_dimensions smallint NOT NULL DEFAULT 1536/);
+  assert.match(swapEmbeddingsMigration, /content_fingerprint char\(64\)/);
+  assert.match(swapEmbeddingsMigration, /swap_listing_embeddings_model_idx/);
+  assert.match(swapEmbeddingsMigration, /never exposed to mobile clients/i);
+});
+
+const listingWantedFieldsMigration = await readFile(new URL('../database/migrations/037_listing_wanted_fields.sql', import.meta.url), 'utf8');
+test('SWAP listings persist explicit wanted item fields separately from the offered description', () => {
+  assert.match(listingWantedFieldsMigration, /ADD COLUMN wanted_title varchar\(140\)/);
+  assert.match(listingWantedFieldsMigration, /ADD COLUMN wanted_description varchar\(2000\)/);
+  assert.match(listingWantedFieldsMigration, /Explicit requested item\/service title/);
+  assert.match(listingWantedFieldsMigration, /never used as offered-item description/);
+});

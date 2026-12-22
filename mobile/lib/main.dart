@@ -688,6 +688,8 @@ class _HomeScreenState extends State<HomeScreen> {
         if (meta.isNotEmpty) Padding(padding: const EdgeInsets.only(top: 8), child: Text(meta, style: Theme.of(context).textTheme.labelLarge)),
         if (amount != null) Padding(padding: const EdgeInsets.only(top: 8), child: Text('Valeur indicative : $amount ${value['currency'] ?? 'MAD'}')),
         const Divider(height: 28), Text(description),
+        if ((value['listingMode']?.toString() ?? 'EXCHANGE') == 'EXCHANGE' && (value['wantedTitle']?.toString().isNotEmpty ?? false)) Padding(padding: const EdgeInsets.only(top: 12), child: Text('Recherche : ${value['wantedTitle']}', style: const TextStyle(fontWeight: FontWeight.w600))),
+        if ((value['listingMode']?.toString() ?? 'EXCHANGE') == 'EXCHANGE' && (value['wantedDescription']?.toString().isNotEmpty ?? false)) Padding(padding: const EdgeInsets.only(top: 4), child: Text(value['wantedDescription'].toString())),
         if ((value['listingMode']?.toString() ?? 'EXCHANGE') == 'LOAN_FOR_SERVICE' && (value['loanServiceDescription']?.toString().isNotEmpty ?? false)) Padding(padding: const EdgeInsets.only(top: 12), child: Text('Service attendu : ${value['loanServiceDescription']}')),
         if ((value['listingMode']?.toString() ?? '') == 'LOAN_FREE') const Padding(padding: EdgeInsets.only(top: 12), child: Text('Prêt gratuit : aucun service, argent ou échange n’est demandé. Seul le retour du même bien est attendu.')),
         if ((value['listingMode']?.toString() ?? 'EXCHANGE') == 'DONATION') const Padding(padding: EdgeInsets.only(top: 12), child: Text('Don gratuit : aucune contrepartie ne peut être demandée au bénéficiaire.')),
@@ -705,6 +707,8 @@ class _HomeScreenState extends State<HomeScreen> {
     final formKey = GlobalKey<FormState>();
     final title = TextEditingController();
     final description = TextEditingController();
+    final wantedTitle = TextEditingController();
+    final wantedDescription = TextEditingController();
     final category = TextEditingController();
     final city = TextEditingController();
     final estimated = TextEditingController();
@@ -720,6 +724,9 @@ class _HomeScreenState extends State<HomeScreen> {
         if (mode == 'LOAN_FOR_SERVICE') TextFormField(controller: loanService, decoration: const InputDecoration(labelText: 'Service attendu en contrepartie'), minLines: 2, maxLines: 3, maxLength: 1000, validator: (v) => mode == 'LOAN_FOR_SERVICE' && (v ?? '').trim().length < 10 ? 'Décrivez le service attendu (10 caractères minimum)' : null),
         TextFormField(controller: title, decoration: const InputDecoration(labelText: 'Titre'), maxLength: 140, validator: (v) => (v ?? '').trim().length < 3 ? '3 caractères minimum' : null),
         TextFormField(controller: description, decoration: const InputDecoration(labelText: 'Description'), minLines: 2, maxLines: 5, maxLength: 5000, validator: (v) => (v ?? '').trim().length < 10 ? '10 caractères minimum' : null),
+        if (mode == 'EXCHANGE') TextFormField(controller: wantedTitle, decoration: const InputDecoration(labelText: 'Ce que vous recherchez (important pour SWAP)'), maxLength: 140, validator: (v) => (v != null && v.trim().isNotEmpty && v.trim().length < 2) ? '2 caractères minimum' : null),
+        if (mode == 'EXCHANGE') TextFormField(controller: wantedDescription, decoration: const InputDecoration(labelText: 'Précisions sur ce que vous recherchez (facultatif)'), minLines: 2, maxLines: 3, maxLength: 2000, validator: (v) => (v != null && v.trim().isNotEmpty && v.trim().length < 5) ? '5 caractères minimum' : null),
+
         TextFormField(controller: category, decoration: const InputDecoration(labelText: 'Catégorie'), validator: (v) => (v ?? '').trim().isEmpty ? 'Catégorie obligatoire' : null),
         TextFormField(controller: city, decoration: const InputDecoration(labelText: 'Ville'), validator: (v) => (v ?? '').trim().isEmpty ? 'Ville obligatoire' : null),
         TextFormField(controller: estimated, decoration: const InputDecoration(labelText: 'Valeur indicative (MAD, facultatif)'), keyboardType: const TextInputType.numberWithOptions(decimal: true), validator: (v) { if ((v ?? '').trim().isEmpty) return null; return num.tryParse(v!.trim()) == null || num.parse(v.trim()) < 0 ? 'Valeur invalide' : null; }),
@@ -728,7 +735,7 @@ class _HomeScreenState extends State<HomeScreen> {
         if (!formKey.currentState!.validate()) return;
         setDialogState(() => busy = true);
         try {
-          await widget.api.createListing(listingType: type, listingMode: mode, loanServiceDescription: mode == 'LOAN_FOR_SERVICE' ? loanService.text.trim() : null, title: title.text.trim(), description: description.text.trim(), category: category.text.trim(), city: city.text.trim(), estimatedValue: estimated.text.trim().isEmpty ? null : num.parse(estimated.text.trim()));
+          await widget.api.createListing(listingType: type, listingMode: mode, wantedTitle: mode == 'EXCHANGE' ? wantedTitle.text.trim() : null, wantedDescription: mode == 'EXCHANGE' ? wantedDescription.text.trim() : null, loanServiceDescription: mode == 'LOAN_FOR_SERVICE' ? loanService.text.trim() : null, title: title.text.trim(), description: description.text.trim(), category: category.text.trim(), city: city.text.trim(), estimatedValue: estimated.text.trim().isEmpty ? null : num.parse(estimated.text.trim()));
           if (dialogContext.mounted) Navigator.pop(dialogContext);
           if (mounted) { setState(() { _myListings = widget.api.myListings(); _listings = widget.api.searchListings(city: _city.text, category: _category.text, listingMode: _listingModeFilter.isEmpty ? null : _listingModeFilter); }); ScaffoldMessenger.of(this.context).showSnackBar(const SnackBar(content: Text('Annonce publiée.'))); }
         } on TrocApiException catch (e) {
@@ -740,7 +747,7 @@ class _HomeScreenState extends State<HomeScreen> {
         }
       }, child: Text(busy ? 'Publication…' : 'Publier'))],
     )));
-    title.dispose(); description.dispose(); category.dispose(); city.dispose(); estimated.dispose(); loanService.dispose();
+    title.dispose(); description.dispose(); wantedTitle.dispose(); wantedDescription.dispose(); category.dispose(); city.dispose(); estimated.dispose(); loanService.dispose();
   }
 
   Future<void> _editListing(Map value) async {
@@ -749,6 +756,8 @@ class _HomeScreenState extends State<HomeScreen> {
     final formKey = GlobalKey<FormState>();
     final title = TextEditingController(text: value['title']?.toString() ?? '');
     final description = TextEditingController(text: value['description']?.toString() ?? '');
+    final wantedTitle = TextEditingController(text: value['wantedTitle']?.toString() ?? '');
+    final wantedDescription = TextEditingController(text: value['wantedDescription']?.toString() ?? '');
     final category = TextEditingController(text: value['category']?.toString() ?? '');
     final city = TextEditingController(text: value['city']?.toString() ?? '');
     final estimated = TextEditingController(text: value['estimatedValue']?.toString() ?? '');
@@ -764,6 +773,9 @@ class _HomeScreenState extends State<HomeScreen> {
         DropdownButtonFormField<String>(value: type, decoration: const InputDecoration(labelText: 'Type'), items: [const DropdownMenuItem(value: 'GOODS', child: Text('Bien')), if (mode != 'LOAN_FOR_SERVICE' && mode != 'LOAN_FREE') const DropdownMenuItem(value: 'SERVICE', child: Text('Service'))], onChanged: busy || mode == 'LOAN_FOR_SERVICE' || mode == 'LOAN_FREE' ? null : (v) => setDialogState(() => type = v ?? 'GOODS')),
         TextFormField(controller: title, decoration: const InputDecoration(labelText: 'Titre'), maxLength: 140, validator: (v) => (v ?? '').trim().length < 3 ? '3 caractères minimum' : null),
         TextFormField(controller: description, decoration: const InputDecoration(labelText: 'Description'), minLines: 2, maxLines: 5, maxLength: 5000, validator: (v) => (v ?? '').trim().length < 10 ? '10 caractères minimum' : null),
+        if (mode == 'EXCHANGE') TextFormField(controller: wantedTitle, decoration: const InputDecoration(labelText: 'Ce que vous recherchez (important pour SWAP)'), maxLength: 140, validator: (v) => (v != null && v.trim().isNotEmpty && v.trim().length < 2) ? '2 caractères minimum' : null),
+        if (mode == 'EXCHANGE') TextFormField(controller: wantedDescription, decoration: const InputDecoration(labelText: 'Précisions sur ce que vous recherchez (facultatif)'), minLines: 2, maxLines: 3, maxLength: 2000),
+
         TextFormField(controller: category, decoration: const InputDecoration(labelText: 'Catégorie'), validator: (v) => (v ?? '').trim().isEmpty ? 'Catégorie obligatoire' : null),
         TextFormField(controller: city, decoration: const InputDecoration(labelText: 'Ville'), validator: (v) => (v ?? '').trim().isEmpty ? 'Ville obligatoire' : null),
         TextFormField(controller: estimated, decoration: const InputDecoration(labelText: 'Valeur indicative (MAD, facultatif)'), keyboardType: const TextInputType.numberWithOptions(decimal: true), validator: (v) { if ((v ?? '').trim().isEmpty) return null; final n = num.tryParse(v!.trim()); return n == null || n < 0 ? 'Valeur invalide' : null; }),
@@ -772,7 +784,7 @@ class _HomeScreenState extends State<HomeScreen> {
         if (!formKey.currentState!.validate()) return;
         setDialogState(() => busy = true);
         try {
-          await widget.api.updateListing(id, listingType: type, listingMode: mode, loanServiceDescription: mode == 'LOAN_FOR_SERVICE' ? loanService.text.trim() : null, title: title.text.trim(), description: description.text.trim(), category: category.text.trim(), city: city.text.trim(), estimatedValue: estimated.text.trim().isEmpty ? null : num.parse(estimated.text.trim()));
+          await widget.api.updateListing(id, listingType: type, listingMode: mode, wantedTitle: mode == 'EXCHANGE' ? wantedTitle.text.trim() : null, wantedDescription: mode == 'EXCHANGE' ? wantedDescription.text.trim() : null, loanServiceDescription: mode == 'LOAN_FOR_SERVICE' ? loanService.text.trim() : null, title: title.text.trim(), description: description.text.trim(), category: category.text.trim(), city: city.text.trim(), estimatedValue: estimated.text.trim().isEmpty ? null : num.parse(estimated.text.trim()));
           if (dialogContext.mounted) Navigator.pop(dialogContext);
           if (mounted) { setState(() => _myListings = widget.api.myListings()); ScaffoldMessenger.of(this.context).showSnackBar(const SnackBar(content: Text('Annonce mise à jour.'))); }
         } on TrocApiException catch (e) {
@@ -784,7 +796,7 @@ class _HomeScreenState extends State<HomeScreen> {
         }
       }, child: Text(busy ? 'Enregistrement…' : 'Enregistrer'))],
     )));
-    title.dispose(); description.dispose(); category.dispose(); city.dispose(); estimated.dispose(); loanService.dispose();
+    title.dispose(); description.dispose(); wantedTitle.dispose(); wantedDescription.dispose(); category.dispose(); city.dispose(); estimated.dispose(); loanService.dispose();
   }
 
   Future<void> _archiveListing(Map value) async {

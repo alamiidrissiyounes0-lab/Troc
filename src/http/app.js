@@ -3,6 +3,7 @@ import { buildExchangeReconciliation } from '../domain/exchange-reconciliation.j
 import { evaluateTransition } from '../domain/exchange-policy.js';
 import { findSwapMatches } from '../domain/swap-matching.js';
 import { discoverSemanticSwapMatches } from '../services/semantic-matching-provider.js';
+import { createPersistentSwapEmbeddingStore } from '../services/persistent-swap-embedding-store.js';
 import { rankWithMemberFeedback } from '../domain/swap-feedback-ranking.js';
 import { diversifySwapSuggestions } from '../domain/swap-diversity.js';
 
@@ -290,8 +291,11 @@ export function createHandler({ repository, authService, photoStorage = null, se
       };
       if (semanticEmbedder) {
         try {
+          const embeddingStore = typeof repository.getSwapListingEmbeddings === 'function' && typeof repository.saveSwapListingEmbedding === 'function'
+            ? createPersistentSwapEmbeddingStore({ repository, embed: semanticEmbedder, model: semanticEmbedder.model ?? 'text-embedding-3-small' })
+            : null;
           const discovered = await discoverSemanticSwapMatches({
-            listings, userId: actor.id, embed: semanticEmbedder,
+            listings, userId: actor.id, embed: semanticEmbedder, embeddingStore,
             maxChainSize: Number.isFinite(parsedMaxChainSize) ? parsedMaxChainSize : 4,
             maxResults: Number.isFinite(parsedMaxResults) ? parsedMaxResults : 20,
             maxListings: 240

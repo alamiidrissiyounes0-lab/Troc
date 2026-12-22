@@ -16,3 +16,13 @@ test('préserve la validation des annonces historiques de prêt contre service',
 test('refuse une annonce historique contre service sans description précise', () => assert.equal(validateListingInput({...valid, listingMode:'LOAN_FOR_SERVICE'}, { allowLegacyLoanForService:true }).code, 'INVALID_LOAN_SERVICE_DESCRIPTION'));
 test('refuse de classer un service comme objet prêté dans les données historiques', () => assert.equal(validateListingInput({...valid, listingType:'SERVICE', listingMode:'LOAN_FOR_SERVICE', loanServiceDescription:'Aider à monter une armoire pendant deux heures.'}, { allowLegacyLoanForService:true }).code, 'LOAN_REQUIRES_GOODS'));
 test('refuse toute contrepartie ajoutée à un don', () => assert.equal(validateListingInput({...valid, listingMode:'DONATION', loanServiceDescription:'Un service en retour.'}).code, 'UNEXPECTED_LOAN_SERVICE_DESCRIPTION'));
+
+test('accepte une annonce SWAP avec un besoin explicite structuré', () => {
+ assert.equal(validateListingInput({...valid,wantedTitle:'Ordinateur',wantedDescription:'Portable pour travail'}).valid,true);
+});
+test('refuse un titre de besoin trop court', () => {
+ assert.equal(validateListingInput({...valid,wantedTitle:'x'}).code,'INVALID_WANTED_TITLE');
+});
+test('refuse les champs de besoin sur une annonce de don ou de prêt', () => {
+ assert.equal(validateListingInput({...valid,listingMode:'DONATION',wantedTitle:'Ordinateur'}).code,'WANTED_FIELDS_REQUIRE_EXCHANGE');
+});

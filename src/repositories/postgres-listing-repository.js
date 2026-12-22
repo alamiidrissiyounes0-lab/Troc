@@ -24,7 +24,7 @@ export function createPostgresListingRepository(pool) {
       return result.rows[0] ? mapProfile(result.rows[0]) : null;
     },
     async getListing(listingId) {
-      const result = await pool.query(`SELECT id, owner_user_id, listing_type, listing_mode, loan_service_description, title, description, category, city, estimated_value, currency, status, created_at, updated_at FROM listings WHERE id=$1`, [listingId]);
+      const result = await pool.query(`SELECT id, owner_user_id, listing_type, listing_mode, loan_service_description, title, description, wanted_title, wanted_description, category, city, estimated_value, currency, status, created_at, updated_at FROM listings WHERE id=$1`, [listingId]);
       return result.rows[0] ? mapListing(result.rows[0]) : null;
     },
     async countListingPhotos(listingId) {
@@ -131,17 +131,17 @@ export function createPostgresListingRepository(pool) {
       const validation = validateListingInput(input);
       if (!validation.valid) throw new Error(validation.code);
       const result = await pool.query(
-        `INSERT INTO listings(owner_user_id, listing_type, listing_mode, loan_service_description, title, description, category, city, estimated_value, currency, status)
-         SELECT $1,$2,$3,$4,$5,$6,$7,$8,$9,'MAD','PUBLISHED' FROM users u WHERE u.id=$1 AND u.account_status='ACTIVE'
-         RETURNING id, owner_user_id, listing_type, listing_mode, loan_service_description, title, description, category, city, estimated_value, currency, status, created_at, updated_at`,
-        [ownerUserId, input.listingType, input.listingMode ?? 'EXCHANGE', input.loanServiceDescription?.trim() || null, input.title.trim(), input.description.trim(), input.category.trim(), input.city.trim(), input.estimatedValue ?? null]
+        `INSERT INTO listings(owner_user_id, listing_type, listing_mode, loan_service_description, title, description, wanted_title, wanted_description, category, city, estimated_value, currency, status)
+         SELECT $1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,'MAD','PUBLISHED' FROM users u WHERE u.id=$1 AND u.account_status='ACTIVE'
+         RETURNING id, owner_user_id, listing_type, listing_mode, loan_service_description, title, description, wanted_title, wanted_description, category, city, estimated_value, currency, status, created_at, updated_at`,
+        [ownerUserId, input.listingType, input.listingMode ?? 'EXCHANGE', input.loanServiceDescription?.trim() || null, input.title.trim(), input.description.trim(), input.wantedTitle?.trim() || null, input.wantedDescription?.trim() || null, input.category.trim(), input.city.trim(), input.estimatedValue ?? null]
       );
       if (!result.rows[0]) throw new Error('ACCOUNT_NOT_ACTIVE');
       return mapListing(result.rows[0]);
     },
     async getPublishedListingById(listingId) {
       const result = await pool.query(
-        `SELECT l.id, l.owner_user_id, l.listing_type, l.listing_mode, l.loan_service_description, l.title, l.description, l.category, l.city, l.estimated_value, l.currency, l.status, l.created_at, l.updated_at
+        `SELECT l.id, l.owner_user_id, l.listing_type, l.listing_mode, l.loan_service_description, l.title, l.description, l.wanted_title, l.wanted_description, l.category, l.city, l.estimated_value, l.currency, l.status, l.created_at, l.updated_at
          FROM listings l JOIN users u ON u.id=l.owner_user_id WHERE l.id = $1 AND l.status = 'PUBLISHED' AND u.account_status='ACTIVE'`,
         [listingId]
       );
@@ -151,7 +151,7 @@ export function createPostgresListingRepository(pool) {
       const safeLimit = Math.min(Math.max(Number.parseInt(limit, 10) || 20, 1), 50);
       const safeOffset = Math.max(Number.parseInt(offset, 10) || 0, 0);
       const result = await pool.query(
-        `SELECT l.id, l.owner_user_id, l.listing_type, l.listing_mode, l.loan_service_description, l.title, l.description, l.category, l.city, l.estimated_value, l.currency, l.status, l.created_at, l.updated_at
+        `SELECT l.id, l.owner_user_id, l.listing_type, l.listing_mode, l.loan_service_description, l.title, l.description, l.wanted_title, l.wanted_description, l.category, l.city, l.estimated_value, l.currency, l.status, l.created_at, l.updated_at
          FROM listings l JOIN users u ON u.id=l.owner_user_id WHERE l.owner_user_id = $1 AND l.status = 'PUBLISHED' AND u.account_status='ACTIVE'
          ORDER BY l.created_at DESC, l.id LIMIT $2 OFFSET $3`,
         [ownerUserId, safeLimit, safeOffset]
@@ -162,7 +162,7 @@ export function createPostgresListingRepository(pool) {
       const safeLimit = Math.min(Math.max(Number.parseInt(limit, 10) || 50, 1), 50);
       const safeOffset = Math.max(Number.parseInt(offset, 10) || 0, 0);
       const result = await pool.query(
-        `SELECT l.id, l.owner_user_id, l.listing_type, l.listing_mode, l.loan_service_description, l.title, l.description, l.category, l.city, l.estimated_value, l.currency, l.status, l.created_at, l.updated_at
+        `SELECT l.id, l.owner_user_id, l.listing_type, l.listing_mode, l.loan_service_description, l.title, l.description, l.wanted_title, l.wanted_description, l.category, l.city, l.estimated_value, l.currency, l.status, l.created_at, l.updated_at
          FROM listings l JOIN users u ON u.id=l.owner_user_id
          WHERE l.owner_user_id=$1 AND u.account_status='ACTIVE'
          ORDER BY l.updated_at DESC, l.created_at DESC, l.id LIMIT $2 OFFSET $3`,
@@ -174,7 +174,7 @@ export function createPostgresListingRepository(pool) {
       const safeLimit = Math.min(Math.max(Number.parseInt(limit, 10) || 20, 1), 50);
       const safeOffset = Math.max(Number.parseInt(offset, 10) || 0, 0);
       const result = await pool.query(
-        `SELECT l.id, l.owner_user_id, l.listing_type, l.listing_mode, l.loan_service_description, l.title, l.description, l.category, l.city, l.estimated_value, l.currency, l.status, l.created_at, l.updated_at
+        `SELECT l.id, l.owner_user_id, l.listing_type, l.listing_mode, l.loan_service_description, l.title, l.description, l.wanted_title, l.wanted_description, l.category, l.city, l.estimated_value, l.currency, l.status, l.created_at, l.updated_at
          FROM listings l JOIN users u ON u.id=l.owner_user_id WHERE l.status = 'PUBLISHED' AND u.account_status='ACTIVE'
            AND ($1::text IS NULL OR position(lower(trim($1)) in lower(l.city)) > 0)
            AND ($2::text IS NULL OR position(lower(trim($2)) in lower(l.category)) > 0)
@@ -195,20 +195,51 @@ export function createPostgresListingRepository(pool) {
       const validation = validateListingInput(input, { allowLegacyLoanForService: keepLegacyMode });
       if (!validation.valid) throw new Error(validation.code);
       const result = await pool.query(
-        `UPDATE listings l SET listing_type=$3, listing_mode=$4, loan_service_description=$5, title=$6, description=$7, category=$8, city=$9, estimated_value=$10, updated_at=now()
+        `UPDATE listings l SET listing_type=$3, listing_mode=$4, loan_service_description=$5, title=$6, description=$7, wanted_title=$8, wanted_description=$9, category=$10, city=$11, estimated_value=$12, updated_at=now()
          WHERE id=$1 AND owner_user_id=$2 AND status IN ('DRAFT','PUBLISHED','ARCHIVED') AND EXISTS (SELECT 1 FROM users u WHERE u.id=l.owner_user_id AND u.account_status='ACTIVE')
-         RETURNING id, owner_user_id, listing_type, listing_mode, loan_service_description, title, description, category, city, estimated_value, currency, status, created_at, updated_at`,
-        [listingId, ownerUserId, input.listingType, input.listingMode ?? 'EXCHANGE', input.loanServiceDescription?.trim() || null, input.title.trim(), input.description.trim(), input.category.trim(), input.city.trim(), input.estimatedValue ?? null]
+         RETURNING id, owner_user_id, listing_type, listing_mode, loan_service_description, title, description, wanted_title, wanted_description, category, city, estimated_value, currency, status, created_at, updated_at`,
+        [listingId, ownerUserId, input.listingType, input.listingMode ?? 'EXCHANGE', input.loanServiceDescription?.trim() || null, input.title.trim(), input.description.trim(), input.wantedTitle?.trim() || null, input.wantedDescription?.trim() || null, input.category.trim(), input.city.trim(), input.estimatedValue ?? null]
       );
       if (!result.rows[0]) throw new Error('LISTING_NOT_FOUND_OR_FORBIDDEN_OR_LOCKED');
       return mapListing(result.rows[0]);
+    },
+    async getSwapListingEmbeddings(listingIds) {
+      if (!Array.isArray(listingIds) || listingIds.length === 0) return [];
+      const ids = [...new Set(listingIds)].filter(id => typeof id === 'string' && id.length > 0);
+      if (!ids.length) return [];
+      const result = await pool.query(
+        `SELECT listing_id, embedding_model, embedding_dimensions,
+                offer_embedding::text AS offer_embedding,
+                need_embedding::text AS need_embedding,
+                content_fingerprint
+         FROM swap_listing_embeddings WHERE listing_id = ANY($1::uuid[])`,
+        [ids]
+      );
+      return result.rows;
+    },
+    async saveSwapListingEmbedding({ listingId, model, dimensions, offerEmbedding, needEmbedding, contentFingerprint }) {
+      const result = await pool.query(
+        `INSERT INTO swap_listing_embeddings
+          (listing_id, embedding_model, embedding_dimensions, offer_embedding, need_embedding, content_fingerprint, generated_at, updated_at)
+         VALUES ($1,$2,$3,$4::vector,$5::vector,$6,now(),now())
+         ON CONFLICT (listing_id) DO UPDATE SET
+          embedding_model=EXCLUDED.embedding_model,
+          embedding_dimensions=EXCLUDED.embedding_dimensions,
+          offer_embedding=EXCLUDED.offer_embedding,
+          need_embedding=EXCLUDED.need_embedding,
+          content_fingerprint=EXCLUDED.content_fingerprint,
+          generated_at=now(), updated_at=now()
+         RETURNING listing_id`,
+        [listingId, model, dimensions, offerEmbedding, needEmbedding, contentFingerprint]
+      );
+      return Boolean(result.rows[0]);
     },
     async updateListingStatus(listingId, ownerUserId, status) {
       if (!['DRAFT', 'PUBLISHED', 'ARCHIVED'].includes(status)) throw new Error('INVALID_STATUS');
       const result = await pool.query(
         `UPDATE listings l SET status = $3, updated_at = now()
          WHERE l.id = $1 AND l.owner_user_id = $2 AND l.status IN ('DRAFT','PUBLISHED','ARCHIVED') AND EXISTS (SELECT 1 FROM users u WHERE u.id=l.owner_user_id AND u.account_status='ACTIVE')
-         RETURNING id, owner_user_id, listing_type, listing_mode, loan_service_description, title, description, category, city, estimated_value, currency, status, created_at, updated_at`,
+         RETURNING id, owner_user_id, listing_type, listing_mode, loan_service_description, title, description, wanted_title, wanted_description, category, city, estimated_value, currency, status, created_at, updated_at`,
         [listingId, ownerUserId, status]
       );
       if (!result.rows[0]) throw new Error('LISTING_NOT_FOUND_OR_FORBIDDEN');
@@ -217,4 +248,4 @@ export function createPostgresListingRepository(pool) {
   };
 }
 function mapProfile(r) { return { userId: r.user_id, displayName: r.display_name, bio: r.bio, city: r.city, visibility: r.visibility, createdAt: r.created_at, updatedAt: r.updated_at }; }
-function mapListing(r) { return { id: r.id, ownerUserId: r.owner_user_id, listingType: r.listing_type, listingMode: r.listing_mode ?? 'EXCHANGE', loanServiceDescription: r.loan_service_description ?? null, title: r.title, description: r.description, category: r.category, city: r.city, estimatedValue: r.estimated_value, currency: r.currency, status: r.status, createdAt: r.created_at, updatedAt: r.updated_at }; }
+function mapListing(r) { return { id: r.id, ownerUserId: r.owner_user_id, listingType: r.listing_type, listingMode: r.listing_mode ?? 'EXCHANGE', loanServiceDescription: r.loan_service_description ?? null, title: r.title, description: r.description, offerDescription: r.description, wantedTitle: r.wanted_title ?? null, wantedDescription: r.wanted_description ?? null, category: r.category, city: r.city, estimatedValue: r.estimated_value, currency: r.currency, status: r.status, createdAt: r.created_at, updatedAt: r.updated_at }; }
