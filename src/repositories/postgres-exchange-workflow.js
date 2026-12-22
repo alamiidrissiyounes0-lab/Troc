@@ -288,7 +288,6 @@ export function createPostgresExchangeWorkflow(pool) {
           await client.query(`UPDATE exchange_listing_transfers SET status='RECEIVED',received_at=now() WHERE exchange_id=$1 AND listing_id=$2`, [exchangeId, listingId]);
           await client.query(`INSERT INTO exchange_events(exchange_id,actor_user_id,event_type,event_data) VALUES($1,$2,'LISTING_RECEIVED',$3::jsonb)`, [exchangeId, actorUserId, JSON.stringify({ listingId })]);
           await enqueueTransferNotifications(client, exchangeId, actorUserId, 'LISTING_RECEIVED', listingId);
-          const pending = await client.query(`SELECT count(*)::int AS total,count(*) FILTER (WHERE status='RECEIVED')::int AS received FROM exchange_listing_transfers WHERE exchange_id=$1`, [exchangeId]);
           // All physical receipts are required before the final collective
           // completion confirmation; listings remain reserved until that step.
         } else {
