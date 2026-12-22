@@ -68,4 +68,25 @@ void main() {
     expect(find.text('Parcours terminé'), findsOneWidget);
     expect(find.textContaining('chaque accord et chaque confirmation'), findsOneWidget);
   });
+  testWidgets('parcourt la chaîne circulaire à trois membres sans dépasser la limite', (tester) async {
+    await tester.pumpWidget(const MaterialApp(home: ApiSetupScreen(requireConfiguredApi: true)));
+    await tester.tap(find.text('Découvrir la démonstration'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('SWAP').last);
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Parcourir les 4 étapes').last);
+    await tester.pumpAndSettle();
+    expect(find.text('SWAP circulaire · 3 membres'), findsOneWidget);
+    expect(find.textContaining('chaîne de 3 personnes'), findsOneWidget);
+    expect(find.text('ÉTAPE 1 SUR 4'), findsOneWidget);
+
+    for (var step = 2; step <= 4; step++) {
+      await tester.tap(find.text('Étape suivante'));
+      await tester.pumpAndSettle();
+      expect(find.text('ÉTAPE $step SUR 4'), findsOneWidget);
+    }
+    expect(find.text('4. Remises et confirmation finale'), findsOneWidget);
+  });
+
 }
