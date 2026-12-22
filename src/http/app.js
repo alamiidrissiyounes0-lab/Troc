@@ -883,7 +883,10 @@ export function createHandler({ repository, authService, photoStorage = null, se
       try {
         const exchange = action === 'start' ? await repository.startExchange(id, actor.id) : action === 'confirm-completion' ? await repository.confirmExchangeCompletion(id, actor.id) : await repository.cancelExchange(id, actor.id);
         return send(200, { exchange });
-      } catch (error) { return send(409, { error: error.message || 'EXCHANGE_ACTION_FAILED' }); }
+      } catch (error) {
+        const code = error.message || 'EXCHANGE_ACTION_FAILED';
+        return send(code === 'EXCHANGE_NOT_FOUND' ? 404 : code === 'NOT_A_PARTICIPANT' ? 403 : 409, { error: code });
+      }
     }
     const readinessWithdrawalMatch = url.pathname.match(/^\/api\/v1\/exchanges\/([^/]+)\/readiness$/);
     if (req.method === 'POST' && readinessWithdrawalMatch) {
