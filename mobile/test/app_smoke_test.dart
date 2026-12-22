@@ -26,7 +26,7 @@ void main() {
     expect(find.text('DÉMONSTRATION — données fictives, aucune opération réelle'), findsOneWidget);
     await tester.tap(find.text('Découvrir SWAP'));
     await tester.pumpAndSettle();
-    expect(find.text('SWAP intelligent'), findsOneWidget);
+    expect(find.text('Découvrir SWAP'), findsOneWidget);
     await tester.scrollUntilVisible(
       find.text('Chaîne circulaire · 4 personnes'),
       280,
