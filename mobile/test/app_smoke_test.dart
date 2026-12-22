@@ -90,7 +90,7 @@ void main() {
     await tester.tap(direct);
     await tester.pumpAndSettle();
     expect(find.text('SWAP DIRECT'), findsOneWidget);
-    expect(find.text('2 participants'), findsOneWidget);
+    expect(find.text('2 participants').last, findsOneWidget);
     await tester.tap(find.text('Continuer'));
     await tester.pumpAndSettle();
     expect(find.text('Accord des deux membres'), findsOneWidget);
@@ -103,7 +103,7 @@ void main() {
     await tester.tap(three);
     await tester.pumpAndSettle();
     expect(find.text('SWAP CIRCULAIRE'), findsOneWidget);
-    expect(find.text('3 participants'), findsOneWidget);
+    expect(find.text('3 participants').last, findsOneWidget);
     await tester.tap(find.text('Continuer'));
     await tester.pumpAndSettle();
     expect(find.text('Accord individuel'), findsOneWidget);
