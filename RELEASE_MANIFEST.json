@@ -24,8 +24,8 @@
     },
     {
       "path": ".gitignore",
-      "size": 378,
-      "sha256": "90ee7cfba4014b605dfb0a6bd43286ec71749e543e7769d6b94a857270ec720b"
+      "size": 516,
+      "sha256": "2d40de25db9c2a54bc273cdff4712fce185b5cbebe3ba33ea5f4e3342384982b"
     },
     {
       "path": "database/migrations/001_core_schema.sql",
@@ -368,139 +368,14 @@
       "sha256": "d9a8d9078752d568e2bcd26bdccbcccb267284496cb3dbd4837ed51f5cae2454"
     },
     {
-      "path": "mobile/.gitignore",
-      "size": 746,
-      "sha256": "441eaa1de5b3db9fae056e7503567e9f8dd94173e1389c60f76956abf729015a"
-    },
-    {
-      "path": "mobile/.idea/libraries/Dart_SDK.xml",
-      "size": 1392,
-      "sha256": "c488e8bfb968b6e02e323dffd0429c7a15edc56d441d748e32d00fb76885169e"
-    },
-    {
-      "path": "mobile/.idea/libraries/KotlinJavaRuntime.xml",
-      "size": 599,
-      "sha256": "82dff6dd065164518cd13ff2b677527601ef22bd9fd7cc4e607c38a2412e6cf9"
-    },
-    {
-      "path": "mobile/.idea/modules.xml",
-      "size": 400,
-      "sha256": "8090ac9f2ca90864452a7c396ea9d1caea928fe20e54a422c2da6faf689833c9"
-    },
-    {
-      "path": "mobile/.idea/runConfigurations/main_dart.xml",
-      "size": 271,
-      "sha256": "0b2227c29b468c49f41b8b3138433e0de33d83dbe13b4002c069800e1d9b9322"
-    },
-    {
-      "path": "mobile/.idea/workspace.xml",
-      "size": 1517,
-      "sha256": "1f4bdf93fa0c89b32a2f788bcbd55363a23cd0db9b4c05a905247ac270c7061b"
-    },
-    {
-      "path": "mobile/.metadata",
-      "size": 968,
-      "sha256": "094be9cf732d6973cbf82f4e97d6c7ca6607d4e7a824b117b954435d973d41a1"
-    },
-    {
       "path": "mobile/analysis_options.yaml",
-      "size": 172,
-      "sha256": "25009f67203e161710d604c55b4ca216de4208146defc2e4ec192c8db13ad3d8"
+      "size": 119,
+      "sha256": "160e3a51a05d2670a371de8b6a35b6eed716ac1ff6a27ff7c602ec9cda98d114"
     },
     {
       "path": "mobile/android/.gitignore",
       "size": 253,
       "sha256": "b027c9de1011765c015e5819bf857c0d75bfcd0886fb01721c091159012e50f1"
-    },
-    {
-      "path": "mobile/android/.gradle/9.5.0/checksums/checksums.lock",
-      "size": 17,
-      "sha256": "6be0df6c847448d037268ba9a917646a6d0a1343203c761b276916c8dee377dd"
-    },
-    {
-      "path": "mobile/android/.gradle/9.5.0/checksums/md5-checksums.bin",
-      "size": 80615,
-      "sha256": "3202c3eaed065e3897ecf15881144b74543ff98dac257de4cb219ecb2cf7c018"
-    },
-    {
-      "path": "mobile/android/.gradle/9.5.0/checksums/sha1-checksums.bin",
-      "size": 149705,
-      "sha256": "c49ee96de379a5ac558d7e59a553fe44c835522a19bbf02b664a8490f76b9d67"
-    },
-    {
-      "path": "mobile/android/.gradle/9.5.0/executionHistory/executionHistory.bin",
-      "size": 1085592,
-      "sha256": "48de80304bd865c54fb85e97a33a95d638fbded13be92b0503a44c51382e82cd"
-    },
-    {
-      "path": "mobile/android/.gradle/9.5.0/executionHistory/executionHistory.lock",
-      "size": 17,
-      "sha256": "a399af06d290d66724dbea043fdb5ad4e0926f6449ab2b31820ffe66fe94d411"
-    },
-    {
-      "path": "mobile/android/.gradle/9.5.0/fileChanges/last-build.bin",
-      "size": 1,
-      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
-    },
-    {
-      "path": "mobile/android/.gradle/9.5.0/fileHashes/fileHashes.bin",
-      "size": 136383,
-      "sha256": "f42409328e0074b482569fd7bf9a9c179971003ae585d1c43b271512ea9ccdd3"
-    },
-    {
-      "path": "mobile/android/.gradle/9.5.0/fileHashes/fileHashes.lock",
-      "size": 17,
-      "sha256": "14b169f41aa9d4fb2bcc7660500b6b0f085f5815737b82d9011bf0fe1413e876"
-    },
-    {
-      "path": "mobile/android/.gradle/9.5.0/fileHashes/resourceHashesCache.bin",
-      "size": 22883,
-      "sha256": "8222e9adc249bbead1f8734f8889b7919c13eb5ba89d34ebf1d1b65973799f0a"
-    },
-    {
-      "path": "mobile/android/.gradle/9.5.0/gc.properties",
-      "size": 0,
-      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-    },
-    {
-      "path": "mobile/android/.gradle/9.5.0/kotlin-dsl-plugin-entries/jar-entries.bin",
-      "size": 23893,
-      "sha256": "a988c38614b0b25ddd1d752c45a5c1407936918d187c3d982c07d272cfb85cb9"
-    },
-    {
-      "path": "mobile/android/.gradle/9.5.0/kotlin-dsl-plugin-entries/kotlin-dsl-plugin-entries.lock",
-      "size": 17,
-      "sha256": "3bb8260bbe544182afc936069b16c6a798fe775b48fb03e33cee4935addd1b9c"
-    },
-    {
-      "path": "mobile/android/.gradle/buildOutputCleanup/buildOutputCleanup.lock",
-      "size": 17,
-      "sha256": "4f3e0ba256756648a35480c696d51b72074262039b535276f6ee535987419807"
-    },
-    {
-      "path": "mobile/android/.gradle/buildOutputCleanup/cache.properties",
-      "size": 51,
-      "sha256": "4e007043adaac32e7425932786537382932caca7f41322941621240daf3a0502"
-    },
-    {
-      "path": "mobile/android/.gradle/buildOutputCleanup/outputFiles.bin",
-      "size": 60503,
-      "sha256": "67ceec6caec8b586ff637de2b8d0b96d687074c89aaa939e4d21ba68ed7a9742"
-    },
-    {
-      "path": "mobile/android/.gradle/file-system.probe",
-      "size": 8,
-      "sha256": "2ed7be89375a1e7c64f31b32adaa03739831176c669607902285a94219728e95"
-    },
-    {
-      "path": "mobile/android/.gradle/noVersion/buildLogic.lock",
-      "size": 17,
-      "sha256": "66300797a22dbf200f01c12edc9dd0aeef5c0b2c0a58d463e2df94ff688131b3"
-    },
-    {
-      "path": "mobile/android/.gradle/vcs-1/gc.properties",
-      "size": 0,
-      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
       "path": "mobile/android/app/build.gradle.kts",
@@ -516,11 +391,6 @@
       "path": "mobile/android/app/src/main/AndroidManifest.xml",
       "size": 2192,
       "sha256": "ce030b89d6121fcf59b5a59bd9f8ce5a76c4ea9af5cb41f7b7ae6be38b8fa6ef"
-    },
-    {
-      "path": "mobile/android/app/src/main/java/io/flutter/plugins/GeneratedPluginRegistrant.java",
-      "size": 1860,
-      "sha256": "c62f0a5b858e22d7c9043bcd31a563cd44e0496743f54e646c8a20fe834439eb"
     },
     {
       "path": "mobile/android/app/src/main/kotlin/com/example/troc_mobile/MainActivity.kt",
@@ -583,11 +453,6 @@
       "sha256": "6a26dba2cb8dfba1e74f540b0d17a89d96c1301d3c3bfda14348bed257fddcba"
     },
     {
-      "path": "mobile/android/gradle/wrapper/gradle-wrapper.jar",
-      "size": 53636,
-      "sha256": "16caeaf66d57a0d1d2087fef6a97efa62de8da69afa5b908f40db35afc4342da"
-    },
-    {
       "path": "mobile/android/gradle/wrapper/gradle-wrapper.properties",
       "size": 202,
       "sha256": "b6af85f4d33860b32baaa0b95368061157e4374b190b81cb658f8757b2db88df"
@@ -598,29 +463,9 @@
       "sha256": "0f82b18017fba6bb5ce3aa4b2d1a00c9382fc8aae7b1d9326e44b18abd66d80b"
     },
     {
-      "path": "mobile/android/gradlew",
-      "size": 4971,
-      "sha256": "ec56c02543666d92d9ac5ae7fcc48f88ce4de0deb8b7f9b39928ca46f68c1b2b"
-    },
-    {
-      "path": "mobile/android/gradlew.bat",
-      "size": 2404,
-      "sha256": "c13c6e91b9a517783976de213d46398c661ea9e17651376d7301e839eaedcc62"
-    },
-    {
-      "path": "mobile/android/local.properties",
-      "size": 175,
-      "sha256": "9d184b118fe1613167030fd091a1e6bfde5fa39bdce2b892147153864592dfe6"
-    },
-    {
       "path": "mobile/android/settings.gradle.kts",
       "size": 771,
       "sha256": "fd28aa10f4f4f4d8adb544e83b8c7c80b27fb4425044f951f6a5434d01d0b8bb"
-    },
-    {
-      "path": "mobile/android/troc_mobile_android.iml",
-      "size": 1601,
-      "sha256": "90d961bc4ccb4b0ae3f75ce495c273f08745a55c50bd213e259723fc341d0193"
     },
     {
       "path": "mobile/lib/main.dart",
@@ -631,11 +476,6 @@
       "path": "mobile/lib/src/api_client.dart",
       "size": 20942,
       "sha256": "8795174744623ed9d0c80c4267f3a71b217dd28c20e36cc3208d7a495d37e065"
-    },
-    {
-      "path": "mobile/pubspec.lock",
-      "size": 18734,
-      "sha256": "cfa96b0c0641b751db09cd11306f48f0828236e9ffafab17368c35ae4e42f1eb"
     },
     {
       "path": "mobile/pubspec.yaml",
@@ -651,11 +491,6 @@
       "path": "mobile/test/app_smoke_test.dart",
       "size": 381,
       "sha256": "51701c94526b6c2dbb38b7391a5395ff3da911fb6d00778aeae6d2efe5859352"
-    },
-    {
-      "path": "mobile/troc_mobile.iml",
-      "size": 842,
-      "sha256": "078556ebd66f23eeb43b60557b1ed3d3e0b1a2a6297ccb71ad3b779316c7880d"
     },
     {
       "path": "package.json",
@@ -709,8 +544,8 @@
     },
     {
       "path": "scripts/release-manifest.js",
-      "size": 3492,
-      "sha256": "58d55de974d0aa4258861ba1f49c57f785a0bbe57af49987b6128b7199f435eb"
+      "size": 3844,
+      "sha256": "e3475332af68f67dd0308f6b55107e691bfd26550d82969939f3acf1ae7ddf3c"
     },
     {
       "path": "scripts/restore.sh",
@@ -1369,8 +1204,8 @@
     },
     {
       "path": "tests/release-manifest.test.mjs",
-      "size": 2815,
-      "sha256": "0c0e135a7b3dfb26f4e8ce0422fcd09ab503eb4de3302423155826cebe23ff88"
+      "size": 4303,
+      "sha256": "4105ca1469682e094179098733dfd36dce0e20de1b417438592dc8d518391640"
     },
     {
       "path": "tests/release-version-contract.test.mjs",
