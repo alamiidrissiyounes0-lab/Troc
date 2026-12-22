@@ -27,7 +27,8 @@ void main() {
     expect(find.byKey(const ValueKey('listing-photo-Vélo urbain')), findsOneWidget);
     expect(find.byKey(const ValueKey('listing-photo-Machine à café')), findsOneWidget);
     expect(find.byKey(const ValueKey('listing-photo-Cours de guitare')), findsOneWidget);
-    expect(find.text('Photographies d’illustration : Unsplash.'), findsOneWidget);
+    expect(find.byKey(const ValueKey('listing-photo-Caftan marocain brodé')), findsOneWidget);
+    expect(find.text('Photographies : Unsplash et Pexels (illustrations de démonstration).'), findsOneWidget);
     await tester.tap(find.text('Découvrir SWAP'));
     await tester.pumpAndSettle();
     expect(find.text('Découvrir SWAP'), findsOneWidget);
