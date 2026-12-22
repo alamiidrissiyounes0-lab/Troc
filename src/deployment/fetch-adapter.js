@@ -104,6 +104,7 @@ export function createFetchHandler(nodeHandler) {
       outgoing.destroy();
     };
     request.signal.addEventListener('abort', onAbort, { once: true });
+    if (request.signal.aborted) onAbort();
 
     try {
       await nodeHandler(incoming, outgoing);
@@ -128,6 +129,7 @@ export function createFetchHandler(nodeHandler) {
         responseHeaders.set(name, Array.isArray(value) ? value.join(', ') : String(value));
       }
     }
-    return new Response(body, { status, headers: responseHeaders });
+    const bodylessStatus = status === 204 || status === 205 || status === 304;
+    return new Response(bodylessStatus ? null : body, { status, headers: responseHeaders });
   };
 }
