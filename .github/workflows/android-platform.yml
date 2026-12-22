@@ -5,6 +5,10 @@ on:
     branches: [main]
     paths:
       - '.github/workflows/android-platform.yml'
+      - 'mobile/android/**'
+      - 'mobile/lib/**'
+      - 'mobile/pubspec.yaml'
+      - 'mobile/pubspec.lock'
   workflow_dispatch:
 
 permissions:

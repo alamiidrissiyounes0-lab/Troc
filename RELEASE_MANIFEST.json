@@ -9,8 +9,8 @@
     },
     {
       "path": ".github/workflows/android-platform.yml",
-      "size": 2312,
-      "sha256": "5aa51c2dc202c7cdcf780b660da9ebec91a9ad2f1e0ae8dccbe098902d2667c4"
+      "size": 2424,
+      "sha256": "ec3b413322ae3e536e7af13d35e13814eed3f4e054d28aa96c49d555d0748fa3"
     },
     {
       "path": ".github/workflows/ci.yml",
@@ -389,8 +389,8 @@
     },
     {
       "path": "mobile/android/app/src/main/AndroidManifest.xml",
-      "size": 2192,
-      "sha256": "ce030b89d6121fcf59b5a59bd9f8ce5a76c4ea9af5cb41f7b7ae6be38b8fa6ef"
+      "size": 2259,
+      "sha256": "d5e7b2f50498d817913fe8f1f8ea84ac5f103217b93c0c423c16d4657eb9e1dd"
     },
     {
       "path": "mobile/android/app/src/main/kotlin/com/example/troc_mobile/MainActivity.kt",
@@ -846,6 +846,11 @@
       "path": "tests/admin-photo-moderation.test.mjs",
       "size": 3009,
       "sha256": "b178e6b8ab0f855eae88c951e14ada7374b6d481db34555f2e82b4958f8a575b"
+    },
+    {
+      "path": "tests/android-release-manifest.test.mjs",
+      "size": 467,
+      "sha256": "a980286dfce854845626e0a13253329c2bbb6c17cb7fb14c07a88cebdf8c25ad"
     },
     {
       "path": "tests/auth-security.test.mjs",
