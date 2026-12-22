@@ -320,7 +320,7 @@
     {
       "path": "docs/PILOT_PREFLIGHT.md",
       "size": 1330,
-      "sha256": "88754f7e9855c24b7dc807df37282ec0e8c395567df48960f4573d5d70144793"
+      "sha256": "fce2cff368063929092aa11d664719920807720e1410b3da61ad2030f7721be9"
     },
     {
       "path": "docs/POSTGRES_ADAPTER.md",
@@ -465,7 +465,7 @@
     {
       "path": "src/db/postgres-preflight.js",
       "size": 1717,
-      "sha256": "0bfce8b1a1fe607cd6a0311e601fd93ba7a3484d738b6d52a48da3d974ec9d8d"
+      "sha256": "51295e9ee3fd77cdf346f8ffb0c4f79bbc50d62b07260863729b48558a6a7c38"
     },
     {
       "path": "src/db/run-child-process.js",
@@ -1010,7 +1010,7 @@
     {
       "path": "tests/pilot-preflight.test.mjs",
       "size": 1910,
-      "sha256": "0aa70a4e73ad861b8c6e178bd453e1560f4ac0bc5c1dd3be2646e7d4a3ca35e5"
+      "sha256": "181e8d2cd5faf706b838365c4a86436d0ceae4efa3f428f1173db2dabd2d8927"
     },
     {
       "path": "tests/postgres-admin-disputes.test.mjs",
