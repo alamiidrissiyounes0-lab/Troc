@@ -19,7 +19,7 @@ void main() {
     expect(find.text('Découvrir la démonstration'), findsOneWidget);
   });
 
-  testWidgets('opens an offline demo from the production guard without an API URL', (tester) async {
+  testWidgets('opens offline demo and verifies SWAP and exchange safeguards without an API URL', (tester) async {
     await tester.pumpWidget(const MaterialApp(home: ApiSetupScreen(requireConfiguredApi: true)));
     await tester.tap(find.text('Découvrir la démonstration'));
     await tester.pumpAndSettle();
