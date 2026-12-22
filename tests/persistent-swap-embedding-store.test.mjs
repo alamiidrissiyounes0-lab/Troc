@@ -79,3 +79,18 @@ test('refuse une dimension incompatible avant de persister', async () => {
   await assert.rejects(store.getOrCreateForListings([{id:'x',offerText:'offre',needText:'besoin'}]),/INVALID_PERSISTED_EMBEDDING_RESULT/);
   assert.equal(repository.saved.length,0);
 });
+
+test('déduplique les textes identiques avant un appel au fournisseur', async () => {
+  const repository = fakeRepository();
+  let submitted = [];
+  const store = createPersistentSwapEmbeddingStore({
+    repository, dimensions:1536,
+    embed: async texts => { submitted = texts; return texts.map(() => Array(1536).fill(0.3)); }
+  });
+  await store.getOrCreateForListings([
+    {id:'listing-1',offerText:'Livres',needText:'Livres'},
+    {id:'listing-2',offerText:'Livres',needText:'Livres'}
+  ]);
+  assert.deepEqual(submitted,['Livres']);
+  assert.equal(repository.saved.length,2);
+});
