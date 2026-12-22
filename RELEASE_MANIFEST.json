@@ -559,8 +559,8 @@
     },
     {
       "path": "src/repositories/memory-exchange-workflow.js",
-      "size": 24477,
-      "sha256": "192f6bd00ae5ea02d82b1a97b9ff1ed8dbc88921db49c22557894c127570c66f"
+      "size": 24536,
+      "sha256": "fe7486b72407c5d55c856a5de06597bf85035c07540f7e523bd9a0b627be6c52"
     },
     {
       "path": "src/repositories/memory-free-loan-workflow.js",
