@@ -1144,8 +1144,8 @@
     },
     {
       "path": "tests/persistent-swap-embedding-store.test.mjs",
-      "size": 4325,
-      "sha256": "b34a7d0cc9ca79614a8162c76d749d102af012d3cf8775dea13d93a7c82a81c0"
+      "size": 3900,
+      "sha256": "f674b94d7998ef136752cba622670ceb28e0062e9c099317af20e828e23e31df"
     },
     {
       "path": "tests/pilot-preflight.test.mjs",
