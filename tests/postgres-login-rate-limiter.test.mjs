@@ -3,21 +3,23 @@ import assert from 'node:assert/strict';
 import { createPostgresLoginRateLimiter } from '../src/security/postgres-login-rate-limiter.js';
 
 test('PostgreSQL limiter reserves attempts atomically and blocks after the configured maximum', async () => {
-  let attempts = 0;
+  const attemptsByKey = new Map();
   let deleted = false;
   const pool = { async query(sql, params) {
     if (sql.includes('INSERT INTO auth_rate_limit_buckets')) {
-      attempts = Math.min(attempts + 1, params[2] + 1);
+      const attempts = Math.min((attemptsByKey.get(params[0]) ?? 0) + 1, params[2] + 1);
+      attemptsByKey.set(params[0], attempts);
       return { rows: [{ attempts, reset_at: new Date(Date.now() + 60_000).toISOString() }] };
     }
-    if (sql.startsWith('DELETE')) { deleted = true; return { rows: [] }; }
+    if (sql.startsWith('DELETE')) { deleted = true; attemptsByKey.delete(params[0]); return { rows: [] }; }
     throw new Error('UNEXPECTED_QUERY');
   }};
   const limiter = createPostgresLoginRateLimiter({ pool, maxAttempts: 2 });
-  assert.equal((await limiter.check('user@example.com', 'ip')).allowed, true);
+  const first = await limiter.check('user@example.com', 'ip');
+  assert.equal(first.allowed, true);
   assert.equal((await limiter.check('user@example.com', 'ip')).allowed, true);
   assert.equal((await limiter.check('user@example.com', 'ip')).allowed, false);
-  await limiter.reset((await limiter.check('other@example.com', 'ip')).key);
+  await limiter.reset(first.key);
   assert.equal(deleted, true);
 });
 
