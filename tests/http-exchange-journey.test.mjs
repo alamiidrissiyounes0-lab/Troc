@@ -69,6 +69,12 @@ test('HTTP journey: two members publish, accept, hand over and confirm a direct 
     const received = await call(handler,{method:'POST',url:`/api/v1/exchanges/${exchangeId}/transfers/${assignment.listingId}/receipt`,cookie:recipientCookie,body:{received:true}});
     assert.equal(received.status,200,JSON.stringify(received.body));
   }
+  const beforeFinalConfirmation = await call(handler,{method:'GET',url:'/api/v1/my/exchanges',cookie:cookieA});
+  assert.equal(beforeFinalConfirmation.body.exchanges[0].state,'IN_PROGRESS');
+  for (const cookie of [cookieA,cookieB]) {
+    const confirmation = await call(handler,{method:'POST',url:`/api/v1/exchanges/${exchangeId}/confirm-completion`,cookie,body:{}});
+    assert.equal(confirmation.status,200,JSON.stringify(confirmation.body));
+  }
   const final = await call(handler,{method:'GET',url:'/api/v1/my/exchanges',cookie:cookieA});
   assert.equal(final.body.exchanges[0].state,'COMPLETED');
 });
