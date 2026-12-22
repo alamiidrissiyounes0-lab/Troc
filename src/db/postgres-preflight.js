@@ -1,5 +1,5 @@
 /** Current schema migration count shipped with this release. */
-export const EXPECTED_MIGRATION_COUNT = 33;
+export const EXPECTED_MIGRATION_COUNT = 35;
 
 /** Validate a PostgreSQL test target before any migration or fixture operation. */
 export function validateDedicatedTestDatabaseUrl(value) {
