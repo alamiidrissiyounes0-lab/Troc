@@ -23,7 +23,7 @@ class _TrocDemoScreenState extends State<TrocDemoScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final titles = ['Découvrir', 'SWAP', 'Mes échanges', 'Prêts'];
+    
     return Theme(
       data: Theme.of(context).copyWith(
         scaffoldBackgroundColor: _paper,
@@ -109,7 +109,9 @@ class _TrocDemoScreenState extends State<TrocDemoScreen> {
   ]);
 
   Widget _discover() => _page([
-    const Text('Bonjour,', style: TextStyle(fontSize: 14, color: _muted, fontWeight: FontWeight.w500)),
+    const Text('DÉMONSTRATION — données fictives, aucune opération réelle', style: TextStyle(fontSize: 9, color: _muted, fontWeight: FontWeight.w800)),
+    const SizedBox(height: 12),
+    const Text('Bonjour', style: TextStyle(fontSize: 14, color: _muted, fontWeight: FontWeight.w500)),
     const SizedBox(height: 3),
     const Text('Et si on échangeait ?', style: TextStyle(fontSize: 29, height: 1.08, letterSpacing: -1.1, color: _ink, fontWeight: FontWeight.w900)),
     const SizedBox(height: 17),
@@ -173,7 +175,7 @@ class _TrocDemoScreenState extends State<TrocDemoScreen> {
   Widget _swap() => _page([
     const Text('Le moteur d’échange', style: TextStyle(fontSize: 13, color: _muted)),
     const SizedBox(height: 3),
-    const Text('SWAP intelligent', style: TextStyle(fontSize: 28, color: _ink, fontWeight: FontWeight.w900, letterSpacing: -.8)),
+    const Text('Découvrir SWAP', style: TextStyle(fontSize: 28, color: _ink, fontWeight: FontWeight.w900, letterSpacing: -.8)),
     const SizedBox(height: 7),
     const Text('Il ne cherche pas seulement un échange à deux. Il peut relier plusieurs besoins dans une même boucle.', style: TextStyle(fontSize: 12, height: 1.5, color: _muted)),
     const SizedBox(height: 19),
@@ -217,8 +219,8 @@ class _TrocDemoScreenState extends State<TrocDemoScreen> {
     ),
     _SwapOption(
       eyebrow: 'BOUCLE CIRCULAIRE',
-      title: 'Chaîne à quatre',
-      description: 'Une boucle complète, initiateur compris. Jamais plus de quatre.',
+      title: 'Chaîne circulaire · 4 personnes',
+      description: 'Une boucle complète, initiateur compris. Maximum : 4 participants, initiateur compris.',
       people: '4 participants maximum',
       accent: _gold,
       icon: Icons.account_tree_outlined,
