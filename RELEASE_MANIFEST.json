@@ -849,8 +849,8 @@
     },
     {
       "path": "tests/android-release-manifest.test.mjs",
-      "size": 473,
-      "sha256": "6af97ce56b9af8e2ce642032f9d2837a1dd0e3db1c447ef307624bab3ccdb8d1"
+      "size": 467,
+      "sha256": "a980286dfce854845626e0a13253329c2bbb6c17cb7fb14c07a88cebdf8c25ad"
     },
     {
       "path": "tests/auth-security.test.mjs",
