@@ -18,9 +18,9 @@ class _TrocDemoScreenState extends State<TrocDemoScreen> {
   static const _gold = Color(0xFFD19A57);
   static const _line = Color(0xFFE7E1D7);
   static const _listings = [
-    ('Vélo urbain', 'Sport & mobilité', 'Casablanca', 'Cherche un ordinateur', Icons.directions_bike, Color(0xFFE7EBDD), Color(0xFF536D55)),
-    ('Machine à café', 'Maison', 'Rabat', 'Cherche un meuble compact', Icons.coffee, Color(0xFFF2E2D2), Color(0xFF9B6046)),
-    ('Cours de guitare', 'Services', 'Casablanca', 'Cherche aide photo', Icons.music_note, Color(0xFFE4E8ED), Color(0xFF536579)),
+    ('Vélo urbain', 'Sport & mobilité', 'Casablanca', 'Cherche un ordinateur', Icons.directions_bike, Color(0xFFE7EBDD), Color(0xFF536D55), 'https://images.unsplash.com/photo-1601840713997-8e58ae8ceca3?auto=format&fit=crop&w=480&q=82'),
+    ('Machine à café', 'Maison', 'Rabat', 'Cherche un meuble compact', Icons.coffee, Color(0xFFF2E2D2), Color(0xFF9B6046), 'https://images.unsplash.com/photo-1772442363880-17ad476bdfee?auto=format&fit=crop&w=480&q=82'),
+    ('Cours de guitare', 'Services', 'Casablanca', 'Cherche aide photo', Icons.music_note, Color(0xFFE4E8ED), Color(0xFF536579), 'https://images.unsplash.com/photo-1659384014880-18af9a1aaaeb?auto=format&fit=crop&w=480&q=82'),
   ];
 
   @override
@@ -171,11 +171,13 @@ class _TrocDemoScreenState extends State<TrocDemoScreen> {
     const SizedBox(height: 17),
     ..._listings.map((item) => _ListingTile(
       title: item.$1, category: item.$2, city: item.$3, wanted: item.$4,
-      icon: item.$5, background: item.$6, foreground: item.$7,
+      icon: item.$5, background: item.$6, foreground: item.$7, imageUrl: item.$8,
       onTap: () => _showInfo(item.$1, 'Annonce fictive de démonstration. Dans TROC, vous pourrez consulter les détails et proposer un échange.'),
     )),
     const SizedBox(height: 6),
     const Text('Les annonces présentées sont des exemples de démonstration.', style: TextStyle(color: _muted, fontSize: 10, height: 1.4)),
+    const SizedBox(height: 4),
+    const Text('Photographies d’illustration : Unsplash.', style: TextStyle(color: _muted, fontSize: 9, height: 1.35)),
   ]);
 
   Widget _swap() => _page([
@@ -389,8 +391,8 @@ class _CategoryPill extends StatelessWidget {
 }
 
 class _ListingTile extends StatelessWidget {
-  const _ListingTile({required this.title, required this.category, required this.city, required this.wanted, required this.icon, required this.background, required this.foreground, required this.onTap});
-  final String title, category, city, wanted;
+  const _ListingTile({required this.title, required this.category, required this.city, required this.wanted, required this.icon, required this.background, required this.foreground, required this.imageUrl, required this.onTap});
+  final String title, category, city, wanted, imageUrl;
   final IconData icon;
   final Color background, foreground;
   final VoidCallback onTap;
@@ -403,7 +405,28 @@ class _ListingTile extends StatelessWidget {
       padding: const EdgeInsets.all(10),
       decoration: BoxDecoration(color: const Color(0xFFFFFCF7), borderRadius: BorderRadius.circular(17), border: Border.all(color: const Color(0xFFE7E1D7))),
       child: Row(children: [
-        Container(width: 83, height: 83, decoration: BoxDecoration(color: background, borderRadius: BorderRadius.circular(13)), child: Icon(icon, color: foreground, size: 35)),
+        ClipRRect(
+          borderRadius: BorderRadius.circular(13),
+          child: Image.network(
+            imageUrl,
+            width: 83,
+            height: 83,
+            fit: BoxFit.cover,
+            frameBuilder: (context, child, frame, wasSynchronouslyLoaded) =>
+              wasSynchronouslyLoaded ? child : AnimatedOpacity(
+                opacity: frame == null ? 0 : 1,
+                duration: const Duration(milliseconds: 220),
+                child: child,
+              ),
+            errorBuilder: (context, error, stackTrace) => Container(
+              width: 83,
+              height: 83,
+              color: background,
+              alignment: Alignment.center,
+              child: Icon(icon, color: foreground, size: 35),
+            ),
+          ),
+        ),
         const SizedBox(width: 13),
         Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Text(category.toUpperCase(), style: const TextStyle(color: Color(0xFF9A9286), fontSize: 8, letterSpacing: .8, fontWeight: FontWeight.w800)),
