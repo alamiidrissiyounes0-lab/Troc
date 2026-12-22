@@ -5,7 +5,7 @@ export function createHttpEmbeddingProvider({ endpoint, apiKey, model = 'text-em
   if (url.protocol !== 'https:' && url.hostname !== 'localhost' && url.hostname !== '127.0.0.1') {
     throw new Error('EMBEDDING_ENDPOINT_MUST_USE_HTTPS');
   }
-  return async function embed(texts) {
+  const embed = async function embed(texts) {
     if (!Array.isArray(texts) || texts.length === 0 || texts.some(text => typeof text !== 'string' || !text.trim())) {
       throw new TypeError('INVALID_EMBEDDING_INPUT');
     }
@@ -37,6 +37,8 @@ export function createHttpEmbeddingProvider({ endpoint, apiKey, model = 'text-em
       clearTimeout(timer);
     }
   };
+  embed.model = model;
+  return embed;
 }
 
 function cosine(a, b) {
