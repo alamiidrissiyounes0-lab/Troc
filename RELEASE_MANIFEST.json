@@ -373,6 +373,11 @@
       "sha256": "d9a8d9078752d568e2bcd26bdccbcccb267284496cb3dbd4837ed51f5cae2454"
     },
     {
+      "path": "mobile/analysis_options.yaml",
+      "size": 119,
+      "sha256": "160e3a51a05d2670a371de8b6a35b6eed716ac1ff6a27ff7c602ec9cda98d114"
+    },
+    {
       "path": "mobile/android/.gitignore",
       "size": 253,
       "sha256": "b027c9de1011765c015e5819bf857c0d75bfcd0886fb01721c091159012e50f1"
