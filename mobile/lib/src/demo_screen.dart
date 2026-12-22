@@ -19,7 +19,9 @@ class _TrocDemoScreenState extends State<TrocDemoScreen> {
     final titles = ['Découvrir', 'SWAP intelligent', 'Échanges', 'Prêts'];
     return Scaffold(
       appBar: AppBar(
-        title: Text(titles[_tab], style: const TextStyle(fontWeight: FontWeight.w700)),
+        toolbarHeight: 66,
+        surfaceTintColor: Colors.transparent,
+        title: Text(titles[_tab], style: const TextStyle(fontWeight: FontWeight.w800, letterSpacing: -.25)),
         leading: IconButton(tooltip: 'Retour à l’accueil', icon: const Icon(Icons.arrow_back), onPressed: () => Navigator.of(context).maybePop()),
         actions: const [Padding(padding: EdgeInsets.only(right: 16), child: Icon(Icons.swap_horiz_rounded, size: 28))],
       ),
@@ -58,11 +60,31 @@ class _TrocDemoScreenState extends State<TrocDemoScreen> {
     }
   }
 
-  Widget _discover() => ListView(padding: const EdgeInsets.all(16), children: [
-    Text('Le bon échange, près de chez vous.', style: Theme.of(context).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w800)),
-    const SizedBox(height: 6),
-    const Text('Découvrez des objets et des services proposés par la communauté.'),
-    const SizedBox(height: 16),
+  Widget _discover() => ListView(padding: const EdgeInsets.fromLTRB(18, 10, 18, 24), children: [
+    Container(
+      padding: const EdgeInsets.all(22),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(23),
+        gradient: const LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: [Color(0xFF174B3A), Color(0xFF10382C)]),
+      ),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        const Text('DONNER  ·  RECEVOIR  ·  PARTAGER', style: TextStyle(color: Color(0xFFE5D5B9), fontSize: 9, letterSpacing: 1.1, fontWeight: FontWeight.w800)),
+        const SizedBox(height: 15),
+        const Text('Ce que vous avez peut être ce qu’il vous manque.', style: TextStyle(color: Colors.white, fontSize: 25, height: 1.13, fontWeight: FontWeight.w800, letterSpacing: -.5)),
+        const SizedBox(height: 9),
+        Text('Le bon échange commence ici.', style: TextStyle(color: Colors.white.withValues(alpha: .78), fontSize: 13)),
+        const SizedBox(height: 16),
+        FilledButton.icon(
+          onPressed: () => setState(() => _tab = 1),
+          style: FilledButton.styleFrom(backgroundColor: const Color(0xFFF0E6D5), foregroundColor: const Color(0xFF10382C), elevation: 0, shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(13))),
+          icon: const Icon(Icons.auto_awesome, size: 17),
+          label: const Text('Découvrir SWAP', style: TextStyle(fontWeight: FontWeight.w800)),
+        ),
+      ]),
+    ),
+    const SizedBox(height: 22),
+    Text('À découvrir', style: Theme.of(context).textTheme.titleLarge?.copyWith(fontSize: 19, fontWeight: FontWeight.w800)),
+    const SizedBox(height: 13),
     const TextField(decoration: InputDecoration(prefixIcon: Icon(Icons.search), hintText: 'Que recherchez-vous ?', border: OutlineInputBorder())),
     const SizedBox(height: 16),
     const Wrap(spacing: 8, runSpacing: 8, children: [_DemoChip(label: 'Tout'), _DemoChip(label: 'Maison'), _DemoChip(label: 'Électronique'), _DemoChip(label: 'Services')]),
@@ -83,11 +105,24 @@ class _TrocDemoScreenState extends State<TrocDemoScreen> {
     const _DemoNote(text: 'Dans la version connectée, les annonces proviendront des membres et seront mises à jour en temps réel.'),
   ]);
 
-  Widget _swap() => ListView(padding: const EdgeInsets.all(16), children: [
-    Text('L’intelligence du troc', style: Theme.of(context).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w800)),
-    const SizedBox(height: 6),
-    const Text('SWAP repère des échanges directs et des chaînes circulaires, sans argent ni crédits.'),
-    const SizedBox(height: 16),
+  Widget _swap() => ListView(padding: const EdgeInsets.fromLTRB(18, 10, 18, 24), children: [
+    Container(
+      padding: const EdgeInsets.all(22),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(23),
+        color: const Color(0xFF174B3A),
+      ),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        const Row(children: [Icon(Icons.auto_awesome, color: Color(0xFFD6A75B), size: 17), SizedBox(width: 7), Text('LE CŒUR DE TROC', style: TextStyle(color: Color(0xFFE5D5B9), fontSize: 9, letterSpacing: 1.2, fontWeight: FontWeight.w800))]),
+        const SizedBox(height: 14),
+        const Text('Un échange qui trouve son chemin.', style: TextStyle(color: Colors.white, fontSize: 25, height: 1.13, fontWeight: FontWeight.w800, letterSpacing: -.5)),
+        const SizedBox(height: 9),
+        Text('SWAP rapproche les besoins et les offres, en direct ou en chaîne circulaire.', style: TextStyle(color: Colors.white.withValues(alpha: .78), fontSize: 13, height: 1.4)),
+      ]),
+    ),
+    const SizedBox(height: 19),
+    Text('Suggestions de correspondances', style: Theme.of(context).textTheme.titleLarge?.copyWith(fontSize: 18, fontWeight: FontWeight.w800)),
+    const SizedBox(height: 10),
     const Card(child: ListTile(leading: Icon(Icons.auto_awesome, color: Color(0xFF145A43)), title: Text('Suggestions de correspondances'), subtitle: Text('Exemple simulé · classement heuristique'))),
     Card(child: Padding(padding: const EdgeInsets.all(16), child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
       const Row(children: [Icon(Icons.swap_horiz, color: Color(0xFF145A43)), SizedBox(width: 8), Text('Échange direct', style: TextStyle(fontWeight: FontWeight.w700))]),
@@ -97,7 +132,7 @@ class _TrocDemoScreenState extends State<TrocDemoScreen> {
       const LinearProgressIndicator(value: .91, minHeight: 7),
       const SizedBox(height: 6),
       const Text('Compatibilité indicative : 91/100'),
-      Align(alignment: Alignment.centerRight, child: TextButton(onPressed: () => _showInfo('Échange direct', 'Deux personnes se mettent d’accord sur les biens à échanger. Chacune confirme avant toute remise.'), child: const Text('Voir le parcours'))),
+      Align(alignment: Alignment.centerRight, child: TextButton(onPressed: () => _showSwapJourney(circular: false), child: const Text('Voir le parcours complet'))),
     ]))),
     Card(child: Padding(padding: const EdgeInsets.all(16), child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
       const Row(children: [Icon(Icons.hub_outlined, color: Color(0xFF145A43)), SizedBox(width: 8), Text('Chaîne circulaire · 4 personnes', style: TextStyle(fontWeight: FontWeight.w700))]),
@@ -108,7 +143,13 @@ class _TrocDemoScreenState extends State<TrocDemoScreen> {
       const _SwapPerson(name: 'Nora', item: 'Tablette', color: Color(0xFF53615A)),
       const SizedBox(height: 8),
       const Text('Chaque participant reçoit le bien qu’il recherche. Maximum : 4 participants, initiateur compris.'),
-      Align(alignment: Alignment.centerRight, child: TextButton(onPressed: () => _showInfo('Chaîne circulaire', 'La proposition ne devient effective que lorsque les quatre participants ont donné leur accord.'), child: const Text('Comprendre la chaîne'))),
+      Align(alignment: Alignment.centerRight, child: TextButton(onPressed: () => _showSwapJourney(circular: true, participantCount: 4), child: const Text('Parcourir les étapes'))),
+    ]))),
+    Card(child: Padding(padding: const EdgeInsets.all(16), child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      const Row(children: [Icon(Icons.hub_outlined, color: Color(0xFF145A43)), SizedBox(width: 8), Text('Chaîne circulaire · 3 personnes', style: TextStyle(fontWeight: FontWeight.w700))]),
+      const SizedBox(height: 8),
+      const Text('Une boucle à trois membres : chacun remet un bien et reçoit celui qu’il recherche.'),
+      Align(alignment: Alignment.centerRight, child: TextButton(onPressed: () => _showSwapJourney(circular: true, participantCount: 3), child: const Text('Parcourir les étapes'))),
     ]))),
     const Card(child: ListTile(leading: Icon(Icons.volunteer_activism_outlined), title: Text('Don gratuit'), subtitle: Text('Une annonce peut aussi être proposée gratuitement, sans contrepartie.'))),
     const _DemoNote(text: 'Les personnes, annonces et scores affichés ici sont entièrement fictifs.'),
@@ -133,6 +174,60 @@ class _TrocDemoScreenState extends State<TrocDemoScreen> {
     const SizedBox(height: 8),
     const _DemoNote(text: 'Les prêts sont distincts des échanges de troc. Le prêt contre service reste une possibilité.'),
   ]);
+
+  Future<void> _showSwapJourney({required bool circular, int participantCount = 4}) async {
+    final steps = circular
+        ? [
+            ('Proposition collective', 'SWAP assemble une chaîne de $participantCount personnes. Chaque annonce, le bien attendu et le destinataire sont présentés avant toute décision.', Icons.hub_outlined),
+            ('Accord individuel', 'Les $participantCount membres examinent la proposition et donnent leur propre accord. Un seul refus ou une modification empêche la validation collective.', Icons.how_to_reg_outlined),
+            ('Préparation coordonnée', 'Chaque participant confirme que les biens sont prêts. Aucun bien ne doit être remis avant ces confirmations.', Icons.groups_outlined),
+            ('Remises et confirmation', 'Les remises suivent les destinataires affichés. Chaque réception est confirmée, puis chaque membre confirme la réalisation globale.', Icons.task_alt_outlined),
+          ]
+        : [
+            ('Votre proposition', 'Vous comparez votre annonce avec celle de l’autre membre. Les biens, leur état et les conditions sont précisés.', Icons.compare_arrows_rounded),
+            ('Accord des deux membres', 'Chacun accepte explicitement les mêmes conditions. Une modification impose un nouvel accord.', Icons.how_to_reg_outlined),
+            ('Préparation du rendez-vous', 'Les deux membres confirment leur disponibilité et la préparation des biens avant la remise.', Icons.event_available_outlined),
+            ('Remise et confirmation', 'Chacun confirme la réception du bien attendu, puis la réalisation de l’échange.', Icons.task_alt_outlined),
+          ];
+    var step = 0;
+    await showDialog<void>(
+      context: context,
+      builder: (dialogContext) => StatefulBuilder(
+        builder: (context, setDialogState) => Dialog(
+          backgroundColor: const Color(0xFFF7F5EF),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(23)),
+          child: Padding(padding: const EdgeInsets.all(22), child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+              Text(circular ? 'SWAP CIRCULAIRE' : 'SWAP DIRECT', style: const TextStyle(color: Color(0xFF174B3A), fontSize: 10, letterSpacing: 1.2, fontWeight: FontWeight.w800)),
+              IconButton(onPressed: () => Navigator.pop(dialogContext), icon: const Icon(Icons.close_rounded)),
+            ]),
+            Text(circular ? '$participantCount participants' : '2 participants', style: const TextStyle(color: Color(0xFF182820), fontSize: 21, fontWeight: FontWeight.w800)),
+            const SizedBox(height: 16),
+            Row(children: List.generate(4, (index) => Expanded(child: Container(height: 4, margin: EdgeInsets.only(right: index == 3 ? 0 : 5), decoration: BoxDecoration(color: index <= step ? const Color(0xFF174B3A) : const Color(0xFFE1E4DC), borderRadius: BorderRadius.circular(4)))))),
+            const SizedBox(height: 22),
+            Container(width: 58, height: 58, decoration: BoxDecoration(color: const Color(0xFFE6EEE7), borderRadius: BorderRadius.circular(18)), child: Icon(steps[step].$3, color: const Color(0xFF174B3A), size: 29)),
+            const SizedBox(height: 16),
+            Text('ÉTAPE ' + (step + 1).toString() + ' / 4', style: const TextStyle(color: Color(0xFFC66A50), fontSize: 10, letterSpacing: 1, fontWeight: FontWeight.w800)),
+            const SizedBox(height: 6),
+            Text(steps[step].$1, style: const TextStyle(color: Color(0xFF182820), fontSize: 19, fontWeight: FontWeight.w800)),
+            const SizedBox(height: 9),
+            Text(steps[step].$2, style: const TextStyle(color: Color(0xFF68756D), fontSize: 13, height: 1.5)),
+            const SizedBox(height: 17),
+            Container(padding: const EdgeInsets.all(12), decoration: BoxDecoration(color: const Color(0xFFECEFE8), borderRadius: BorderRadius.circular(12)), child: const Text('Démonstration hors ligne : aucun bien n’est réservé et aucune opération réelle n’est déclenchée.', style: TextStyle(color: Color(0xFF174B3A), fontSize: 11, height: 1.4))),
+            const SizedBox(height: 18),
+            Row(children: [
+              if (step > 0) Expanded(child: OutlinedButton(onPressed: () => setDialogState(() => step--), child: const Text('Retour'))),
+              if (step > 0) const SizedBox(width: 9),
+              Expanded(flex: 2, child: FilledButton(onPressed: () {
+                if (step < 3) { setDialogState(() => step++); }
+                else { Navigator.pop(dialogContext); _showInfo('Parcours terminé', 'Vous avez parcouru les quatre étapes du SWAP. Dans la version connectée, chaque accord et chaque confirmation seront enregistrés individuellement.'); }
+              }, child: Text(step == 3 ? 'Terminer' : 'Continuer'))),
+            ]),
+          ])),
+        ),
+      ),
+    );
+  }
 
   void _showInfo(String title, String message) {
     showDialog<void>(context: context, builder: (context) => AlertDialog(
