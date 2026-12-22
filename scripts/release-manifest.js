@@ -5,14 +5,13 @@ import { fileURLToPath } from 'node:url';
 
 const DEFAULT_MANIFEST = 'RELEASE_MANIFEST.json';
 const EXCLUDED = new Set([
-  '.git',
-  'node_modules',
-  '.DS_Store',
-  '.dart_tool',
-  '.flutter-plugins',
-  '.flutter-plugins-dependencies',
-  'build',
+  '.git', 'node_modules', '.DS_Store', '.dart_tool',
+  '.flutter-plugins', '.flutter-plugins-dependencies', 'build',
+  '.gradle', '.idea', '.metadata', 'local.properties',
+  'gradlew', 'gradlew.bat', 'gradle-wrapper.jar',
+  'GeneratedPluginRegistrant.java',
 ]);
+const EXCLUDED_PATHS = new Set(['mobile/.gitignore', 'mobile/pubspec.lock']);
 
 async function walk(root, current = root) {
   const entries = await readdir(current, { withFileTypes: true });
