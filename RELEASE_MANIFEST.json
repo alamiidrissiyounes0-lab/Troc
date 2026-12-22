@@ -1274,8 +1274,8 @@
     },
     {
       "path": "tests/postgres-login-rate-limiter.test.mjs",
-      "size": 1710,
-      "sha256": "a5e02ddd5fb26da2b947abb90560efb568f5e663cff66e6505371b0370e66afc"
+      "size": 1815,
+      "sha256": "a737ad504cb3b5f13725270d4fbb52ee5573e44ebadb95d08d3d999ea29cfcde"
     },
     {
       "path": "tests/postgres-notification-outbox.test.mjs",
@@ -1284,8 +1284,8 @@
     },
     {
       "path": "tests/postgres-polling-subscription.test.mjs",
-      "size": 2613,
-      "sha256": "585fbb311b7a344364840cb845dc26f5dc2cfb64666fe76de2a9b26cb5fb7ab9"
+      "size": 2695,
+      "sha256": "56bb9048a4bcc64f806b19ceeaa6e6b718d1bc281f8ede040a2fbe77f6867399"
     },
     {
       "path": "tests/postgres-preflight.test.mjs",
