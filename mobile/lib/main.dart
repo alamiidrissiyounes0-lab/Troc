@@ -70,12 +70,13 @@ class TrocApp extends StatelessWidget {
         bodyMedium: TextStyle(color: Color(0xFF53615A), height: 1.35),
       ),
     ),
-    home: const ApiSetupScreen(),
+    home: const ApiSetupScreen(requireConfiguredApi: bool.fromEnvironment('dart.vm.product')),
   );
 }
 
 class ApiSetupScreen extends StatefulWidget {
-  const ApiSetupScreen({super.key});
+  const ApiSetupScreen({super.key, this.requireConfiguredApi = false});
+  final bool requireConfiguredApi;
   @override
   State<ApiSetupScreen> createState() => _ApiSetupScreenState();
 }
@@ -92,7 +93,7 @@ class _ApiSetupScreenState extends State<ApiSetupScreen> {
 
   Future<void> _login() async {
     final configuredUrl = _configuredApiUrl.trim();
-    final selectedUrl = configuredUrl.isNotEmpty ? configuredUrl : _url.text.trim();
+    final selectedUrl = configuredUrl.isNotEmpty ? configuredUrl : (widget.requireConfiguredApi ? '' : _url.text.trim());
     final uri = Uri.tryParse(selectedUrl);
     if (uri == null || uri.scheme != 'https' || uri.host.isEmpty) {
       setState(() => _error = 'Indiquez l’adresse HTTPS de l’API TROC.'); return;
@@ -130,7 +131,23 @@ class _ApiSetupScreenState extends State<ApiSetupScreen> {
   @override
   void dispose() { _url.dispose(); _email.dispose(); _password.dispose(); _confirmPassword.dispose(); super.dispose(); }
   @override
-  Widget build(BuildContext context) => Scaffold(
+  Widget build(BuildContext context) {
+    if (widget.requireConfiguredApi && _configuredApiUrl.trim().isEmpty) {
+      return Scaffold(
+        body: SafeArea(child: Center(child: Padding(padding: const EdgeInsets.all(28), child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: 440), child: Column(mainAxisSize: MainAxisSize.min, children: [
+          const Icon(Icons.swap_horiz_rounded, size: 64),
+          const SizedBox(height: 12),
+          Text('TROC', style: Theme.of(context).textTheme.headlineMedium),
+          const SizedBox(height: 20),
+          const Icon(Icons.settings_suggest_outlined, size: 36),
+          const SizedBox(height: 12),
+          Text('Configuration du serveur indisponible', textAlign: TextAlign.center, style: Theme.of(context).textTheme.titleLarge),
+          const SizedBox(height: 8),
+          const Text('Cette version ne peut pas se connecter : l’adresse officielle du serveur TROC n’a pas été intégrée. Veuillez installer une version correctement configurée.', textAlign: TextAlign.center),
+        ])))),
+      );
+    }
+    return Scaffold(
     body: SafeArea(child: Center(child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: 440), child: ListView(padding: const EdgeInsets.all(24), shrinkWrap: true, children: [
       const Icon(Icons.swap_horiz_rounded, size: 64), const SizedBox(height: 12),
       Text('TROC', textAlign: TextAlign.center, style: Theme.of(context).textTheme.headlineLarge),
@@ -148,6 +165,7 @@ class _ApiSetupScreenState extends State<ApiSetupScreen> {
       const SizedBox(height: 8), const Text('Le serveur TROC doit être déployé pour permettre la connexion et la création de comptes.', textAlign: TextAlign.center),
     ])))),
   );
+  }
 }
 
 class HomeScreen extends StatefulWidget {
