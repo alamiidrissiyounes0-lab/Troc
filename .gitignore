@@ -6,6 +6,9 @@ pnpm-debug.log*
 coverage/
 dist/
 build/
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
 
 # Local configuration and credentials
 .env
