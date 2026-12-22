@@ -31,3 +31,7 @@ Issue a scoped credential on the intended branch with only `storage:read` and `s
 3. Run upload, read, delete, invalid-signature, and unauthorized-owner tests.
 4. Only after staging passes, provision a separate private production bucket and credential.
 5. Deploy the API with `PHOTO_STORAGE_DRIVER=neon-s3`; do not expose storage credentials to Android clients.
+
+## Operational rule
+
+If Neon Object Storage returns an error, treat it as an infrastructure failure: do not silently fall back to local disk, do not make the object public, and alert the operator. Keep the database photo record and object lifecycle reconciled through the existing application workflow.
