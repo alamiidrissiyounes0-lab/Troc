@@ -110,6 +110,12 @@ class _TrocDemoScreenState extends State<TrocDemoScreen> {
       const Text('Chaque participant reçoit le bien qu’il recherche. Maximum : 4 participants, initiateur compris.'),
       Align(alignment: Alignment.centerRight, child: TextButton(onPressed: () => _showSwapJourney(circular: true), child: const Text('Parcourir les 4 étapes'))),
     ]))),
+    Card(child: Padding(padding: const EdgeInsets.all(16), child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      const Row(children: [Icon(Icons.hub_outlined, color: Color(0xFF145A43)), SizedBox(width: 8), Text('Chaîne circulaire · 3 personnes', style: TextStyle(fontWeight: FontWeight.w700))]),
+      const SizedBox(height: 8),
+      const Text('Une boucle à trois membres : chacun remet un bien et reçoit celui qu’il recherche.'),
+      Align(alignment: Alignment.centerRight, child: TextButton(onPressed: () => _showSwapJourney(circular: true, participantCount: 3), child: const Text('Parcourir les 4 étapes'))),
+    ]))),
     const Card(child: ListTile(leading: Icon(Icons.volunteer_activism_outlined), title: Text('Don gratuit'), subtitle: Text('Une annonce peut aussi être proposée gratuitement, sans contrepartie.'))),
     const _DemoNote(text: 'Les personnes, annonces et scores affichés ici sont entièrement fictifs.'),
   ]);
@@ -134,11 +140,11 @@ class _TrocDemoScreenState extends State<TrocDemoScreen> {
     const _DemoNote(text: 'Les prêts sont distincts des échanges de troc. Le prêt contre service reste une possibilité.'),
   ]);
 
-  Future<void> _showSwapJourney({required bool circular}) async {
+  Future<void> _showSwapJourney({required bool circular, int participantCount = 4}) async {
     final steps = circular
-        ? const [
-            ('1. Proposition collective', 'SWAP assemble une chaîne de quatre personnes. Chaque annonce, le bien attendu et le destinataire sont présentés avant toute décision.', Icons.hub_outlined),
-            ('2. Accord individuel', 'Les quatre membres examinent la proposition et donnent leur propre accord. Un seul refus ou une modification empêche la validation collective.', Icons.how_to_reg_outlined),
+        ? [
+            ('1. Proposition collective', 'SWAP assemble une chaîne de $participantCount personnes. Chaque annonce, le bien attendu et le destinataire sont présentés avant toute décision.', Icons.hub_outlined),
+            ('2. Accord individuel', 'Les $participantCount membres examinent la proposition et donnent leur propre accord. Un seul refus ou une modification empêche la validation collective.', Icons.how_to_reg_outlined),
             ('3. Préparation coordonnée', 'Chaque participant confirme que les biens sont prêts et que le groupe est réuni. Aucun bien ne doit être remis avant ces confirmations.', Icons.groups_outlined),
             ('4. Remises et confirmation finale', 'Les remises suivent les destinataires affichés. Chaque réception est confirmée, puis chaque membre confirme la réalisation globale.', Icons.task_alt_outlined),
           ]
@@ -153,7 +159,7 @@ class _TrocDemoScreenState extends State<TrocDemoScreen> {
       context: context,
       builder: (dialogContext) => StatefulBuilder(
         builder: (context, setDialogState) => AlertDialog(
-          title: Text(circular ? 'SWAP circulaire · 4 membres' : 'SWAP direct · 2 membres'),
+          title: Text(circular ? 'SWAP circulaire · $participantCount membres' : 'SWAP direct · 2 membres'),
           content: SizedBox(
             width: 440,
             child: Column(
