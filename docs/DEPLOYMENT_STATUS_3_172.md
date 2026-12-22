@@ -46,3 +46,7 @@ Aucun compte personnel, nom de société, mot de passe, jeton ou URL de connexio
 - Correction du manifeste enregistrée ensuite dans le commit `4fbe7cd` ; son empreinte et sa taille ont été recalculées et comparées à celles du fichier. Le workflow n'a pas encore été relancé sur ce commit : le succès CI global reste donc à confirmer.
 - Sur la branche de test, les 33 fichiers de migration du dépôt ont été comparés un à un aux empreintes du registre PostgreSQL : 33/33 conformes. Schéma observé : 34 tables, 99 index, 64 clés étrangères et 245 contraintes CHECK. Le rôle `troc_runtime` s'est connecté et a lu la table applicative `users`.
 - Les tables métier de test restent vides ; la base de production reste sans table TROC et n'a reçu aucune migration.
+
+## Mise à jour du registre des migrations — 22 décembre 2026
+
+Le dépôt contient désormais 35 migrations (001 à 035). Le contrôle Neon de test documenté plus haut portait sur les migrations 001 à 033 ; il ne prouve pas que les migrations 034 et 035 ont été appliquées à cette base. Le préflight pilote exige maintenant 35 migrations enregistrées et doit donc rester bloquant tant que l'état réel de la base n'a pas été vérifié et mis à niveau dans un environnement autorisé. Aucune migration de production n'est lancée par cette correction.
