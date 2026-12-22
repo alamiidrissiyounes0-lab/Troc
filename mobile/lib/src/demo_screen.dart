@@ -21,6 +21,7 @@ class _TrocDemoScreenState extends State<TrocDemoScreen> {
     ('Vélo urbain', 'Sport & mobilité', 'Casablanca', 'Cherche un ordinateur', Icons.directions_bike, Color(0xFFE7EBDD), Color(0xFF536D55), 'https://images.unsplash.com/photo-1601840713997-8e58ae8ceca3?auto=format&fit=crop&w=480&q=82'),
     ('Machine à café', 'Maison', 'Rabat', 'Cherche un meuble compact', Icons.coffee, Color(0xFFF2E2D2), Color(0xFF9B6046), 'https://images.unsplash.com/photo-1772442363880-17ad476bdfee?auto=format&fit=crop&w=480&q=82'),
     ('Cours de guitare', 'Services', 'Casablanca', 'Cherche aide photo', Icons.music_note, Color(0xFFE4E8ED), Color(0xFF536579), 'https://images.unsplash.com/photo-1659384014880-18af9a1aaaeb?auto=format&fit=crop&w=480&q=82'),
+    ('Caftan marocain brodé', 'Mode & tradition', 'Fès', 'Cherche un prêt ou un échange', Icons.checkroom, Color(0xFFF0E5E2), Color(0xFF8B4D45), 'https://images.pexels.com/photos/33846700/pexels-photo-33846700.jpeg?cs=srgb&dl=pexels-abdelilah-hibat-allah-1652683667-33846700.jpg&fm=jpg'),
   ];
 
   @override
@@ -177,7 +178,7 @@ class _TrocDemoScreenState extends State<TrocDemoScreen> {
     const SizedBox(height: 6),
     const Text('Les annonces présentées sont des exemples de démonstration.', style: TextStyle(color: _muted, fontSize: 10, height: 1.4)),
     const SizedBox(height: 4),
-    const Text('Photographies d’illustration : Unsplash.', style: TextStyle(color: _muted, fontSize: 9, height: 1.35)),
+    const Text('Photographies : Unsplash et Pexels (illustrations de démonstration).', style: TextStyle(color: _muted, fontSize: 9, height: 1.35)),
   ]);
 
   Widget _swap() => _page([
