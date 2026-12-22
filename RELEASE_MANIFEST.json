@@ -784,8 +784,8 @@
     },
     {
       "path": "src/services/neon-object-photo-storage.js",
-      "size": 4321,
-      "sha256": "fca6abc752b0d11b77d8afd744fbdfde9c63494f11b66317bfe3095d8d3b56af"
+      "size": 4458,
+      "sha256": "e7449d768f9eef0ed37fa1698c7ac02065e3fd3079fd419d58432563e681b57e"
     },
     {
       "path": "src/services/notification-delivery-worker.js",
