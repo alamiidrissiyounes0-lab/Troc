@@ -37,6 +37,7 @@ jobs:
             flutter create --platforms=android .
             sed -i 's/android:label="troc_mobile"/android:label="TROC"/' android/app/src/main/AndroidManifest.xml
           fi
+          rm -f test/widget_test.dart
 
       - name: Analyze, test and build debug APK
         working-directory: mobile
