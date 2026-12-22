@@ -63,7 +63,7 @@ export function createAuthService({ repository, clock = () => Date.now(), loginL
       }
       const passwordHash = await hashPassword(newPassword);
       const changed = await repository.updatePasswordAndRevokeSessions(userId, passwordHash, user.passwordHash, new Date(clock()));
-      if (!changed) { passwordChangeLimiter.recordFailure(attempt.key); passwordChangeAccountLimiter.recordFailure(accountAttempt.key); return { ok:false, code:'PASSWORD_CHANGE_CONFLICT' }; }
+      if (!changed) { await passwordChangeLimiter.recordFailure(attempt.key); await passwordChangeAccountLimiter.recordFailure(accountAttempt.key); return { ok:false, code:'PASSWORD_CHANGE_CONFLICT' }; }
       await passwordChangeLimiter.reset(attempt.key);
       await passwordChangeAccountLimiter.reset(accountAttempt.key);
       return { ok:true };
