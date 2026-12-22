@@ -604,8 +604,8 @@
     },
     {
       "path": "src/repositories/postgres-exchange-workflow.js",
-      "size": 41107,
-      "sha256": "63c20fe6a745dbc11cba5ea5102ad45a3fc043cd5cf0f25cae7cf822967ffaec"
+      "size": 40549,
+      "sha256": "b952de08fbaf72447c6685311a533996fa64f176249a2eb2663d1cd59799c979"
     },
     {
       "path": "src/repositories/postgres-free-loan-workflow.js",
@@ -824,8 +824,8 @@
     },
     {
       "path": "tests/http-circular-exchange-journey.test.mjs",
-      "size": 6921,
-      "sha256": "53fa9a7ab880511ac1b69a7377b030ca12ef8aa243acd52d9ec5a10a219a7e69"
+      "size": 7455,
+      "sha256": "d71e56f6b10c0e236584c80ac228a2d89202efc472fa3ddc34e3d7e02a2d3143"
     },
     {
       "path": "tests/http-exchange-journey.test.mjs",
