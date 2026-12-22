@@ -121,9 +121,11 @@ class TrocApiClient {
     return value is List ? value : <dynamic>[];
   }
 
-  Future<Map<String, dynamic>> updateListing(String id, {required String listingType, String listingMode = 'EXCHANGE', String? loanServiceDescription, required String title, required String description, required String category, required String city, num? estimatedValue}) async {
+  Future<Map<String, dynamic>> updateListing(String id, {required String listingType, String listingMode = 'EXCHANGE', String? loanServiceDescription, String? wantedTitle, String? wantedDescription, required String title, required String description, required String category, required String city, num? estimatedValue}) async {
     final result = await _request('PUT', '/api/v1/listings/${Uri.encodeComponent(id)}', authenticated: true, body: {
       'listingType': listingType, 'listingMode': listingMode, 'title': title, 'description': description,
+      if (wantedTitle != null && wantedTitle.trim().isNotEmpty) 'wantedTitle': wantedTitle.trim(),
+      if (wantedDescription != null && wantedDescription.trim().isNotEmpty) 'wantedDescription': wantedDescription.trim(),
       if (loanServiceDescription != null && loanServiceDescription.trim().isNotEmpty) 'loanServiceDescription': loanServiceDescription.trim(),
       'category': category, 'city': city, if (estimatedValue != null) 'estimatedValue': estimatedValue,
     });
@@ -196,13 +198,15 @@ class TrocApiClient {
     }
   }
 
-  Future<Map<String, dynamic>> createListing({required String listingType, String listingMode = 'EXCHANGE', String? loanServiceDescription, required String title, required String description, required String category, required String city, num? estimatedValue}) async {
+  Future<Map<String, dynamic>> createListing({required String listingType, String listingMode = 'EXCHANGE', String? loanServiceDescription, String? wantedTitle, String? wantedDescription, required String title, required String description, required String category, required String city, num? estimatedValue}) async {
     final result = await _request('POST', '/api/v1/listings', authenticated: true, body: {
       'listingType': listingType,
       'listingMode': listingMode,
       if (loanServiceDescription != null && loanServiceDescription.trim().isNotEmpty) 'loanServiceDescription': loanServiceDescription.trim(),
       'title': title,
       'description': description,
+      if (wantedTitle != null && wantedTitle.trim().isNotEmpty) 'wantedTitle': wantedTitle.trim(),
+      if (wantedDescription != null && wantedDescription.trim().isNotEmpty) 'wantedDescription': wantedDescription.trim(),
       'category': category,
       'city': city,
       if (estimatedValue != null) 'estimatedValue': estimatedValue,
