@@ -49,15 +49,15 @@ test('Fetch adapter keeps SSE responses open and cleans up on client cancellatio
     res.on('close', () => { responseClosed = true; });
     req.on('aborted', () => { requestAborted = true; });
     res.writeHead(200, { 'content-type': 'text/event-stream; charset=utf-8' });
-    res.write(': connected\\n\\n');
+    res.write(': connected\n\n');
   });
 
   const response = await fetchHandler(new Request('https://troc.example/api/v1/events'));
   assert.equal(response.status, 200);
-  assert.match(response.headers.get('content-type'), /text\\/event-stream/);
+  assert.equal(response.headers.get('content-type').includes('text/event-stream'), true);
   const reader = response.body.getReader();
   const first = await reader.read();
-  assert.equal(new TextDecoder().decode(first.value), ': connected\\n\\n');
+  assert.equal(new TextDecoder().decode(first.value), ': connected\n\n');
   await reader.cancel();
   assert.equal(responseClosed, true);
   assert.equal(requestAborted, true);
