@@ -19,9 +19,6 @@ jobs:
     name: Tests, syntax and release integrity
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    env:
-      TROC_TEST_DATABASE_URL: ${{ secrets.TROC_TEST_DATABASE_URL }}
-      PGSSL: 'true'
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -40,9 +37,17 @@ jobs:
       - name: Run automated tests
         run: npm test
 
-      - name: Warn when live PostgreSQL tests are not configured
-        if: ${{ env.TROC_TEST_DATABASE_URL == '' }}
-        run: echo "::warning::TROC_TEST_DATABASE_URL is not configured; PostgreSQL live integration tests were skipped."
+      - name: Run live PostgreSQL integration tests when configured
+        env:
+          TROC_TEST_DATABASE_URL: ${{ secrets.TROC_TEST_DATABASE_URL }}
+          TROC_RUNTIME_TEST_DATABASE_URL: ${{ secrets.TROC_RUNTIME_TEST_DATABASE_URL }}
+          PGSSL: 'true'
+        run: |
+          if [ -n "$TROC_TEST_DATABASE_URL" ] && [ -n "$TROC_RUNTIME_TEST_DATABASE_URL" ]; then
+            npm run test:postgres
+          else
+            echo "::warning::Both TROC_TEST_DATABASE_URL and TROC_RUNTIME_TEST_DATABASE_URL are required; PostgreSQL live integration tests were skipped."
+          fi
 
       - name: Verify release manifest
         run: npm run release:verify

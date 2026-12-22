@@ -14,8 +14,8 @@
     },
     {
       "path": ".github/workflows/ci.yml",
-      "size": 2035,
-      "sha256": "2a1fb26d2d45125d91c6ac550ebe20b7a3330ea78ac63851edb06bd8dae7cacf"
+      "size": 2293,
+      "sha256": "d36f717ec0fbed27c5beb6fb220a7a8d3b39e00aec67095a581aa766a5c46217"
     },
     {
       "path": ".github/workflows/import-troc.yml",
@@ -369,8 +369,8 @@
     },
     {
       "path": "mobile/analysis_options.yaml",
-      "size": 172,
-      "sha256": "25009f67203e161710d604c55b4ca216de4208146defc2e4ec192c8db13ad3d8"
+      "size": 119,
+      "sha256": "160e3a51a05d2670a371de8b6a35b6eed716ac1ff6a27ff7c602ec9cda98d114"
     },
     {
       "path": "mobile/android/.gitignore",
