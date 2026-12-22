@@ -46,6 +46,22 @@ jobs:
           flutter test
           flutter build apk --debug
 
+      - name: Stage generated Android files and refresh manifest
+        run: |
+          git add mobile/android
+          node scripts/release-manifest.js --write
+          git add RELEASE_MANIFEST.json
+
+      - name: Run API and release checks
+        run: |
+          npm install --package-lock=false --no-audit --no-fund
+          npm run check
+          npm test
+          npm run release:verify
+
+      - name: Build API container
+        run: docker build --tag troc-api:android-validation .
+
       - name: Upload debug APK
         uses: actions/upload-artifact@v4
         with:
@@ -56,10 +72,7 @@ jobs:
 
       - name: Commit generated Android project and manifest
         run: |
-          git add mobile/android
           if ! git diff --cached --quiet; then
-            node scripts/release-manifest.js --write
-            git add RELEASE_MANIFEST.json
             git config user.name 'github-actions[bot]'
             git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
             git commit -m 'build(android): add generated native Android project'
