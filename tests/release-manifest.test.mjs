@@ -50,3 +50,29 @@ test('rejects an invalid manifest format', async (t) => {
   const root = await fixture(t);
   await assert.rejects(() => verifyManifest(root, { format: 2, files: [] }), /INVALID_RELEASE_MANIFEST/);
 });
+
+test('excludes generated Flutter and Android workspace artifacts', async (t) => {
+  const root = await fixture(t);
+  await mkdir(join(root, 'mobile', '.dart_tool', 'flutter_build'), { recursive: true });
+  await mkdir(join(root, 'mobile', 'build', 'outputs'), { recursive: true });
+  await writeFile(join(root, 'mobile', '.dart_tool', 'flutter_build', 'cache.bin'), 'generated cache');
+  await writeFile(join(root, 'mobile', 'build', 'outputs', 'app.apk'), 'generated apk');
+  await writeFile(join(root, 'mobile', '.flutter-plugins-dependencies'), '{}');
+  await mkdir(join(root, 'mobile', '.idea', 'libraries'), { recursive: true });
+  await mkdir(join(root, 'mobile', 'android', '.gradle', 'cache'), { recursive: true });
+  await mkdir(join(root, 'mobile', 'android', 'app', 'src', 'main', 'java', 'io', 'flutter', 'plugins'), { recursive: true });
+  await writeFile(join(root, 'mobile', '.idea', 'libraries', 'Dart_SDK.xml'), 'generated IDE config');
+  await writeFile(join(root, 'mobile', 'android', '.gradle', 'cache', 'state.bin'), 'generated Gradle cache');
+  await writeFile(join(root, 'mobile', '.metadata'), 'generated Flutter metadata');
+  await writeFile(join(root, 'mobile', '.gitignore'), 'generated Flutter ignore');
+  await writeFile(join(root, 'mobile', 'pubspec.lock'), 'generated dependency lock');
+  await writeFile(join(root, 'mobile', 'troc_mobile.iml'), 'generated IDE project');
+  await writeFile(join(root, 'mobile', 'android', 'troc_mobile_android.iml'), 'generated IDE project');
+  await writeFile(join(root, 'mobile', 'android', 'local.properties'), 'sdk.dir=/temporary');
+  await writeFile(join(root, 'mobile', 'android', 'gradlew'), 'generated wrapper');
+  await writeFile(join(root, 'mobile', 'android', 'gradlew.bat'), 'generated wrapper');
+  await writeFile(join(root, 'mobile', 'android', 'gradle-wrapper.jar'), 'generated wrapper');
+  await writeFile(join(root, 'mobile', 'android', 'app', 'src', 'main', 'java', 'io', 'flutter', 'plugins', 'GeneratedPluginRegistrant.java'), 'generated plugin registrant');
+  const manifest = await createManifest(root);
+  assert.deepEqual(manifest.files.map((x) => x.path), ['docs/state.md', 'README.md']);
+});
