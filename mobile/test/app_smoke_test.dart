@@ -31,6 +31,7 @@ void main() {
     expect(find.textContaining('Maximum : 4 participants, initiateur compris.'), findsOneWidget);
     await tester.tap(find.byIcon(Icons.handshake_outlined));
     await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(find.text('Frais de l’opération'), 300, scrollable: find.byType(Scrollable).first);
     expect(find.text('Frais de l’opération'), findsOneWidget);
     expect(find.textContaining('Une chaîne n’est validée qu’après le consentement de tous.'), findsOneWidget);
   });
