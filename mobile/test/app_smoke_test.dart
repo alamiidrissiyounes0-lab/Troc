@@ -41,13 +41,13 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('SWAP CIRCULAIRE'), findsOneWidget);
     expect(find.text('4 participants'), findsOneWidget);
-    await tester.tap(find.text('Suivant'));
+    await tester.tap(find.text('Continuer'));
     await tester.pumpAndSettle();
     expect(find.text('Accord individuel'), findsOneWidget);
-    await tester.tap(find.text('Suivant'));
+    await tester.tap(find.text('Continuer'));
     await tester.pumpAndSettle();
     expect(find.text('Préparation coordonnée'), findsOneWidget);
-    await tester.tap(find.text('Suivant'));
+    await tester.tap(find.text('Continuer'));
     await tester.pumpAndSettle();
     expect(find.text('Remises et confirmation'), findsOneWidget);
     await tester.tap(find.byIcon(Icons.close_rounded));
