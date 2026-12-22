@@ -34,12 +34,10 @@ void main() {
     );
     expect(find.text('Chaîne circulaire · 4 personnes'), findsOneWidget);
     expect(find.textContaining('Maximum : 4 participants, initiateur compris.'), findsOneWidget);
-    await tester.scrollUntilVisible(
-      find.text('Parcourir les étapes').first,
-      180,
-      scrollable: find.byType(Scrollable).first,
-    );
-    await tester.tap(find.text('Parcourir les étapes').first);
+    final circularJourneyButton = find.text('Parcourir les étapes').first;
+    await tester.ensureVisible(circularJourneyButton);
+    await tester.pumpAndSettle();
+    await tester.tap(circularJourneyButton);
     await tester.pumpAndSettle();
     expect(find.text('SWAP CIRCULAIRE'), findsOneWidget);
     expect(find.text('4 participants'), findsOneWidget);
