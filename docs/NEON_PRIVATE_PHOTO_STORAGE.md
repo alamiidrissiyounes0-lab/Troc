@@ -7,11 +7,14 @@ TROC can use Neon Object Storage through its S3-compatible HTTPS endpoint. The b
 Set these environment variables on the API host (never in the Android app or Git repository):
 
 - `PHOTO_STORAGE_DRIVER=neon-s3`
-- `NEON_STORAGE_ENDPOINT`: branch-specific S3 endpoint from Neon
-- `NEON_STORAGE_REGION`: region returned by Neon
-- `NEON_STORAGE_BUCKET`: private bucket name
-- `NEON_STORAGE_ACCESS_KEY_ID`: access key identifier from a scoped Neon storage credential
-- `NEON_STORAGE_SECRET_ACCESS_KEY`: secret returned with that credential
+Neon provides branch-specific AWS-standard variables; the adapter reads these first:
+
+- `AWS_ENDPOINT_URL_S3`: branch-specific S3 endpoint
+- `AWS_REGION`: region returned by Neon
+- `AWS_ACCESS_KEY_ID`: access key identifier
+- `AWS_SECRET_ACCESS_KEY`: secret access key
+
+The bucket defaults to `troc-photos` and can be overridden with `NEON_STORAGE_BUCKET` or `TROC_PHOTO_BUCKET`. The older explicit aliases remain supported: `NEON_STORAGE_ENDPOINT`, `NEON_STORAGE_REGION`, `NEON_STORAGE_ACCESS_KEY_ID`, and `NEON_STORAGE_SECRET_ACCESS_KEY`.
 
 Issue a scoped credential on the intended branch with only `storage:read` and `storage:write` scopes. Keep its secret in the hosting provider's secret manager. Do not use a test-branch credential in production.
 
