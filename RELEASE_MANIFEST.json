@@ -218,6 +218,11 @@
       "sha256": "26921d1338003b68a56ecc038546f1ed973c40f31313ffebf6ebba8fcc99d42b"
     },
     {
+      "path": "database/migrations/039_shared_auth_rate_limit.sql",
+      "size": 396,
+      "sha256": "e058afb52ef061acece229688f8c35d717ed5c9896ecb32d114acbee0d695267"
+    },
+    {
       "path": "database/operations/postgres-runtime-role.sql",
       "size": 5037,
       "sha256": "e2f724cce62f90f7ba67cccbec3030bcd15f1c2acadb2d4f531679eb9d05b08c"
@@ -329,8 +334,8 @@
     },
     {
       "path": "docs/NEON_FUNCTIONS.md",
-      "size": 2680,
-      "sha256": "fcfbdcb51a53372346458a260c16d155ad3deb7c0ecf8a7316347d1aeac8f237"
+      "size": 4290,
+      "sha256": "4dbc80450a10a3e5a617a61e60ae77bf5aa70ee2a2c546a92551c67df481520d"
     },
     {
       "path": "docs/NEON_PRIVATE_PHOTO_STORAGE.md",
@@ -524,8 +529,8 @@
     },
     {
       "path": "package.json",
-      "size": 11691,
-      "sha256": "7762458f24bc7e90b47158ba1a51e267cb19afd982e0cd735cd64353d2fe60fe"
+      "size": 12032,
+      "sha256": "18bb2bbd72f420c144f4a5c1c7feed8dae91996157b8be79cd235b70087dca4b"
     },
     {
       "path": "README.md",
@@ -623,6 +628,16 @@
       "sha256": "2f8419d0b404cc33c5f812e6497c55a11a72e44519dd4f42e7dd808f0853a637"
     },
     {
+      "path": "src/deployment/postgres-polling-subscription.js",
+      "size": 2997,
+      "sha256": "da42b40ed4328d809d570fcea0fa0a1f657a31e57e3d2a0a28deda31e63dd92b"
+    },
+    {
+      "path": "src/deployment/scheduled-tasks.js",
+      "size": 1561,
+      "sha256": "bd209d163dfbc7966ed4ce93865edb97115baa92b91f6a1c17d5cf496af8c93e"
+    },
+    {
       "path": "src/domain/donation-workflow.js",
       "size": 2384,
       "sha256": "616b4575702db33934b9a934e353b4e169a3c242476483abd3981c1008c8540a"
@@ -684,8 +699,8 @@
     },
     {
       "path": "src/neon-function.js",
-      "size": 3640,
-      "sha256": "fdba1616eab055eb0564bfd544ea63a1de26352917e45ed8b020f11f70a369f7"
+      "size": 5634,
+      "sha256": "95df27a1aff8909d6a4fec2fed1c76c18833107764194322b0d4953bd6335d9c"
     },
     {
       "path": "src/repositories/memory-donation-workflow.js",
@@ -784,8 +799,8 @@
     },
     {
       "path": "src/security/auth-service.js",
-      "size": 5731,
-      "sha256": "08a0b7bfc7aa1a9d203a631877631ea3afce462348713a013a0d8616ca79586e"
+      "size": 5797,
+      "sha256": "d8dc5913b54d0ba2caed9c095e76e2a6e4eac1dae0ed2469430e844c546ff9a0"
     },
     {
       "path": "src/security/credentials.js",
@@ -796,6 +811,11 @@
       "path": "src/security/login-rate-limiter.js",
       "size": 1690,
       "sha256": "591348fad6fa8ae714e9a26436e6e2778691fb85495a45ef56962439cd7be583"
+    },
+    {
+      "path": "src/security/postgres-login-rate-limiter.js",
+      "size": 2215,
+      "sha256": "c0330358c8c69fc5d31b680dfbe8151e971a368720863dfe7e315b823a34c5fd"
     },
     {
       "path": "src/server.js",
@@ -1253,9 +1273,19 @@
       "sha256": "bf75cf75813943474d6a34170a497fd5fba6b171daf6c67d6a8f34fe80f47392"
     },
     {
+      "path": "tests/postgres-login-rate-limiter.test.mjs",
+      "size": 1710,
+      "sha256": "af47ea40d97f92993513e0b6a12433c9a8f7c5187e027ef511c4104b821c1689"
+    },
+    {
       "path": "tests/postgres-notification-outbox.test.mjs",
       "size": 2733,
       "sha256": "cfd77bcbd2a1bc19e1ae0dda502881caeaa9bcda29df9d348389a0f1c7833a3d"
+    },
+    {
+      "path": "tests/postgres-polling-subscription.test.mjs",
+      "size": 2613,
+      "sha256": "c4acf56651ee0199b89d5704d88ab2acee89591adb91156da674c4a00362a181"
     },
     {
       "path": "tests/postgres-preflight.test.mjs",
@@ -1291,6 +1321,11 @@
       "path": "tests/release-version-contract.test.mjs",
       "size": 1224,
       "sha256": "4efb909ec0fe38f6a7bdbcbab160dac4009fb7647125dcf6c9c77b9a422a42e4"
+    },
+    {
+      "path": "tests/scheduled-tasks.test.mjs",
+      "size": 1463,
+      "sha256": "2583e0c2c0821b0bf69aa69ede828bf18e7c75b2fbc9e2066ec42aa41fa7d138"
     },
     {
       "path": "tests/schema-contract.test.mjs",
