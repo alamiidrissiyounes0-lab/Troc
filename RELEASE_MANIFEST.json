@@ -369,13 +369,13 @@
     },
     {
       "path": "mobile/lib/main.dart",
-      "size": 113437,
-      "sha256": "4c6ea908385f03e3160d2b5cdbe6c79383bc68b5028245e001236b2458b03162"
+      "size": 115610,
+      "sha256": "f2ef1a93b621682323282bda0d5fb4b16d8b3581fc8dcf6281c9885fe74277ed"
     },
     {
       "path": "mobile/lib/src/api_client.dart",
-      "size": 20519,
-      "sha256": "d2c4528b2be092b5981158e000f2fc9c3b2012b594499a79bf96a2e4e0def3c3"
+      "size": 20942,
+      "sha256": "b65c2d83e318ab01015d2a39e022c6a9e44c987f7c0a7242e96977df14d3141f"
     },
     {
       "path": "mobile/pubspec.yaml",
@@ -604,8 +604,8 @@
     },
     {
       "path": "src/repositories/postgres-exchange-workflow.js",
-      "size": 40549,
-      "sha256": "b952de08fbaf72447c6685311a533996fa64f176249a2eb2663d1cd59799c979"
+      "size": 40742,
+      "sha256": "b56fef88996dd39272e6f3a4e2c4dc65410ec70f6c6fba2db6b667762849588d"
     },
     {
       "path": "src/repositories/postgres-free-loan-workflow.js",
