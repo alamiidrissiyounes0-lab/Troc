@@ -1,27 +1,30 @@
-import { timingSafeEqual, createHash } from 'node:crypto';
+import { parseTriggerDelivery } from '@neon/functions/triggers';
 
 /**
- * Authenticated HTTP entrypoint for an external scheduler.
- * All work is claimed/committed in PostgreSQL; overlapping invocations are safe
- * because expiry uses row locks and notification delivery uses leased SKIP LOCKED claims.
+ * Runs durable maintenance only for an authenticated Neon Function Trigger.
+ * Neon strips client-supplied x-neon-* headers before forwarding a request;
+ * parseTriggerDelivery verifies the delivery header and matching invocation ID.
  */
-export function createScheduledTasksHandler({ repository, notificationWorker = null, cleanupRateLimits = async () => 0, secret }) {
+export function createScheduledTasksHandler({ repository, notificationWorker = null, cleanupRateLimits = async () => 0 }) {
   if (!repository || typeof repository.expireDueExchanges !== 'function') throw new Error('SCHEDULED_TASK_REPOSITORY_REQUIRED');
-  if (typeof secret !== 'string' || secret.length < 32) throw new Error('SCHEDULED_TASK_SECRET_REQUIRED');
 
-  const expected = createHash('sha256').update(secret).digest();
   return async function handleScheduledTasks(request) {
     if (request.method !== 'POST') return new Response(null, { status: 405, headers: { allow: 'POST' } });
-    const authorization = request.headers.get('authorization') ?? '';
-    const suppliedToken = authorization.startsWith('Bearer ') ? authorization.slice(7) : '';
-    const supplied = createHash('sha256').update(suppliedToken).digest();
-    if (!timingSafeEqual(expected, supplied) || !suppliedToken) return new Response(null, { status: 404 });
+    const parsed = await parseTriggerDelivery(request);
+    if (!parsed.ok) return new Response(parsed.error, { status: parsed.error === 'invalid_body' ? 400 : 401 });
+    if (parsed.invocation.type !== 'schedule') return new Response('schedule_trigger_required', { status: 400 });
 
     const [expiry, notifications, cleanedRateLimits] = await Promise.all([
       repository.expireDueExchanges({ limit: 100 }),
       notificationWorker ? notificationWorker.runOnce() : Promise.resolve({ claimed: 0, sent: 0, retried: 0, suppressed: 0 }),
       cleanupRateLimits()
     ]);
-    return Response.json({ status: 'ok', expiredExchanges: expiry.expiredCount ?? 0, notifications, cleanedRateLimits });
+    return Response.json({
+      status: 'ok',
+      invocationId: parsed.invocation.invocationId,
+      expiredExchanges: expiry.expiredCount ?? 0,
+      notifications,
+      cleanedRateLimits
+    });
   };
 }
