@@ -1,0 +1,67 @@
+name: TROC Android platform
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/android-platform.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: troc-android-main
+  cancel-in-progress: false
+
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Generate Android platform when missing
+        working-directory: mobile
+        run: |
+          if [ ! -d android ]; then
+            flutter create --platforms=android .
+            sed -i 's/android:label="troc_mobile"/android:label="TROC"/' android/app/src/main/AndroidManifest.xml
+          fi
+
+      - name: Analyze, test and build debug APK
+        working-directory: mobile
+        run: |
+          flutter pub get
+          flutter analyze --no-fatal-infos --no-fatal-warnings
+          flutter test
+          flutter build apk --debug
+
+      - name: Upload debug APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: troc-android-debug-apk
+          path: mobile/build/app/outputs/flutter-apk/app-debug.apk
+          if-no-files-found: error
+          retention-days: 7
+
+      - name: Commit generated Android project and manifest
+        run: |
+          git add mobile/android
+          if ! git diff --cached --quiet; then
+            node scripts/release-manifest.js --write
+            git add RELEASE_MANIFEST.json
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -m 'build(android): add generated native Android project'
+            git push origin HEAD:main
+          fi
