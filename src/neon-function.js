@@ -3,6 +3,7 @@ import { createAuthService } from './security/auth-service.js';
 import { createNeonObjectPhotoStorage } from './services/neon-object-photo-storage.js';
 import { createHttpEmbeddingProvider } from './services/semantic-matching-provider.js';
 import { createFetchHandler } from './deployment/fetch-adapter.js';
+import { createPostgresPollingMessageSubscription } from './deployment/postgres-polling-subscription.js';
 
 if (!process.env.DATABASE_URL) throw new Error('NEON_FUNCTION_DATABASE_URL_REQUIRED');
 
@@ -73,6 +74,14 @@ const photoStorage = createNeonObjectPhotoStorage({
   bucket: process.env.NEON_STORAGE_BUCKET ?? process.env.TROC_PHOTO_BUCKET ?? 'troc-photos',
   accessKeyId: process.env.AWS_ACCESS_KEY_ID ?? process.env.NEON_STORAGE_ACCESS_KEY_ID,
   secretAccessKey: process.env.AWS_SECRET_ACCESS_KEY ?? process.env.NEON_STORAGE_SECRET_ACCESS_KEY
+});
+
+// Neon Functions cannot safely hold a dedicated PostgreSQL LISTEN connection
+// for every open SSE stream. Replace only this deployment's subscription with
+// bounded cursor polling; the traditional Node server keeps LISTEN/NOTIFY.
+repository.subscribeExchangeMessages = createPostgresPollingMessageSubscription({
+  pool,
+  intervalMs: Number.parseInt(process.env.TROC_SSE_POLL_INTERVAL_MS ?? '1200', 10)
 });
 
 const authService = createAuthService({ repository });
