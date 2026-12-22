@@ -17,7 +17,7 @@ async function walk(root, current = root) {
   const entries = await readdir(current, { withFileTypes: true });
   const files = [];
   for (const entry of entries.sort((a, b) => a.name.localeCompare(b.name))) {
-    const path = relative(root, join(current, entry.name)).split('\\\\').join('/');
+    const path = relative(root, join(current, entry.name)).split('\\').join('/');
     if (EXCLUDED.has(entry.name) || EXCLUDED_PATHS.has(path) || entry.name.endsWith('.iml') || entry.name === DEFAULT_MANIFEST) continue;
     const full = join(current, entry.name);
     if (entry.isDirectory()) files.push(...await walk(root, full));
