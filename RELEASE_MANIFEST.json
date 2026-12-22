@@ -250,7 +250,7 @@
     {
       "path": "docs/EXCHANGE_WORKFLOW.md",
       "size": 2575,
-      "sha256": "85512ba3ee35a859e60f1971e18167acc5af4f795672eec1ce53af017e29f9e0"
+      "sha256": "f35f69f142e737a2b0b56a85d9eb7b09d91fb79b3b1b03b73a81cfc68fe359a8"
     },
     {
       "path": "docs/EXPIRY_AND_NOTIFICATIONS.md",
@@ -370,12 +370,12 @@
     {
       "path": "mobile/lib/main.dart",
       "size": 115610,
-      "sha256": "f2ef1a93b621682323282bda0d5fb4b16d8b3581fc8dcf6281c9885fe74277ed"
+      "sha256": "e898e5c858ae25c9a29390419a1da62eefe8d17b17899294ca5db39ba616a81e"
     },
     {
       "path": "mobile/lib/src/api_client.dart",
       "size": 20942,
-      "sha256": "b65c2d83e318ab01015d2a39e022c6a9e44c987f7c0a7242e96977df14d3141f"
+      "sha256": "8795174744623ed9d0c80c4267f3a71b217dd28c20e36cc3208d7a495d37e065"
     },
     {
       "path": "mobile/pubspec.yaml",
@@ -560,7 +560,7 @@
     {
       "path": "src/repositories/memory-exchange-workflow.js",
       "size": 24477,
-      "sha256": "a8f5503415e95d679bdad9a14a0f285745207daa476392ba59eaacdc83741423"
+      "sha256": "192f6bd00ae5ea02d82b1a97b9ff1ed8dbc88921db49c22557894c127570c66f"
     },
     {
       "path": "src/repositories/memory-free-loan-workflow.js",
@@ -605,7 +605,7 @@
     {
       "path": "src/repositories/postgres-exchange-workflow.js",
       "size": 40537,
-      "sha256": "fcb07cb6623430fd3c19f3453fb0335a89880badca33bb757feb22e9b77761c3"
+      "sha256": "bd79fd8295796ba0de16e4c91ade9db4bebb86a98904cce350c01152e512389e"
     },
     {
       "path": "src/repositories/postgres-free-loan-workflow.js",
@@ -805,7 +805,7 @@
     {
       "path": "tests/exchange-workflow.test.mjs",
       "size": 24738,
-      "sha256": "949271d81e24cb21d4e970cbbd0cde7ab50bf4108fe2e908e975ce39e241d9d6"
+      "sha256": "992ad6a3ef13d7fc4fdacc4e86bed6a065570bd752ba3e6c14569d862dea9150"
     },
     {
       "path": "tests/free-loan-product-decision.test.mjs",
