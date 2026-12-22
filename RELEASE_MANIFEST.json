@@ -334,8 +334,8 @@
     },
     {
       "path": "docs/NEON_FUNCTIONS.md",
-      "size": 4290,
-      "sha256": "47f73b5c5da66a8f9bf973248dd11643f7e2feb58dcb739f35f3202c7f2fdb82"
+      "size": 4718,
+      "sha256": "f57bbb506b802e42e7ca60e92a22ca48f5c03259817bbb42c43acb71941bc1f0"
     },
     {
       "path": "docs/NEON_PRIVATE_PHOTO_STORAGE.md",
@@ -529,8 +529,8 @@
     },
     {
       "path": "package.json",
-      "size": 12032,
-      "sha256": "fdf13032723c03211b18e008056fb784df68539a5d0bd50dece70457f200ad2c"
+      "size": 12066,
+      "sha256": "d0efcec5c81e63926beec17b729593c23ea31e3bcd4f903934f5ac0d5f1c3164"
     },
     {
       "path": "README.md",
@@ -634,8 +634,8 @@
     },
     {
       "path": "src/deployment/scheduled-tasks.js",
-      "size": 1661,
-      "sha256": "dc6d5aa0671088ab60a5c7a88c847660abe944c062f22fd333b3610f8f51ee6e"
+      "size": 1507,
+      "sha256": "fe20cb9c64bc0c11a65a883eb62534eaccd85abdaa779499ff0fd42d3cbe85d4"
     },
     {
       "path": "src/domain/donation-workflow.js",
@@ -699,8 +699,8 @@
     },
     {
       "path": "src/neon-function.js",
-      "size": 5865,
-      "sha256": "6a0c56c286a973c0e93729d28e461a6ae9b6aca5c74d78774630a87e82bc868d"
+      "size": 5690,
+      "sha256": "44f643e43b7054a4790f40ca08150a2293037663dd24236d0494c8f743827249"
     },
     {
       "path": "src/repositories/memory-donation-workflow.js",
@@ -1324,8 +1324,8 @@
     },
     {
       "path": "tests/scheduled-tasks.test.mjs",
-      "size": 1568,
-      "sha256": "23466bfc84c02ac8eda792c796429095b4d6e4b655cf0959e7ca8037b3d3071a"
+      "size": 2792,
+      "sha256": "97d34e758cec994804af55ec49e7e5483a6eb62f11470a966cf82e98e51ed8e7"
     },
     {
       "path": "tests/schema-contract.test.mjs",
