@@ -29,5 +29,9 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Chaîne circulaire · 4 personnes'), findsOneWidget);
     expect(find.textContaining('Maximum : 4 participants, initiateur compris.'), findsOneWidget);
+    await tester.tap(find.text('Échanges').last);
+    await tester.pumpAndSettle();
+    expect(find.text('Frais de l’opération'), findsOneWidget);
+    expect(find.textContaining('Une chaîne n’est validée qu’après le consentement de tous.'), findsOneWidget);
   });
 }
