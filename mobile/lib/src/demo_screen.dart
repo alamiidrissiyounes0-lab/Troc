@@ -406,6 +406,7 @@ class _ListingTile extends StatelessWidget {
       decoration: BoxDecoration(color: const Color(0xFFFFFCF7), borderRadius: BorderRadius.circular(17), border: Border.all(color: const Color(0xFFE7E1D7))),
       child: Row(children: [
         ClipRRect(
+          key: ValueKey('listing-photo-$title'),
           borderRadius: BorderRadius.circular(13),
           child: Image.network(
             imageUrl,
