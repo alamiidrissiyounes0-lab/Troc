@@ -50,3 +50,14 @@ test('rejects an invalid manifest format', async (t) => {
   const root = await fixture(t);
   await assert.rejects(() => verifyManifest(root, { format: 2, files: [] }), /INVALID_RELEASE_MANIFEST/);
 });
+
+test('excludes generated Flutter caches and build output at every depth', async (t) => {
+  const root = await fixture(t);
+  await mkdir(join(root, 'mobile', '.dart_tool', 'flutter_build'), { recursive: true });
+  await mkdir(join(root, 'mobile', 'build', 'outputs'), { recursive: true });
+  await writeFile(join(root, 'mobile', '.dart_tool', 'flutter_build', 'cache.bin'), 'generated cache');
+  await writeFile(join(root, 'mobile', 'build', 'outputs', 'app.apk'), 'generated apk');
+  await writeFile(join(root, 'mobile', '.flutter-plugins-dependencies'), '{}');
+  const manifest = await createManifest(root);
+  assert.deepEqual(manifest.files.map((x) => x.path), ['docs/state.md', 'README.md']);
+});
