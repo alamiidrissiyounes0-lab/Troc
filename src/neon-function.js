@@ -3,6 +3,10 @@ import { createAuthService } from './security/auth-service.js';
 import { createNeonObjectPhotoStorage } from './services/neon-object-photo-storage.js';
 import { createHttpEmbeddingProvider } from './services/semantic-matching-provider.js';
 import { createFetchHandler } from './deployment/fetch-adapter.js';
+import { createPostgresLoginRateLimiter } from './security/postgres-login-rate-limiter.js';
+import { createNotificationDeliveryWorker } from './services/notification-delivery-worker.js';
+import { createHttpNotificationProvider } from './services/http-notification-provider.js';
+import { createScheduledTasksHandler } from './deployment/scheduled-tasks.js';
 import { createPostgresPollingMessageSubscription } from './deployment/postgres-polling-subscription.js';
 
 if (!process.env.DATABASE_URL) throw new Error('NEON_FUNCTION_DATABASE_URL_REQUIRED');
@@ -84,12 +88,30 @@ repository.subscribeExchangeMessages = createPostgresPollingMessageSubscription(
   intervalMs: Number.parseInt(process.env.TROC_SSE_POLL_INTERVAL_MS ?? '1200', 10)
 });
 
-const authService = createAuthService({ repository });
+const authService = createAuthService({
+  repository,
+  loginLimiter: createPostgresLoginRateLimiter({ pool, maxAttempts: 8 }),
+  passwordChangeLimiter: createPostgresLoginRateLimiter({ pool, maxAttempts: 5 }),
+  passwordChangeAccountLimiter: createPostgresLoginRateLimiter({ pool, maxAttempts: 10 })
+});
 const semanticEmbedder = createHttpEmbeddingProvider({
   endpoint: process.env.TROC_EMBEDDINGS_URL,
   apiKey: process.env.TROC_EMBEDDINGS_API_KEY,
   model: process.env.TROC_EMBEDDINGS_MODEL ?? 'text-embedding-3-small'
 });
 const nodeHandler = createHandler({ repository, authService, photoStorage, semanticEmbedder });
+const fetchApi = createFetchHandler(nodeHandler);
 
-export default createFetchHandler(nodeHandler);
+const notificationProvider = process.env.NOTIFICATION_DELIVERY_URL
+  ? createHttpNotificationProvider({ endpoint: process.env.NOTIFICATION_DELIVERY_URL, bearerToken: process.env.NOTIFICATION_DELIVERY_TOKEN })
+  : null;
+const notificationWorker = notificationProvider
+  ? createNotificationDeliveryWorker({ repository, provider: notificationProvider, batchSize: 25, leaseSeconds: 300 })
+  : null;
+const scheduledTasks = createScheduledTasksHandler({ repository, notificationWorker, secret: process.env.TROC_SCHEDULED_TASK_SECRET });
+
+export default async function fetchHandler(request) {
+  const url = new URL(request.url);
+  if (url.pathname === '/internal/scheduled-tasks') return scheduledTasks(request);
+  return fetchApi(request);
+}
