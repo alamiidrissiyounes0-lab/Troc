@@ -34,6 +34,55 @@ after(async () => {
   await pool.end();
 });
 
+test('PostgreSQL live: runtime role cannot alter audit records or access migration bookkeeping', { skip: !liveTest }, async () => {
+  const identity = await pool.query(`
+    SELECT current_user AS role_name,
+           rolsuper, rolcreatedb, rolcreaterole, rolreplication, rolbypassrls,
+           has_schema_privilege(current_user, 'public', 'CREATE') AS can_create_in_public,
+           has_table_privilege(current_user, 'public.troc_schema_migrations', 'SELECT') AS can_read_migrations,
+           has_table_privilege(current_user, 'public.troc_schema_migrations', 'INSERT') AS can_insert_migrations,
+           has_table_privilege(current_user, 'public.troc_schema_migrations', 'UPDATE') AS can_update_migrations,
+           has_table_privilege(current_user, 'public.troc_schema_migrations', 'DELETE') AS can_delete_migrations
+      FROM pg_roles
+     WHERE rolname = current_user
+  `);
+  assert.equal(identity.rows.length, 1);
+  const role = identity.rows[0];
+  assert.equal(role.role_name, 'troc_runtime');
+  for (const attribute of ['rolsuper', 'rolcreatedb', 'rolcreaterole', 'rolreplication', 'rolbypassrls', 'can_create_in_public',
+    'can_read_migrations', 'can_insert_migrations', 'can_update_migrations', 'can_delete_migrations']) {
+    assert.equal(role[attribute], false, `runtime role must not have ${attribute}`);
+  }
+
+  const functions = await pool.query(`
+    SELECT has_function_privilege(current_user, 'public.reserve_exchange_listings(uuid)', 'EXECUTE') AS can_reserve,
+           has_function_privilege(current_user, 'public.copy_notification_to_inbox()', 'EXECUTE') AS can_call_notification_trigger,
+           has_function_privilege(current_user, 'public.troc_claim_exchange_listing()', 'EXECUTE') AS can_call_claim_trigger
+  `);
+  assert.equal(functions.rows[0].can_reserve, true);
+  assert.equal(functions.rows[0].can_call_notification_trigger, false);
+  assert.equal(functions.rows[0].can_call_claim_trigger, false);
+
+  const audit = await pool.query(`
+    SELECT table_name,
+           has_table_privilege(current_user, format('public.%I', table_name), 'SELECT') AS can_select,
+           has_table_privilege(current_user, format('public.%I', table_name), 'INSERT') AS can_insert,
+           has_table_privilege(current_user, format('public.%I', table_name), 'UPDATE') AS can_update,
+           has_table_privilege(current_user, format('public.%I', table_name), 'DELETE') AS can_delete
+      FROM unnest(ARRAY[
+        'admin_account_events', 'admin_free_loan_decisions', 'admin_role_events',
+        'admin_loan_for_service_decisions', 'listing_photo_moderation_events', 'user_report_events'
+      ]) AS table_name
+  `);
+  assert.equal(audit.rows.length, 6);
+  for (const table of audit.rows) {
+    assert.equal(table.can_select, true, `${table.table_name} must remain readable`);
+    assert.equal(table.can_insert, true, `${table.table_name} must accept audit inserts`);
+    assert.equal(table.can_update, false, `${table.table_name} must be append-only`);
+    assert.equal(table.can_delete, false, `${table.table_name} must be append-only`);
+  }
+});
+
 test('PostgreSQL live: every repository migration is recorded', { skip: !liveTest }, async () => {
   const migrationFiles = (await readdir(new URL('../database/migrations/', import.meta.url)))
     .filter(name => /^\d{3}_[a-z0-9_]+\.sql$/.test(name));
