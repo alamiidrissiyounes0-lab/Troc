@@ -10,7 +10,7 @@ La commande `npm run pilot:preflight` est un contrôle de configuration et de ba
 - `TROC_PUBLIC_BASE_URL` est une origine HTTPS, sans identifiants, chemin, paramètres ni fragment ;
 - connexion à la base réussie ;
 - base primaire (pas une instance en recovery) ;
-- exactement 33 migrations enregistrées (001 à 033).
+- exactement 35 migrations enregistrées (001 à 033).
 
 Exemple de configuration (valeurs fictives) :
 
