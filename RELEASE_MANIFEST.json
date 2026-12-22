@@ -825,12 +825,12 @@
     {
       "path": "tests/http-circular-exchange-journey.test.mjs",
       "size": 7455,
-      "sha256": "d71e56f6b10c0e236584c80ac228a2d89202efc472fa3ddc34e3d7e02a2d3143"
+      "sha256": "232d93bc098374ae79c13f19ed403470739fc46197ae3c1f7df3470e8bcd57e4"
     },
     {
       "path": "tests/http-exchange-journey.test.mjs",
       "size": 5356,
-      "sha256": "98396a92a09e65266d0be0837288e2f8d8c523cdb95fabbcae67d0113474f3e5"
+      "sha256": "5515e789e286c33ab9fc59165a565abe7775e6a1bcb2573f2dba81a4a14a41e3"
     },
     {
       "path": "tests/listing-mode-exchange-guard.test.mjs",
@@ -880,7 +880,7 @@
     {
       "path": "tests/memory-listing-claims.test.mjs",
       "size": 4235,
-      "sha256": "489f1c96ba78a96b9487664fdaba8ff4a1e7a17f674aa7c3aac6917e0fd51cb6"
+      "sha256": "7afb4f9ddd1c3ff97965013949c48fa95008843b3f5c31ad641e7f49dceacc69"
     },
     {
       "path": "tests/memory-loan-workflow.test.mjs",
@@ -1090,7 +1090,7 @@
     {
       "path": "tests/postgres-transfer-completion-state.test.mjs",
       "size": 1446,
-      "sha256": "ed9104bf6639057b9b26af79d8baa50be319f3ec8a946484f81785086ce7afb6"
+      "sha256": "d0cf499c22b92c375703034e5fe23319732cf72bdc9fe5924cdf501abafc1403"
     },
     {
       "path": "tests/private-photo-storage.test.mjs",
@@ -1120,7 +1120,7 @@
     {
       "path": "tests/suspended-exchange-workflow.test.mjs",
       "size": 4471,
-      "sha256": "313472fd9babb755bff60f756fc475b9b4d8a660ff2084657a33f833dc5e8039"
+      "sha256": "d137527786c6575ec24e41ffdd8e62f4c4b1c8a39dc02ec9b427f74a5690a959"
     },
     {
       "path": "tests/swap-diversity.test.mjs",
@@ -1145,7 +1145,7 @@
     {
       "path": "tests/transfer-confirmation-ui-contract.test.mjs",
       "size": 1696,
-      "sha256": "5d842b1009e3953728e559c92cc42cb9b5d3e70c2de3de7832b66ed607d48b10"
+      "sha256": "d64f5b36076e105747796e60cdf57f823291c8336cf3b44678f1fe3f404f2f9f"
     },
     {
       "path": "tests/web-admin-donation-disputes-contract.test.mjs",
