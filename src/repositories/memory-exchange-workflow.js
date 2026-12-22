@@ -259,7 +259,9 @@ export function attachMemoryExchangeWorkflow(repository, seed = {}) {
       return structuredClone(x);
     },
     async confirmExchangeCompletion(id, actorUserId) {
-      const x = exchanges.get(id); const check = canConfirmCompletion(x, actorUserId); if (!check.allowed) throw new Error(check.code);
+      const x = exchanges.get(id);
+      if (!x) throw new Error('EXCHANGE_NOT_FOUND');
+      const check = canConfirmCompletion(x, actorUserId); if (!check.allowed) throw new Error(check.code);
       await assertActiveExchangeParticipants(x.participantIds);
       if (!(x.transfers ?? []).length || !x.transfers.every(t => t.status === 'RECEIVED')) throw new Error('ALL_LISTING_RECEIPTS_REQUIRED');
       const alreadyConfirmed = x.completionConfirmations[actorUserId] === true;
