@@ -60,15 +60,19 @@ export function createPersistentSwapEmbeddingStore({
       }
 
       if (missing.length) {
-        const vectors = await embed(missing.flatMap(item => [item.offerText, item.needText]));
-        if (!Array.isArray(vectors) || vectors.length !== missing.length * 2 ||
+        // Deduplicate identical offer/need phrases across listings before paying
+        // for embeddings, then reuse the returned vector for every occurrence.
+        const uniqueTexts = [...new Set(missing.flatMap(item => [item.offerText, item.needText]))];
+        const vectors = await embed(uniqueTexts);
+        if (!Array.isArray(vectors) || vectors.length !== uniqueTexts.length ||
             vectors.some(vector => !Array.isArray(vector) || vector.length !== dimensions ||
               vector.some(value => !Number.isFinite(value)))) {
           throw new Error('INVALID_PERSISTED_EMBEDDING_RESULT');
         }
-        await Promise.all(missing.map(async (item, index) => {
-          const offer = vectors[index * 2];
-          const need = vectors[index * 2 + 1];
+        const vectorByText = new Map(uniqueTexts.map((text, index) => [text, vectors[index]]));
+        await Promise.all(missing.map(async item => {
+          const offer = vectorByText.get(item.offerText);
+          const need = vectorByText.get(item.needText);
           await repository.saveSwapListingEmbedding({
             listingId: item.id, model, dimensions,
             offerEmbedding: serializeVector(offer),
