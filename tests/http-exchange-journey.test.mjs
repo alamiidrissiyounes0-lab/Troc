@@ -46,6 +46,13 @@ test('HTTP journey: two members publish, accept, hand over and confirm a direct 
   }});
   assert.equal(proposal.status,201,JSON.stringify(proposal.body));
   const exchangeId = proposal.body.exchange.id;
+  const unauthenticatedCompletion = await call(handler,{method:'POST',url:`/api/v1/exchanges/${exchangeId}/confirm-completion`,body:{}});
+  assert.equal(unauthenticatedCompletion.status,401);
+  const outsiderCompletion = await call(handler,{method:'POST',url:`/api/v1/exchanges/${exchangeId}/confirm-completion`,cookie:outsiderCookie,body:{}});
+  assert.equal(outsiderCompletion.status,403);
+  assert.equal(outsiderCompletion.body.error,'NOT_A_PARTICIPANT');
+  const missingCompletion = await call(handler,{method:'POST',url:'/api/v1/exchanges/missing-id/confirm-completion',cookie:cookieA,body:{}});
+  assert.equal(missingCompletion.status,404);
   const publicSearch = await call(handler,{method:'GET',url:'/api/v1/listings?city=Casablanca'});
   assert.equal(publicSearch.status,200);
   assert.deepEqual(new Set(publicSearch.body.listings.map(item=>item.id)),new Set([a.id,b.id]));
