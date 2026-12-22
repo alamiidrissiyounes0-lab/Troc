@@ -314,8 +314,8 @@
     },
     {
       "path": "docs/NEON_PRIVATE_PHOTO_STORAGE.md",
-      "size": 2223,
-      "sha256": "f3bc03ce3e8752c1d5bd536a6cb5a0bcc65ac442fb4ce13df524eebcc3b63559"
+      "size": 2440,
+      "sha256": "b3b87cd04dbb6525211e939a3799bd42da3356166d6b7b9e949bbf175288b256"
     },
     {
       "path": "docs/NOTIFICATION_OUTBOX_LEASES.md",
@@ -769,8 +769,8 @@
     },
     {
       "path": "src/server.js",
-      "size": 6812,
-      "sha256": "00b8d39707c84c33a6ed5e5fd96852250c6059fbeb3b5d7e62ffc17b0b72faa9"
+      "size": 7151,
+      "sha256": "2f9b87e9d6e6be929aae5c44e08afcad23409067cc7e2262e7b8742d11ff7e7c"
     },
     {
       "path": "src/services/http-notification-provider.js",
@@ -1120,7 +1120,7 @@
     {
       "path": "tests/neon-object-photo-storage.test.mjs",
       "size": 2807,
-      "sha256": "873ed010ca94bb369d423a4c3fb0aae3e624513a1891f453b6ab8422210dc2ac"
+      "sha256": "e5388acf5b0019c59eccd5ec423df2135fb8105e1579c433cb2d9a9e38886c71"
     },
     {
       "path": "tests/notification-delivery-worker.test.mjs",
