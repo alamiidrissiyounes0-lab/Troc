@@ -103,8 +103,13 @@ test('completion requires confirmation from every participant',async()=>{
   for (const assignment of x.listingAssignments) {
     await repo.handOverExchangeListing(x.id, assignment.listingId, assignment.offeredByUserId);
     const result = await repo.confirmExchangeListingReceipt(x.id, assignment.listingId, assignment.recipientUserId, true);
-    if (assignment === x.listingAssignments.at(-1)) assert.equal(result.state, 'COMPLETED');
+    assert.equal(result.state, 'IN_PROGRESS');
   }
+  assert.equal((await repo.getListing(listings[0].id)).status,'RESERVED');
+  await repo.confirmExchangeCompletion(x.id, users[0]);
+  assert.equal((await repo.getWorkflowExchange(x.id)).state,'IN_PROGRESS');
+  const completed = await repo.confirmExchangeCompletion(x.id, users[1]);
+  assert.equal(completed.state,'COMPLETED');
   assert.equal((await repo.getListing(listings[0].id)).status,'EXCHANGED');
 });
 
