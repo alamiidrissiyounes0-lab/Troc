@@ -794,8 +794,8 @@
     },
     {
       "path": "src/services/persistent-swap-embedding-store.js",
-      "size": 3714,
-      "sha256": "da8631c697703e9e6213cc21d637c098bb2ba208c95ebac84a8573997a273fdd"
+      "size": 4041,
+      "sha256": "4edc5a8a5116bbfa1712c1032eaedd7da72ef026160c11ed67839c3fe5e6e12b"
     },
     {
       "path": "src/services/private-photo-storage.js",
@@ -1144,8 +1144,8 @@
     },
     {
       "path": "tests/persistent-swap-embedding-store.test.mjs",
-      "size": 3738,
-      "sha256": "d667ec974e5161d1d83d69209c4913a6f7d80c4e4bcc8e352457e9ad50bb7364"
+      "size": 4325,
+      "sha256": "b34a7d0cc9ca79614a8162c76d749d102af012d3cf8775dea13d93a7c82a81c0"
     },
     {
       "path": "tests/pilot-preflight.test.mjs",
