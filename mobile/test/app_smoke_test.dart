@@ -35,4 +35,37 @@ void main() {
     expect(find.text('Frais de l’opération'), findsOneWidget);
     expect(find.textContaining('Une chaîne n’est validée qu’après le consentement de tous.'), findsOneWidget);
   });
+  testWidgets('parcourt réellement les quatre étapes du SWAP direct', (tester) async {
+    await tester.pumpWidget(const MaterialApp(home: ApiSetupScreen(requireConfiguredApi: true)));
+    await tester.tap(find.text('Découvrir la démonstration'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('SWAP').last);
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Voir le parcours complet'));
+    await tester.pumpAndSettle();
+    expect(find.text('SWAP direct · 2 membres'), findsOneWidget);
+    expect(find.text('ÉTAPE 1 SUR 4'), findsOneWidget);
+    expect(find.text('1. Proposition'), findsOneWidget);
+
+    await tester.tap(find.text('Étape suivante'));
+    await tester.pumpAndSettle();
+    expect(find.text('ÉTAPE 2 SUR 4'), findsOneWidget);
+    expect(find.text('2. Accord des deux membres'), findsOneWidget);
+
+    await tester.tap(find.text('Précédent'));
+    await tester.pumpAndSettle();
+    expect(find.text('ÉTAPE 1 SUR 4'), findsOneWidget);
+
+    for (var step = 2; step <= 4; step++) {
+      await tester.tap(find.text('Étape suivante'));
+      await tester.pumpAndSettle();
+      expect(find.text('ÉTAPE $step SUR 4'), findsOneWidget);
+    }
+    expect(find.text('4. Remise et confirmation finale'), findsOneWidget);
+    await tester.tap(find.text('Terminer la démonstration'));
+    await tester.pumpAndSettle();
+    expect(find.text('Parcours terminé'), findsOneWidget);
+    expect(find.textContaining('chaque accord et chaque confirmation'), findsOneWidget);
+  });
 }
