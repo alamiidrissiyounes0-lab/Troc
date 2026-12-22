@@ -398,14 +398,14 @@
       "sha256": "8446143034d01f0ad3928a14793b219c9534f208610400eb0b5627be5ee040a1"
     },
     {
-      "path": "mobile/android/app/src/main/res/drawable/launch_background.xml",
-      "size": 434,
-      "sha256": "94433756fe10005ddd6fc55cc5c0b1e9f3c10b66a08ceac795ece6713d34e28a"
-    },
-    {
       "path": "mobile/android/app/src/main/res/drawable-v21/launch_background.xml",
       "size": 438,
       "sha256": "7ca6d5cec2169c5a98661a119db23a6f3399c8fef2256ff04f3a642831282478"
+    },
+    {
+      "path": "mobile/android/app/src/main/res/drawable/launch_background.xml",
+      "size": 434,
+      "sha256": "94433756fe10005ddd6fc55cc5c0b1e9f3c10b66a08ceac795ece6713d34e28a"
     },
     {
       "path": "mobile/android/app/src/main/res/mipmap-hdpi/ic_launcher.png",
@@ -433,14 +433,14 @@
       "sha256": "3c34e1f298d0c9ea3455d46db6b7759c8211a49e9ec6e44b635fc5c87dfb4180"
     },
     {
-      "path": "mobile/android/app/src/main/res/values/styles.xml",
-      "size": 996,
-      "sha256": "937d7c82f539c72eb94fd3a3773f29b3d3fef1997213c92cb632298cedf4bda9"
-    },
-    {
       "path": "mobile/android/app/src/main/res/values-night/styles.xml",
       "size": 995,
       "sha256": "8c5bad5152f217e837519f9c15211d19f39bd45f5f67faf6dd81cb4b299e518f"
+    },
+    {
+      "path": "mobile/android/app/src/main/res/values/styles.xml",
+      "size": 996,
+      "sha256": "937d7c82f539c72eb94fd3a3773f29b3d3fef1997213c92cb632298cedf4bda9"
     },
     {
       "path": "mobile/android/app/src/profile/AndroidManifest.xml",
@@ -453,14 +453,14 @@
       "sha256": "6a26dba2cb8dfba1e74f540b0d17a89d96c1301d3c3bfda14348bed257fddcba"
     },
     {
-      "path": "mobile/android/gradle/wrapper/gradle-wrapper.properties",
-      "size": 202,
-      "sha256": "b6af85f4d33860b32baaa0b95368061157e4374b190b81cb658f8757b2db88df"
-    },
-    {
       "path": "mobile/android/gradle.properties",
       "size": 300,
       "sha256": "0f82b18017fba6bb5ce3aa4b2d1a00c9382fc8aae7b1d9326e44b18abd66d80b"
+    },
+    {
+      "path": "mobile/android/gradle/wrapper/gradle-wrapper.properties",
+      "size": 202,
+      "sha256": "b6af85f4d33860b32baaa0b95368061157e4374b190b81cb658f8757b2db88df"
     },
     {
       "path": "mobile/android/settings.gradle.kts",
@@ -469,8 +469,8 @@
     },
     {
       "path": "mobile/lib/main.dart",
-      "size": 115610,
-      "sha256": "e898e5c858ae25c9a29390419a1da62eefe8d17b17899294ca5db39ba616a81e"
+      "size": 115946,
+      "sha256": "19b5eb3082a0e23da042518c198fd75009104abd40b6a3fc2b892a73b05c90ff"
     },
     {
       "path": "mobile/lib/src/api_client.dart",
@@ -1081,6 +1081,11 @@
       "path": "tests/mobile-loan-screen-contract.test.mjs",
       "size": 1334,
       "sha256": "09e8b189c40d1f4c367880ee69d00cc523994da370d857fc5d0ea101bb7faf08"
+    },
+    {
+      "path": "tests/mobile-notification-labels.test.mjs",
+      "size": 1034,
+      "sha256": "8ecbca5799869d99e1c2fed9f8d232375085eb7da723f246321793b20e134533"
     },
     {
       "path": "tests/mobile-photo-client-contract.test.mjs",

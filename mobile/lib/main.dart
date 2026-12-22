@@ -365,6 +365,10 @@ class _HomeScreenState extends State<HomeScreen> {
   String _notificationLabel(Map<String, dynamic> item) {
     final event = (item['payload'] is Map ? (item['payload']['event'] ?? item['eventType']) : item['eventType'])?.toString() ?? 'MISE_A_JOUR';
     const labels = {
+      'LISTING_HANDED_OVER': 'Un participant a déclaré la remise d’un bien.',
+      'LISTING_RECEIVED': 'La réception d’un bien a été confirmée.',
+      'LISTING_TRANSFER_DISPUTED': 'Un participant a contesté la remise d’un bien.',
+      'EXCHANGE_DISPUTE_RESOLVED': 'Le litige de l’échange a été examiné par TROC.',
       'DONATION_REQUESTED': 'Vous avez une nouvelle demande de don.',
       'DONATION_ACCEPTED': 'Votre demande de don a été acceptée.',
       'DONATION_REJECTED': 'Votre demande de don a été refusée.',
