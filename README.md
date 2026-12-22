@@ -1,3 +1,7 @@
+> **Mise à jour vérifiée — 22 décembre 2026 (commit Android `7b10fba`)**  
+> Le projet Android natif est maintenant présent dans `mobile/android/`. GitHub Actions a généré et compilé `app-debug.apk` avec succès, exécuté `flutter analyze` et `flutter test` (1 test réussi), puis exécuté les contrôles Node (538 tests : 520 réussis, 0 échec, 18 ignorés), la vérification du manifeste (1 455 fichiers, aucun écart) et le build Docker. Le projet Android et le manifeste ont été enregistrés sur `main`.  
+> **Limites :** il s'agit d'un APK de débogage, non signé pour distribution, avec l'identifiant provisoire `com.example.troc_mobile`. L'URL de l'API de production n'est pas configurée. Les 18 tests ignorés ne constituent pas une validation PostgreSQL live ; le secret de base de test n'est pas configuré dans GitHub Actions. La base Neon de production reste non migrée. Hébergement HTTPS, base de production, stockage persistant, sauvegardes/restauration, conformité et essais réels restent bloquants avant lancement public.  
+>
 # TROC — noyau technique (version 3.172.0)
 
 Plateforme de mise en relation pour échanger des biens et services, donner gratuitement sans contrepartie et prêter temporairement des biens selon deux modalités distinctes : `LOAN_FOR_SERVICE` (prêt contre un service convenu) et `LOAN_FREE` (prêt sans contrepartie, avec restitution du même bien). Ces deux modalités coexistent et doivent rester disponibles. Aucun paiement, crédit ou token interne ne transite dans les échanges.
