@@ -592,6 +592,6 @@ test('la découverte SWAP réutilise le magasin persistant sans rappeler directe
     embed: async () => { throw new Error('DIRECT_PROVIDER_CALL_NOT_EXPECTED'); }
   });
   assert.equal(storedItems.length, 2);
-  assert.equal(storedItems[0].offerText, 'Vélo. ');
+  assert.equal(storedItems[0].offerText, 'Vélo');
   assert.ok(result.directMatches.length > 0);
 });
