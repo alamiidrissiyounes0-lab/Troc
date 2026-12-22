@@ -208,6 +208,11 @@
       "sha256": "8afe4e448f9924e700f37193aa9a045a085e7a1b045524ca7d8f892d6d3b6e98"
     },
     {
+      "path": "database/migrations/037_listing_wanted_fields.sql",
+      "size": 872,
+      "sha256": "4ddfc747b3934728f3b6cffcbd801ae6d880e3f04b9a4b8911191b151f4d05e3"
+    },
+    {
       "path": "database/operations/postgres-runtime-role.sql",
       "size": 5010,
       "sha256": "c4eb28da985219505f998c93a3256af443b285cab7bb57a085789334987067f2"
@@ -479,8 +484,8 @@
     },
     {
       "path": "mobile/lib/src/api_client.dart",
-      "size": 20942,
-      "sha256": "8795174744623ed9d0c80c4267f3a71b217dd28c20e36cc3208d7a495d37e065"
+      "size": 21482,
+      "sha256": "29150c759618e6a23d29aa0e36ac82c93a96c350849766ab61e20d0b6f5d188f"
     },
     {
       "path": "mobile/lib/src/demo_screen.dart",
@@ -629,8 +634,8 @@
     },
     {
       "path": "src/domain/listing-policy.js",
-      "size": 2614,
-      "sha256": "3bf0985eec6581e9e4edf4e8b86ae9f0c694e74bf31c9a9e7a1fe894006c2cd4"
+      "size": 3294,
+      "sha256": "1e24deb1f42fcd79027be2fa9228cd8d4588613efb0ce6c0f1d0a103e57f4ea5"
     },
     {
       "path": "src/domain/loan-for-service-workflow.js",
@@ -654,8 +659,8 @@
     },
     {
       "path": "src/http/app.js",
-      "size": 80012,
-      "sha256": "b0bd4b58f4e5df6ce5ab491c4ec65a10605a504a83c610dfb5b1d57cc9ad14d1"
+      "size": 80450,
+      "sha256": "a1f1dfe2fb1e1fecd1cdeb4574b47f5fa583a2721c1e763419195870adf53c66"
     },
     {
       "path": "src/repositories/memory-donation-workflow.js",
@@ -724,8 +729,8 @@
     },
     {
       "path": "src/repositories/postgres-listing-repository.js",
-      "size": 16546,
-      "sha256": "80f4518a49aaee8f7abddcd48de7331352eab5f4347deb4be23275c8926d7b34"
+      "size": 18792,
+      "sha256": "b96e1442dcdd776a228e5dd05799d6e27854d6b3cc0a877f3c67c1985c08433a"
     },
     {
       "path": "src/repositories/postgres-loan-workflow.js",
@@ -788,14 +793,19 @@
       "sha256": "ac9a58dffe0205947c5c3d597c39e275f6b327ef7ea90d7c8ae043c71ed1d7c3"
     },
     {
+      "path": "src/services/persistent-swap-embedding-store.js",
+      "size": 3714,
+      "sha256": "da8631c697703e9e6213cc21d637c098bb2ba208c95ebac84a8573997a273fdd"
+    },
+    {
       "path": "src/services/private-photo-storage.js",
       "size": 2572,
       "sha256": "94cdfee5373131b716d4019c7d840e23e92ed6be61d018243561e8652f307724"
     },
     {
       "path": "src/services/semantic-matching-provider.js",
-      "size": 20364,
-      "sha256": "6dff009ff2f961d0254816c978eb38d1c638e5b26db6cad67512a688167d4f37"
+      "size": 20890,
+      "sha256": "60f593c5c72bd0962cca82bf6994307d5a9a534c4177ef52bc60994ff9b4e4e1"
     },
     {
       "path": "tests/account-ownership-security.test.mjs",
@@ -974,8 +984,8 @@
     },
     {
       "path": "tests/listing-policy.test.mjs",
-      "size": 3051,
-      "sha256": "dd2b466698a0510f12a8d719d19306487e4ffe734a4415760be4cee8a0876f80"
+      "size": 3628,
+      "sha256": "dc91cffacaf9538886e21340f4872cf3eb6f0d8f248e450b4ede91da727e1cea"
     },
     {
       "path": "tests/listings-http-integration.test.mjs",
@@ -1133,6 +1143,11 @@
       "sha256": "f0e5804b0f2fab16b0d9624c727bd3929b2d996323d4f4d4086a7baafec3a177"
     },
     {
+      "path": "tests/persistent-swap-embedding-store.test.mjs",
+      "size": 3738,
+      "sha256": "d667ec974e5161d1d83d69209c4913a6f7d80c4e4bcc8e352457e9ad50bb7364"
+    },
+    {
       "path": "tests/pilot-preflight.test.mjs",
       "size": 1910,
       "sha256": "181e8d2cd5faf706b838365c4a86436d0ceae4efa3f428f1173db2dabd2d8927"
@@ -1184,8 +1199,8 @@
     },
     {
       "path": "tests/postgres-listing-repository.test.mjs",
-      "size": 5666,
-      "sha256": "ceb06025d47a0296ef291d8c8846f4e3e7c6cbd6b691e1febbf7fca5eda53832"
+      "size": 7680,
+      "sha256": "c120682001a19391b349a067e16856fdecc20aa7824920146f327e1f85a9d640"
     },
     {
       "path": "tests/postgres-live.integration.test.mjs",
@@ -1239,8 +1254,8 @@
     },
     {
       "path": "tests/schema-contract.test.mjs",
-      "size": 9803,
-      "sha256": "99c915b2e878462affbed1b49fb57c25b0b3bc23e0aa9415ba0e1112ce63ed9b"
+      "size": 10416,
+      "sha256": "d1bcbdc3c9141eb3a5b7c78712f36ad1601713b219240f93525cba94e2ae6cc5"
     },
     {
       "path": "tests/semantic-matching-provider.test.mjs",
