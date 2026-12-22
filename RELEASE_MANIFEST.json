@@ -14,8 +14,8 @@
     },
     {
       "path": ".github/workflows/ci.yml",
-      "size": 2666,
-      "sha256": "8f78cc2c7b060cefb8714be5bac9139de17135984404129ac024615a08c7db16"
+      "size": 2697,
+      "sha256": "8bc1050f4d7fe091e540f9ed6b79ed42e3105ebe1f49fa3fa2a2130c07f10b5f"
     },
     {
       "path": ".github/workflows/import-troc.yml",
@@ -489,8 +489,8 @@
     },
     {
       "path": "mobile/lib/src/demo_screen.dart",
-      "size": 11916,
-      "sha256": "cae1e0db51dad1848b4baf9b69ce962f8fa5359db4b2a228b57556999333f49d"
+      "size": 19694,
+      "sha256": "1a87d4da3b1a383028c67f31897c452d066324390655a73b680115834258977c"
     },
     {
       "path": "mobile/pubspec.yaml",
@@ -504,8 +504,8 @@
     },
     {
       "path": "mobile/test/app_smoke_test.dart",
-      "size": 2242,
-      "sha256": "217e64677972a93bfc628ba4f46f50d8c1606bd1695f27b1b2e2414ccb5f61ef"
+      "size": 2679,
+      "sha256": "178ad7a0df4766f9c8f35227cfc19236d5deae899d0a73301e365a629f5ec116"
     },
     {
       "path": "package.json",
