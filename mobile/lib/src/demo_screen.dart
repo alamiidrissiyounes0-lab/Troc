@@ -162,10 +162,11 @@ class _TrocDemoScreenState extends State<TrocDemoScreen> {
           title: Text(circular ? 'SWAP circulaire · $participantCount membres' : 'SWAP direct · 2 membres'),
           content: SizedBox(
             width: 440,
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
+            child: SingleChildScrollView(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
                 Text('ÉTAPE ${step + 1} SUR ${steps.length}', style: Theme.of(context).textTheme.labelSmall?.copyWith(letterSpacing: 1.2, fontWeight: FontWeight.w800, color: const Color(0xFF145A43))),
                 const SizedBox(height: 8),
                 ClipRRect(borderRadius: BorderRadius.circular(8), child: LinearProgressIndicator(value: (step + 1) / steps.length, minHeight: 7, backgroundColor: const Color(0xFFE7E0D5))),
@@ -179,7 +180,8 @@ class _TrocDemoScreenState extends State<TrocDemoScreen> {
                 const Text('DÉMONSTRATION HORS LIGNE', style: TextStyle(fontSize: 11, letterSpacing: 1, fontWeight: FontWeight.w700, color: Color(0xFF8A6A43))),
                 const SizedBox(height: 4),
                 const Text('Aucune annonce n’est réservée, aucun paiement n’est déclenché et aucun échange réel n’est confirmé.', style: TextStyle(fontSize: 12)),
-              ],
+                ],
+              ),
             ),
           ),
           actions: [
