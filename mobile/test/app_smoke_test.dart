@@ -50,7 +50,7 @@ void main() {
     expect(find.text('Préparation coordonnée'), findsOneWidget);
     await tester.tap(find.text('Continuer'));
     await tester.pumpAndSettle();
-    expect(find.text('Remises et confirmation'), findsOneWidget);
+    expect(find.text('Remises et confirmations'), findsOneWidget);
     await tester.tap(find.byIcon(Icons.close_rounded));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Échanges').last);
