@@ -328,6 +328,11 @@
       "sha256": "fef3b7d77758cff4b692e4e061d4475c1c12b7f8320fc8c04dce7610740e38e7"
     },
     {
+      "path": "docs/NEON_FUNCTIONS.md",
+      "size": 2680,
+      "sha256": "a31d0aaacc4edc36bff220dd7066531941a7edddef1fcc24b2ef23309c90af03"
+    },
+    {
       "path": "docs/NEON_PRIVATE_PHOTO_STORAGE.md",
       "size": 2440,
       "sha256": "b3b87cd04dbb6525211e939a3799bd42da3356166d6b7b9e949bbf175288b256"
@@ -418,14 +423,14 @@
       "sha256": "8446143034d01f0ad3928a14793b219c9534f208610400eb0b5627be5ee040a1"
     },
     {
-      "path": "mobile/android/app/src/main/res/drawable/launch_background.xml",
-      "size": 434,
-      "sha256": "94433756fe10005ddd6fc55cc5c0b1e9f3c10b66a08ceac795ece6713d34e28a"
-    },
-    {
       "path": "mobile/android/app/src/main/res/drawable-v21/launch_background.xml",
       "size": 438,
       "sha256": "7ca6d5cec2169c5a98661a119db23a6f3399c8fef2256ff04f3a642831282478"
+    },
+    {
+      "path": "mobile/android/app/src/main/res/drawable/launch_background.xml",
+      "size": 434,
+      "sha256": "94433756fe10005ddd6fc55cc5c0b1e9f3c10b66a08ceac795ece6713d34e28a"
     },
     {
       "path": "mobile/android/app/src/main/res/mipmap-hdpi/ic_launcher.png",
@@ -453,14 +458,14 @@
       "sha256": "3c34e1f298d0c9ea3455d46db6b7759c8211a49e9ec6e44b635fc5c87dfb4180"
     },
     {
-      "path": "mobile/android/app/src/main/res/values/styles.xml",
-      "size": 996,
-      "sha256": "937d7c82f539c72eb94fd3a3773f29b3d3fef1997213c92cb632298cedf4bda9"
-    },
-    {
       "path": "mobile/android/app/src/main/res/values-night/styles.xml",
       "size": 995,
       "sha256": "8c5bad5152f217e837519f9c15211d19f39bd45f5f67faf6dd81cb4b299e518f"
+    },
+    {
+      "path": "mobile/android/app/src/main/res/values/styles.xml",
+      "size": 996,
+      "sha256": "937d7c82f539c72eb94fd3a3773f29b3d3fef1997213c92cb632298cedf4bda9"
     },
     {
       "path": "mobile/android/app/src/profile/AndroidManifest.xml",
@@ -473,14 +478,14 @@
       "sha256": "6a26dba2cb8dfba1e74f540b0d17a89d96c1301d3c3bfda14348bed257fddcba"
     },
     {
-      "path": "mobile/android/gradle/wrapper/gradle-wrapper.properties",
-      "size": 202,
-      "sha256": "b6af85f4d33860b32baaa0b95368061157e4374b190b81cb658f8757b2db88df"
-    },
-    {
       "path": "mobile/android/gradle.properties",
       "size": 300,
       "sha256": "0f82b18017fba6bb5ce3aa4b2d1a00c9382fc8aae7b1d9326e44b18abd66d80b"
+    },
+    {
+      "path": "mobile/android/gradle/wrapper/gradle-wrapper.properties",
+      "size": 202,
+      "sha256": "b6af85f4d33860b32baaa0b95368061157e4374b190b81cb658f8757b2db88df"
     },
     {
       "path": "mobile/android/settings.gradle.kts",
@@ -519,8 +524,8 @@
     },
     {
       "path": "package.json",
-      "size": 11556,
-      "sha256": "3a5ceb3fc72d1b1381342fd5e0821941f63e34e8bb7adcd9d0a193441e8871fe"
+      "size": 11691,
+      "sha256": "2750476cc076fd8ae55a181bdac25722f56a2f3ee310e13530b7dfeb15393c57"
     },
     {
       "path": "README.md",
@@ -603,6 +608,11 @@
       "sha256": "40ed4ac2a59af478bd2ecfa9448b672e0505cb90d1d21cb1584db3073862dcf3"
     },
     {
+      "path": "src/deployment/fetch-adapter.js",
+      "size": 4518,
+      "sha256": "266abe13f9b98b72a2d0472dba466b190631f53e8f42c1c8ccd59c50ce6b79ea"
+    },
+    {
       "path": "src/deployment/persistence-mode.js",
       "size": 557,
       "sha256": "392cd6e61097a79e0d68d716256f3cbae9728adb8bab3a377c1658b836aa13fb"
@@ -671,6 +681,11 @@
       "path": "src/http/app.js",
       "size": 80450,
       "sha256": "a1f1dfe2fb1e1fecd1cdeb4574b47f5fa583a2721c1e763419195870adf53c66"
+    },
+    {
+      "path": "src/neon-function.js",
+      "size": 3640,
+      "sha256": "586da6fd8e43d836445a535468d0cd5b41631e858760a52b97c2cb0c674cffa8"
     },
     {
       "path": "src/repositories/memory-donation-workflow.js",
@@ -1136,6 +1151,11 @@
       "path": "tests/mobile-swap-matches-contract.test.mjs",
       "size": 2475,
       "sha256": "0bf377a2040228fd3c3831a31ef36833855d170e69f9f9bf64d2b5a44f6d5652"
+    },
+    {
+      "path": "tests/neon-fetch-adapter.test.mjs",
+      "size": 2592,
+      "sha256": "e98cc04f2886bfc4309bd1b32359f72b1e7909dee6ff1745a4915efce1fa6965"
     },
     {
       "path": "tests/neon-object-photo-storage.test.mjs",
