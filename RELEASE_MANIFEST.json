@@ -544,8 +544,8 @@
     },
     {
       "path": "src/http/app.js",
-      "size": 79896,
-      "sha256": "14c012c88c035b98044003082b82ac1c8a754759345ffe7787f1f2b729e8816e"
+      "size": 80012,
+      "sha256": "b0bd4b58f4e5df6ce5ab491c4ec65a10605a504a83c610dfb5b1d57cc9ad14d1"
     },
     {
       "path": "src/repositories/memory-donation-workflow.js",
@@ -829,8 +829,8 @@
     },
     {
       "path": "tests/http-exchange-journey.test.mjs",
-      "size": 5356,
-      "sha256": "5515e789e286c33ab9fc59165a565abe7775e6a1bcb2573f2dba81a4a14a41e3"
+      "size": 6003,
+      "sha256": "f9a4d44f1adc123c7cef5839eb78ce428560920bd43cafa86b549e87dc1797e1"
     },
     {
       "path": "tests/listing-mode-exchange-guard.test.mjs",
