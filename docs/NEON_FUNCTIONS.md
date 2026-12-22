@@ -13,7 +13,7 @@ The function slug is permanent once first deployed. The intended slug is `api`; 
 - Request bodies and SSE response bodies remain streamed.
 - Neon SSE uses bounded PostgreSQL cursor polling (`TROC_SSE_POLL_INTERVAL_MS`, default 1200 ms), not a pinned `LISTEN` connection. The cursor is initialized before streaming, messages are delivered in ascending ID order, and cancellation clears the next poll.
 - The classic Node server retains its existing PostgreSQL `LISTEN/NOTIFY` implementation; the polling adapter is applied only by the Neon Function entrypoint.
-- The function does not start the classic server, maintenance worker or notification-delivery worker. Those background responsibilities must be scheduled or moved to durable triggers before production launch.
+- The function does not start the classic server or process-local maintenance workers. Durable maintenance runs through a native Neon Function Trigger; the notification worker is invoked by that trigger when a delivery gateway is configured.
 
 ## Branch and deployment safeguards
 
@@ -33,10 +33,11 @@ The Neon entrypoint injects a PostgreSQL-backed atomic limiter for login and pas
 ## Shared security and scheduled operations
 
 - Authentication throttling uses PostgreSQL atomic reservations, so multiple Neon instances share the same attempt window. Migration 039_shared_auth_rate_limit.sql must be applied before this function revision is deployed.
-- Neon Functions do not start the classic process-local workers. The function exposes POST /internal/scheduled-tasks, protected by the TROC_SCHEDULED_TASK_SECRET bearer secret.
-- An external scheduler must call that endpoint periodically (recommended every 60 seconds). Each invocation runs bounded exchange expiry and, when NOTIFICATION_DELIVERY_URL is configured, the leased notification outbox worker.
+- Neon Functions do not start the classic process-local workers. The endpoint POST /internal/scheduled-tasks accepts only verified Neon schedule-trigger deliveries through `parseTriggerDelivery`; it does not use a manually managed bearer secret.
+- After the test function is deployed, create a native Neon schedule trigger on the test branch: name `troc-maintenance`, function slug `api`, function path `/internal/scheduled-tasks`, cron `* * * * *` (UTC). This runs every minute. Do not create the trigger before the function exists, and do not enable it on production without explicit approval.
+- Each invocation runs bounded exchange expiry and, when NOTIFICATION_DELIVERY_URL is configured, the leased notification outbox worker, plus cleanup of expired authentication limiter buckets.
 - Outbox claims use PostgreSQL leases and FOR UPDATE SKIP LOCKED; overlapping invocations are safe and abandoned leases can be reclaimed. Delivery is at-least-once, so the downstream gateway must honor the Idempotency-Key header.
-- The scheduler is not active merely because the endpoint exists. Before public launch, configure the secret and a real scheduler, then verify repeated calls, overlap, retries, and expiry on the test branch.
+- A deployed function does not mean the schedule is active. Verify the trigger is enabled and has a `next_run_at`, then inspect function logs and confirm repeated calls, overlap, retries, and expiry on the test branch.
 
 ## Android configuration
 
