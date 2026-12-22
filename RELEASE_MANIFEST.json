@@ -323,6 +323,11 @@
       "sha256": "fef3b7d77758cff4b692e4e061d4475c1c12b7f8320fc8c04dce7610740e38e7"
     },
     {
+      "path": "docs/NEON_PRIVATE_PHOTO_STORAGE.md",
+      "size": 2440,
+      "sha256": "b3b87cd04dbb6525211e939a3799bd42da3356166d6b7b9e949bbf175288b256"
+    },
+    {
       "path": "docs/NOTIFICATION_OUTBOX_LEASES.md",
       "size": 1036,
       "sha256": "7e18a7eb81a6c1b936be4d30a64ba21812adc632ea24d8a82f53d117ae05f64d"
@@ -408,14 +413,14 @@
       "sha256": "8446143034d01f0ad3928a14793b219c9534f208610400eb0b5627be5ee040a1"
     },
     {
-      "path": "mobile/android/app/src/main/res/drawable/launch_background.xml",
-      "size": 434,
-      "sha256": "94433756fe10005ddd6fc55cc5c0b1e9f3c10b66a08ceac795ece6713d34e28a"
-    },
-    {
       "path": "mobile/android/app/src/main/res/drawable-v21/launch_background.xml",
       "size": 438,
       "sha256": "7ca6d5cec2169c5a98661a119db23a6f3399c8fef2256ff04f3a642831282478"
+    },
+    {
+      "path": "mobile/android/app/src/main/res/drawable/launch_background.xml",
+      "size": 434,
+      "sha256": "94433756fe10005ddd6fc55cc5c0b1e9f3c10b66a08ceac795ece6713d34e28a"
     },
     {
       "path": "mobile/android/app/src/main/res/mipmap-hdpi/ic_launcher.png",
@@ -443,14 +448,14 @@
       "sha256": "3c34e1f298d0c9ea3455d46db6b7759c8211a49e9ec6e44b635fc5c87dfb4180"
     },
     {
-      "path": "mobile/android/app/src/main/res/values/styles.xml",
-      "size": 996,
-      "sha256": "937d7c82f539c72eb94fd3a3773f29b3d3fef1997213c92cb632298cedf4bda9"
-    },
-    {
       "path": "mobile/android/app/src/main/res/values-night/styles.xml",
       "size": 995,
       "sha256": "8c5bad5152f217e837519f9c15211d19f39bd45f5f67faf6dd81cb4b299e518f"
+    },
+    {
+      "path": "mobile/android/app/src/main/res/values/styles.xml",
+      "size": 996,
+      "sha256": "937d7c82f539c72eb94fd3a3773f29b3d3fef1997213c92cb632298cedf4bda9"
     },
     {
       "path": "mobile/android/app/src/profile/AndroidManifest.xml",
@@ -463,14 +468,14 @@
       "sha256": "6a26dba2cb8dfba1e74f540b0d17a89d96c1301d3c3bfda14348bed257fddcba"
     },
     {
-      "path": "mobile/android/gradle/wrapper/gradle-wrapper.properties",
-      "size": 202,
-      "sha256": "b6af85f4d33860b32baaa0b95368061157e4374b190b81cb658f8757b2db88df"
-    },
-    {
       "path": "mobile/android/gradle.properties",
       "size": 300,
       "sha256": "0f82b18017fba6bb5ce3aa4b2d1a00c9382fc8aae7b1d9326e44b18abd66d80b"
+    },
+    {
+      "path": "mobile/android/gradle/wrapper/gradle-wrapper.properties",
+      "size": 202,
+      "sha256": "b6af85f4d33860b32baaa0b95368061157e4374b190b81cb658f8757b2db88df"
     },
     {
       "path": "mobile/android/settings.gradle.kts",
@@ -774,8 +779,8 @@
     },
     {
       "path": "src/server.js",
-      "size": 5845,
-      "sha256": "04afa8d366171191686f98a2ab7341ebd5fc996993b30a8018471b1d7f2b8025"
+      "size": 7151,
+      "sha256": "2f9b87e9d6e6be929aae5c44e08afcad23409067cc7e2262e7b8742d11ff7e7c"
     },
     {
       "path": "src/services/http-notification-provider.js",
@@ -786,6 +791,11 @@
       "path": "src/services/maintenance-worker.js",
       "size": 674,
       "sha256": "e3029260a88667f537effe53b4ac8ae7ef415973dd69f58805b927a09e9a5708"
+    },
+    {
+      "path": "src/services/neon-object-photo-storage.js",
+      "size": 4458,
+      "sha256": "e7449d768f9eef0ed37fa1698c7ac02065e3fd3079fd419d58432563e681b57e"
     },
     {
       "path": "src/services/notification-delivery-worker.js",
@@ -1121,6 +1131,11 @@
       "path": "tests/mobile-swap-matches-contract.test.mjs",
       "size": 2475,
       "sha256": "0bf377a2040228fd3c3831a31ef36833855d170e69f9f9bf64d2b5a44f6d5652"
+    },
+    {
+      "path": "tests/neon-object-photo-storage.test.mjs",
+      "size": 2807,
+      "sha256": "e5388acf5b0019c59eccd5ec423df2135fb8105e1579c433cb2d9a9e38886c71"
     },
     {
       "path": "tests/notification-delivery-worker.test.mjs",

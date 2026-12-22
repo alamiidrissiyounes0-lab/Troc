@@ -6,6 +6,7 @@ import { startMaintenanceWorker } from './services/maintenance-worker.js';
 import { startNotificationDeliveryWorker } from './services/notification-delivery-worker.js';
 import { createHttpNotificationProvider } from './services/http-notification-provider.js';
 import { createPrivatePhotoStorage } from './services/private-photo-storage.js';
+import { createNeonObjectPhotoStorage } from './services/neon-object-photo-storage.js';
 import { createHttpEmbeddingProvider } from './services/semantic-matching-provider.js';
 import { resolvePersistenceMode } from './deployment/persistence-mode.js';
 
@@ -51,7 +52,28 @@ if (process.env.NOTIFICATION_DELIVERY_URL) {
 process.on('SIGTERM', () => { stopNotificationDelivery(); stopMaintenance(); server.close(() => process.exit(0)); });
 process.on('SIGINT', () => { stopNotificationDelivery(); stopMaintenance(); server.close(() => process.exit(0)); });
 const authService = createAuthService({ repository });
-const photoStorage = createPrivatePhotoStorage({ rootDirectory: process.env.PHOTO_STORAGE_ROOT ?? './var/private-photos' });
+const photoStorageDriver = process.env.PHOTO_STORAGE_DRIVER ?? 'local';
+let photoStorage;
+if (photoStorageDriver === 'neon-s3') {
+  photoStorage = createNeonObjectPhotoStorage({
+    // Neon injects AWS-standard S3 variables for each branch. Keep the
+    // NEON_STORAGE_* aliases for explicit host configuration/backward compatibility.
+    endpoint: process.env.AWS_ENDPOINT_URL_S3 ?? process.env.NEON_STORAGE_ENDPOINT,
+    region: process.env.AWS_REGION ?? process.env.NEON_STORAGE_REGION,
+    bucket: process.env.NEON_STORAGE_BUCKET ?? process.env.TROC_PHOTO_BUCKET ?? 'troc-photos',
+    accessKeyId: process.env.AWS_ACCESS_KEY_ID ?? process.env.NEON_STORAGE_ACCESS_KEY_ID,
+    secretAccessKey: process.env.AWS_SECRET_ACCESS_KEY ?? process.env.NEON_STORAGE_SECRET_ACCESS_KEY
+  });
+  process.stdout.write('TROC photo storage: private Neon object storage enabled\\n');
+} else if (photoStorageDriver === 'local') {
+  if (persistenceMode === 'postgresql' && process.env.NODE_ENV === 'production') {
+    throw new Error('PRODUCTION_REQUIRES_PERSISTENT_PHOTO_STORAGE');
+  }
+  photoStorage = createPrivatePhotoStorage({ rootDirectory: process.env.PHOTO_STORAGE_ROOT ?? './var/private-photos' });
+  process.stdout.write('TROC photo storage: local filesystem (development only)\\n');
+} else {
+  throw new Error('UNSUPPORTED_PHOTO_STORAGE_DRIVER');
+}
 const semanticEmbedder = createHttpEmbeddingProvider({ endpoint: process.env.TROC_EMBEDDINGS_URL, apiKey: process.env.TROC_EMBEDDINGS_API_KEY, model: process.env.TROC_EMBEDDINGS_MODEL ?? 'text-embedding-3-small' });
 const handler = createHandler({ repository, authService, photoStorage, semanticEmbedder });
 process.stdout.write(`TROC semantic matching: ${semanticEmbedder ? 'embedding provider configured' : 'disabled (configure TROC_EMBEDDINGS_URL and TROC_EMBEDDINGS_API_KEY)'}\n`);
