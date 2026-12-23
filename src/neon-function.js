@@ -9,6 +9,8 @@ import { createHttpNotificationProvider } from './services/http-notification-pro
 import { createScheduledTasksHandler } from './deployment/scheduled-tasks.js';
 import { createPostgresPollingMessageSubscription } from './deployment/postgres-polling-subscription.js';
 import { attachDatabasePool } from '@neon/functions';
+import { isIP } from 'node:net';
+import { hasValidEdgeSecret } from './security/edge-gateway-auth.js';
 
 if (!process.env.DATABASE_URL) throw new Error('NEON_FUNCTION_DATABASE_URL_REQUIRED');
 
@@ -103,7 +105,7 @@ const semanticEmbedder = createHttpEmbeddingProvider({
   model: process.env.TROC_EMBEDDINGS_MODEL ?? 'text-embedding-3-small'
 });
 const nodeHandler = createHandler({ repository, authService, photoStorage, semanticEmbedder });
-const fetchApi = createFetchHandler(nodeHandler);
+const fetchApi = createFetchHandler(nodeHandler, { trustedClientIp: true });
 
 const notificationProvider = process.env.NOTIFICATION_DELIVERY_URL
   ? createHttpNotificationProvider({ endpoint: process.env.NOTIFICATION_DELIVERY_URL, bearerToken: process.env.NOTIFICATION_DELIVERY_TOKEN })
@@ -125,5 +127,18 @@ export default async function fetchHandler(request) {
   if (url.pathname === '/internal/scheduled-tasks') {
     return scheduledTasks(request);
   }
-  return fetchApi(request);
+
+  // Ordinary public API traffic must pass through the trusted Cloudflare Worker.
+  if (!hasValidEdgeSecret(request.headers.get('x-troc-edge-secret'), process.env.TROC_EDGE_SHARED_SECRET)) {
+    return Response.json({ error: 'EDGE_GATEWAY_REQUIRED' }, { status: 403 });
+  }
+  const clientIp = request.headers.get('x-troc-client-ip');
+  if (!clientIp || !isIP(clientIp)) {
+    return Response.json({ error: 'TRUSTED_CLIENT_IP_REQUIRED' }, { status: 400 });
+  }
+
+  // Strip the shared secret before the request reaches application code.
+  const headers = new Headers(request.headers);
+  headers.delete('x-troc-edge-secret');
+  return fetchApi(new Request(request, { headers }));
 }
