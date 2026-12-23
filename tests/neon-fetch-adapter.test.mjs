@@ -62,3 +62,28 @@ test('Fetch adapter keeps SSE responses open and cleans up on client cancellatio
   assert.equal(responseClosed, true);
   assert.equal(requestAborted, true);
 });
+
+
+test('Fetch adapter uses the edge IP only when the caller explicitly enables trusted mode', async () => {
+  const observed = [];
+  const ordinary = createFetchHandler(async (req, res) => {
+    observed.push(req.socket.remoteAddress);
+    res.writeHead(204); res.end();
+  });
+  const trusted = createFetchHandler(async (req, res) => {
+    observed.push(req.socket.remoteAddress);
+    res.writeHead(204); res.end();
+  }, { trustedClientIp: true });
+
+  await ordinary(new Request('https://troc.example/api/health', {
+    headers: { 'x-troc-client-ip': '203.0.113.10' }
+  }));
+  await trusted(new Request('https://troc.example/api/health', {
+    headers: { 'x-troc-client-ip': '203.0.113.11' }
+  }));
+  await trusted(new Request('https://troc.example/api/health', {
+    headers: { 'x-troc-client-ip': 'not-an-ip' }
+  }));
+
+  assert.deepEqual(observed, ['unknown', '203.0.113.11', 'unknown']);
+});
