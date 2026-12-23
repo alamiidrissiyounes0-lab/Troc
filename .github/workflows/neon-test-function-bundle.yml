@@ -30,16 +30,12 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p /tmp/troc-neon-function
-          npx --yes esbuild@0.25.12 src/neon-function.js --bundle --platform=node --target=node24 --format=esm --packages=external --minify --outfile=/tmp/troc-neon-function/index.js
+          npx --yes esbuild@0.25.12 src/neon-function.js --bundle --platform=node --target=node24 --format=esm --packages=bundle --external:pg-native --minify --outfile=/tmp/troc-neon-function/index.js
           cat > /tmp/troc-neon-function/package.json <<'EOF'
           {
             "name": "troc-neon-function",
             "private": true,
-            "type": "module",
-            "dependencies": {
-              "@neon/functions": "^0.11.0",
-              "pg": "^8.16.3"
-            }
+            "type": "module"
           }
           EOF
           cd /tmp/troc-neon-function
