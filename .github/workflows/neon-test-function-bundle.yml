@@ -29,6 +29,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          mkdir -p /tmp/troc-neon-function
           npx --yes esbuild@0.25.12 src/neon-function.js --bundle --platform=node --target=node24 --format=esm --packages=external --minify --outfile=/tmp/troc-neon-function/index.js
           cat > /tmp/troc-neon-function/package.json <<'EOF'
           {
