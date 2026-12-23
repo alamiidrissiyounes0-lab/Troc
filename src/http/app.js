@@ -221,7 +221,7 @@ export function createHandler({ repository, authService, photoStorage = null, se
       const matches = findSwapMatches({
         listings,
         userId: actor.id,
-        minScore: Number.isFinite(parsedMinScore) ? Math.max(0, Math.min(100, parsedMinScore)) : 25,
+        minScore: Number.isFinite(parsedMinScore) ? Math.max(1, Math.min(100, parsedMinScore)) : 25,
         maxChainSize: Number.isFinite(parsedMaxChainSize) ? Math.max(3, Math.min(4, parsedMaxChainSize)) : 4,
         maxResults: Number.isFinite(parsedMaxResults) ? Math.max(1, Math.min(50, parsedMaxResults)) : 20
       });
