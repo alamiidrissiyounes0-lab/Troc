@@ -14,7 +14,8 @@ export default {
 
     const origin = new URL(env.NEON_ORIGIN_URL);
     if (origin.protocol !== 'https:') return Response.json({ error: 'INVALID_NEON_ORIGIN' }, { status: 503 });
-    const basePath = origin.pathname.replace(/\\/+$/, '');
+    let basePath = origin.pathname;
+    while (basePath.endsWith('/')) basePath = basePath.slice(0, -1);
     const target = new URL(basePath + incomingUrl.pathname + incomingUrl.search, origin.origin);
     const headers = new Headers(request.headers);
     headers.delete("x-troc-edge-secret");
