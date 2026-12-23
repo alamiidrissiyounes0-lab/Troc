@@ -409,8 +409,8 @@
     },
     {
       "path": "edge/cloudflare-worker/src/index.js",
-      "size": 1080,
-      "sha256": "40bb31551cbaea26739a5c08d20edeb798ccfe977d92bdd61f82a3ba208cb4fa"
+      "size": 1350,
+      "sha256": "8e0f81511c7a830eb113d3fa463a72d4909cf0ce2b97af05b929c3cc683827f8"
     },
     {
       "path": "edge/cloudflare-worker/wrangler.toml",
@@ -954,8 +954,8 @@
     },
     {
       "path": "tests/cloudflare-edge-worker.test.mjs",
-      "size": 3024,
-      "sha256": "59f495fb4c0b3e8586143ae86537223188e0e6a173d730cb2cf986e16b3902d8"
+      "size": 3033,
+      "sha256": "f35de48bcc6b084a9d31e5fae3f467366061ce2c77a92af44c87a622b0175aae"
     },
     {
       "path": "tests/community-safety.test.mjs",
