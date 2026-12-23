@@ -9,8 +9,8 @@
     },
     {
       "path": ".github/workflows/android-platform.yml",
-      "size": 2424,
-      "sha256": "ec3b413322ae3e536e7af13d35e13814eed3f4e054d28aa96c49d555d0748fa3"
+      "size": 2500,
+      "sha256": "02b60d6a51885b1cdbcbfe52e4426cccf50b3e9f378d8e49bfd925726ad77b52"
     },
     {
       "path": ".github/workflows/ci.yml",
@@ -243,6 +243,11 @@
       "sha256": "0d5ec40666470e84cc59a855bc08680b88a1b198e25ff5942df93cd823b7c3b8"
     },
     {
+      "path": "docs/ANDROID_RELEASE_SIGNING.md",
+      "size": 1148,
+      "sha256": "a65825a04cef269cc4209309bd465f92fabfef510a45530b1d439ecb306f2c47"
+    },
+    {
       "path": "docs/ANDROID-DEMO.md",
       "size": 2565,
       "sha256": "97fee6e40e4e870b8b69eea77fcc20957ca9036060cf7c0618d59b789532a09c"
@@ -251,6 +256,11 @@
       "path": "docs/AUTHENTICATION.md",
       "size": 2559,
       "sha256": "736a1d18db5d41eb1ae8a07be0bd0955258b8bf63a62802d6d39e247d7a3eb12"
+    },
+    {
+      "path": "docs/CLOUDFLARE_EDGE.md",
+      "size": 2911,
+      "sha256": "deabe2a50ce9deda71c7cf4d7565c84d9e9a6debbf91eb78ca43e34f856a9d57"
     },
     {
       "path": "docs/CONTINUITY_2026-12-20.md",
@@ -403,14 +413,24 @@
       "sha256": "d9a8d9078752d568e2bcd26bdccbcccb267284496cb3dbd4837ed51f5cae2454"
     },
     {
+      "path": "edge/cloudflare-worker/src/index.js",
+      "size": 1376,
+      "sha256": "e920a3a7ba51dcb1b169b51899fce04f949ce8cc7ef12fcf22674d85025680e3"
+    },
+    {
+      "path": "edge/cloudflare-worker/wrangler.toml",
+      "size": 102,
+      "sha256": "cd67ea1fc4b0e2472e313394bfbe93afd74de6a2fca99ebf3c07253383e0159f"
+    },
+    {
       "path": "mobile/android/.gitignore",
       "size": 253,
       "sha256": "b027c9de1011765c015e5819bf857c0d75bfcd0886fb01721c091159012e50f1"
     },
     {
       "path": "mobile/android/app/build.gradle.kts",
-      "size": 1772,
-      "sha256": "a3e58db4dbf4645a7521a7db3bb182f1cdbe926a81bf663bf3774eaf96fdd910"
+      "size": 2828,
+      "sha256": "a82ac26bc5079f5614121a9b86a588defa67f13997475a29deaac8cb9feb3f0c"
     },
     {
       "path": "mobile/android/app/src/debug/AndroidManifest.xml",
@@ -428,14 +448,14 @@
       "sha256": "8446143034d01f0ad3928a14793b219c9534f208610400eb0b5627be5ee040a1"
     },
     {
-      "path": "mobile/android/app/src/main/res/drawable-v21/launch_background.xml",
-      "size": 438,
-      "sha256": "7ca6d5cec2169c5a98661a119db23a6f3399c8fef2256ff04f3a642831282478"
-    },
-    {
       "path": "mobile/android/app/src/main/res/drawable/launch_background.xml",
       "size": 434,
       "sha256": "94433756fe10005ddd6fc55cc5c0b1e9f3c10b66a08ceac795ece6713d34e28a"
+    },
+    {
+      "path": "mobile/android/app/src/main/res/drawable-v21/launch_background.xml",
+      "size": 438,
+      "sha256": "7ca6d5cec2169c5a98661a119db23a6f3399c8fef2256ff04f3a642831282478"
     },
     {
       "path": "mobile/android/app/src/main/res/mipmap-hdpi/ic_launcher.png",
@@ -463,14 +483,14 @@
       "sha256": "3c34e1f298d0c9ea3455d46db6b7759c8211a49e9ec6e44b635fc5c87dfb4180"
     },
     {
-      "path": "mobile/android/app/src/main/res/values-night/styles.xml",
-      "size": 995,
-      "sha256": "8c5bad5152f217e837519f9c15211d19f39bd45f5f67faf6dd81cb4b299e518f"
-    },
-    {
       "path": "mobile/android/app/src/main/res/values/styles.xml",
       "size": 996,
       "sha256": "937d7c82f539c72eb94fd3a3773f29b3d3fef1997213c92cb632298cedf4bda9"
+    },
+    {
+      "path": "mobile/android/app/src/main/res/values-night/styles.xml",
+      "size": 995,
+      "sha256": "8c5bad5152f217e837519f9c15211d19f39bd45f5f67faf6dd81cb4b299e518f"
     },
     {
       "path": "mobile/android/app/src/profile/AndroidManifest.xml",
@@ -483,14 +503,14 @@
       "sha256": "6a26dba2cb8dfba1e74f540b0d17a89d96c1301d3c3bfda14348bed257fddcba"
     },
     {
-      "path": "mobile/android/gradle.properties",
-      "size": 300,
-      "sha256": "0f82b18017fba6bb5ce3aa4b2d1a00c9382fc8aae7b1d9326e44b18abd66d80b"
-    },
-    {
       "path": "mobile/android/gradle/wrapper/gradle-wrapper.properties",
       "size": 202,
       "sha256": "b6af85f4d33860b32baaa0b95368061157e4374b190b81cb658f8757b2db88df"
+    },
+    {
+      "path": "mobile/android/gradle.properties",
+      "size": 300,
+      "sha256": "0f82b18017fba6bb5ce3aa4b2d1a00c9382fc8aae7b1d9326e44b18abd66d80b"
     },
     {
       "path": "mobile/android/settings.gradle.kts",
@@ -529,8 +549,8 @@
     },
     {
       "path": "package.json",
-      "size": 12066,
-      "sha256": "d0efcec5c81e63926beec17b729593c23ea31e3bcd4f903934f5ac0d5f1c3164"
+      "size": 12271,
+      "sha256": "a05597914c9638cf2b9d06198ca514379f2081c2491e8daf38862227de835709"
     },
     {
       "path": "README.md",
@@ -614,8 +634,8 @@
     },
     {
       "path": "src/deployment/fetch-adapter.js",
-      "size": 4518,
-      "sha256": "39eb4defea046cb6aa3f47805a46774d70db36d8e75cf3d85bef37d5de576065"
+      "size": 4734,
+      "sha256": "27d9c5dec6d5a7117e493383328ec74451fdc9ae3a4161af743bd1d466c157f5"
     },
     {
       "path": "src/deployment/persistence-mode.js",
@@ -689,18 +709,18 @@
     },
     {
       "path": "src/domain/swap-matching.js",
-      "size": 10145,
-      "sha256": "9d6287a79cccc559dc7f08db54efc464781b4e4bf3c48b2884a7ddffea6a26d9"
+      "size": 10407,
+      "sha256": "f2eb4da6b2de92f8d5169bd5f06c1eb2fbbc0069cdcc93c1e0f7cc66bf44ab21"
     },
     {
       "path": "src/http/app.js",
       "size": 80450,
-      "sha256": "a1f1dfe2fb1e1fecd1cdeb4574b47f5fa583a2721c1e763419195870adf53c66"
+      "sha256": "79cccee636583960bdcbea5b61f3be2661ca468d56fdcd4472ab811ba028101e"
     },
     {
       "path": "src/neon-function.js",
-      "size": 5856,
-      "sha256": "42baf2522b01c64e6dd764789bf0a0425a3df97ed27e72dc6d5c1c9cb048fbf9"
+      "size": 6470,
+      "sha256": "7f0564f72e4bd4cd4757e49919349e269448f26a3fd7a163d19a1af11d9ba29c"
     },
     {
       "path": "src/repositories/memory-donation-workflow.js",
@@ -806,6 +826,11 @@
       "path": "src/security/credentials.js",
       "size": 2433,
       "sha256": "715236a71f2ca63ec552a25fd41145e99e39effab3b4cd9bf2d53f41272b6c29"
+    },
+    {
+      "path": "src/security/edge-gateway-auth.js",
+      "size": 1004,
+      "sha256": "df3e85a7fba40844e50587426b387041169cb964d728a4938bbdfa51b0727e44"
     },
     {
       "path": "src/security/login-rate-limiter.js",
@@ -933,6 +958,11 @@
       "sha256": "119f2c4ee28e647133a9ce6e54d45e07260d2941785dc9de598e361be98c358c"
     },
     {
+      "path": "tests/cloudflare-edge-worker.test.mjs",
+      "size": 3033,
+      "sha256": "f35de48bcc6b084a9d31e5fae3f467366061ce2c77a92af44c87a622b0175aae"
+    },
+    {
       "path": "tests/community-safety.test.mjs",
       "size": 4205,
       "sha256": "d99cbdbf8aedc370d8d65f48184c36c3c2dec821638794115dd1d13cf60fa095"
@@ -941,6 +971,11 @@
       "path": "tests/donation-workflow.test.mjs",
       "size": 3293,
       "sha256": "ff233d7a35554db53e7a48b7fbb861ccfb522baf9e7c6bfc20eaaac300cb6cf4"
+    },
+    {
+      "path": "tests/edge-gateway-auth.test.mjs",
+      "size": 1754,
+      "sha256": "8a209b9290f5ad3d16274275fef5aa6d3f9197295dcc2cf158dd9d8dbc029208"
     },
     {
       "path": "tests/exchange-expiry.test.mjs",
@@ -1174,8 +1209,8 @@
     },
     {
       "path": "tests/neon-fetch-adapter.test.mjs",
-      "size": 2592,
-      "sha256": "c529a0aceeeb609f61f547ac1b827c7580cbae42a6aa42e4d85d36e34297f806"
+      "size": 3487,
+      "sha256": "df16cfc06b9fa5bc3838e3de5eee892f23df69b40aa222c0c9aaac0efa6aeb27"
     },
     {
       "path": "tests/neon-object-photo-storage.test.mjs",
@@ -1359,13 +1394,13 @@
     },
     {
       "path": "tests/swap-matching-http.test.mjs",
-      "size": 14803,
-      "sha256": "5b9c76e319c900ee16befbd4649209bc3aff708c3963d0020caae03c4381836b"
+      "size": 16262,
+      "sha256": "5a9e5644995db9976a74b480c93fc158756d68a7897e4057426693fe3a8975e8"
     },
     {
       "path": "tests/swap-matching.test.mjs",
-      "size": 12083,
-      "sha256": "4ca9672b4b7113e592ca9adcf6202cea77a76f63da0b5db8efaaa411a67dc33f"
+      "size": 12922,
+      "sha256": "e15f0a20d95269fb5c92e889e6ac707e16c945bada537c87f66d664481683961"
     },
     {
       "path": "tests/transfer-confirmation-ui-contract.test.mjs",
