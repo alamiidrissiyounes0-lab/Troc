@@ -29,8 +29,36 @@ android {
         versionName = flutter.versionName
     }
 
+    val releaseStoreFile = System.getenv("TROC_ANDROID_STORE_FILE")
+    val releaseStorePassword = System.getenv("TROC_ANDROID_STORE_PASSWORD")
+    val releaseKeyAlias = System.getenv("TROC_ANDROID_KEY_ALIAS")
+    val releaseKeyPassword = System.getenv("TROC_ANDROID_KEY_PASSWORD")
+    val releaseSigningValues = listOf(
+        releaseStoreFile,
+        releaseStorePassword,
+        releaseKeyAlias,
+        releaseKeyPassword
+    )
+    val releaseSigningConfigured = releaseSigningValues.all { !it.isNullOrBlank() }
+    require(releaseSigningValues.all { it.isNullOrBlank() } || releaseSigningConfigured) {
+        "Android release signing requires all four TROC_ANDROID_* environment variables."
+    }
+
+    if (releaseSigningConfigured) {
+        signingConfigs.create("release") {
+            storeFile = file(releaseStoreFile!!)
+            storePassword = releaseStorePassword
+            keyAlias = releaseKeyAlias
+            keyPassword = releaseKeyPassword
+        }
+    }
+
     buildTypes {
         release {
+            // Never sign a distributable release with the public debug key.
+            if (releaseSigningConfigured) {
+                signingConfig = signingConfigs.getByName("release")
+            }
             // TODO: Add your own signing config for the release build.
             // Signing with the debug keys for now, so `flutter run --release` works.
             signingConfig = signingConfigs.getByName("debug")
