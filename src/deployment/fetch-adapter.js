@@ -1,5 +1,6 @@
 import { EventEmitter } from 'node:events';
 import { Readable } from 'node:stream';
+import { isIP } from 'node:net';
 
 const HOP_BY_HOP_HEADERS = new Set([
   'connection', 'keep-alive', 'proxy-authenticate', 'proxy-authorization',
@@ -14,7 +15,7 @@ function requestHeaders(headers) {
  * Adapts the existing Node-style TROC HTTP handler to the Web Fetch contract
  * required by Neon Functions. Request bodies and response streams stay streamed.
  */
-export function createFetchHandler(nodeHandler) {
+export function createFetchHandler(nodeHandler, { trustedClientIp = false } = {}) {
   if (typeof nodeHandler !== 'function') throw new TypeError('NODE_HTTP_HANDLER_REQUIRED');
 
   return async function fetchHandler(request) {
@@ -27,9 +28,10 @@ export function createFetchHandler(nodeHandler) {
     const parsedUrl = new URL(request.url);
     incoming.url = parsedUrl.pathname + parsedUrl.search;
     incoming.headers = requestHeaders(request.headers);
-    // Do not trust caller-supplied forwarding headers as an authenticated IP.
-    // A shared, durable login limiter is a separate production-hardening task.
-    incoming.socket = { remoteAddress: 'unknown' };
+    // Only enable this option after the deployment entrypoint has authenticated
+    // its trusted edge gateway. Never trust generic forwarding headers by default.
+    const edgeClientIp = trustedClientIp ? request.headers.get('x-troc-client-ip') : null;
+    incoming.socket = { remoteAddress: edgeClientIp && isIP(edgeClientIp) ? edgeClientIp : 'unknown' };
 
     const outgoing = new EventEmitter();
     let status = 200;
