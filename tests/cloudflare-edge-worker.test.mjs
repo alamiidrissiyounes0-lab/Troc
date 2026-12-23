@@ -54,7 +54,7 @@ test('Worker overwrites spoofable identity headers and proxies method, query and
 
   assert.equal(response.status, 202);
   assert.equal(await response.text(), 'proxied');
-  assert.equal(forwarded.url, 'https://neon.example/api/v1/listings?limit=4');
+  assert.equal(forwarded.url, 'https://neon.example/function/api/v1/listings?limit=4');
   assert.equal(forwarded.method, 'POST');
   assert.equal(forwarded.headers.get('x-troc-client-ip'), '203.0.113.7');
   assert.equal(forwarded.headers.get('x-troc-edge-secret'), 'server-secret');
