@@ -9,6 +9,9 @@ on:
       - 'mobile/lib/**'
       - 'mobile/pubspec.yaml'
       - 'mobile/pubspec.lock'
+      - 'src/**'
+      - 'edge/**'
+      - 'tests/**'
   workflow_dispatch:
 
 permissions:
