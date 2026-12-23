@@ -33,9 +33,13 @@ jobs:
           set -euo pipefail
           mkdir -p /tmp/troc-neon-function
           npx --yes esbuild@0.25.12 src/neon-function.js --bundle --platform=node --target=node24 --format=esm --packages=bundle --external:pg-native --minify --outfile=/tmp/troc-neon-function/index.js
+          # The bundled HTTP app resolves the project version from ../../package.json.
+          # In Neon Functions the bundle root is /opt/function, so keep that metadata beside index.js.
+          sed -i 's#../../package.json#./package.json#g' /tmp/troc-neon-function/index.js
           cat > /tmp/troc-neon-function/package.json <<'EOF'
           {
             "name": "troc-neon-function",
+            "version": "3.172.0",
             "private": true,
             "type": "module"
           }
