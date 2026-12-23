@@ -18,6 +18,11 @@
       "sha256": "e9c457e4fe8d1d39edcdda47dbcdc8a74d72917610a4a55499a17988778b952f"
     },
     {
+      "path": ".github/workflows/deploy-troc-edge-test.yml",
+      "size": 2268,
+      "sha256": "0baaf166c3106432d0b786119815fbbb3dc8fcc093fefd17a5a0580042a46e1c"
+    },
+    {
       "path": ".github/workflows/import-troc.yml",
       "size": 1515,
       "sha256": "556ee298991d96b11704ceb0368cc1ad1c761a4fe9430d2be8b3363549e59ed6"
