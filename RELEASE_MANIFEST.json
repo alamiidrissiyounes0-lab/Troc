@@ -253,6 +253,11 @@
       "sha256": "736a1d18db5d41eb1ae8a07be0bd0955258b8bf63a62802d6d39e247d7a3eb12"
     },
     {
+      "path": "docs/CLOUDFLARE_EDGE.md",
+      "size": 2911,
+      "sha256": "5b7a3ed832f1d6ca4137704b5d9dea7fe7c6376e40144619ea84e2bd63756c27"
+    },
+    {
       "path": "docs/CONTINUITY_2026-12-20.md",
       "size": 4951,
       "sha256": "ba9ce1cad620d58081fa3fa638e80db97756c4d5c9d4a46d301d26ecdd824ef1"
@@ -401,6 +406,16 @@
       "path": "docs/WEB_CLIENT_3_22.md",
       "size": 2312,
       "sha256": "d9a8d9078752d568e2bcd26bdccbcccb267284496cb3dbd4837ed51f5cae2454"
+    },
+    {
+      "path": "edge/cloudflare-worker/src/index.js",
+      "size": 1080,
+      "sha256": "ad264fb9379036b8b37884d9ace1b6013f8f71880b2b9110f7efc218c8a9d797"
+    },
+    {
+      "path": "edge/cloudflare-worker/wrangler.toml",
+      "size": 102,
+      "sha256": "34cffa7b97a204bb8681a715178440e1cc0c4a21f17279917640da91ab70af6e"
     },
     {
       "path": "mobile/android/.gitignore",
@@ -614,8 +629,8 @@
     },
     {
       "path": "src/deployment/fetch-adapter.js",
-      "size": 4518,
-      "sha256": "39eb4defea046cb6aa3f47805a46774d70db36d8e75cf3d85bef37d5de576065"
+      "size": 4565,
+      "sha256": "79a3d592950a870dbc3ae19b29c17dcd3664a510c52b097173151365b43a9cee"
     },
     {
       "path": "src/deployment/persistence-mode.js",
@@ -699,8 +714,8 @@
     },
     {
       "path": "src/neon-function.js",
-      "size": 5856,
-      "sha256": "42baf2522b01c64e6dd764789bf0a0425a3df97ed27e72dc6d5c1c9cb048fbf9"
+      "size": 6578,
+      "sha256": "135c70a6ff18ac797e38ca303ab9aa3a9d774325d7e87d1e1dbff30341219191"
     },
     {
       "path": "src/repositories/memory-donation-workflow.js",
@@ -806,6 +821,11 @@
       "path": "src/security/credentials.js",
       "size": 2433,
       "sha256": "715236a71f2ca63ec552a25fd41145e99e39effab3b4cd9bf2d53f41272b6c29"
+    },
+    {
+      "path": "src/security/edge-gateway-auth.js",
+      "size": 390,
+      "sha256": "bf5cbeb5e5c58b1bb3da891b07d21a6edee96a3e82980d641bba9609ab710981"
     },
     {
       "path": "src/security/login-rate-limiter.js",
@@ -933,6 +953,11 @@
       "sha256": "119f2c4ee28e647133a9ce6e54d45e07260d2941785dc9de598e361be98c358c"
     },
     {
+      "path": "tests/cloudflare-edge-worker.test.mjs",
+      "size": 3024,
+      "sha256": "fbc714032798e75e630624420042fdec6eca2e623d62204c9b95d0c68773bd3b"
+    },
+    {
       "path": "tests/community-safety.test.mjs",
       "size": 4205,
       "sha256": "d99cbdbf8aedc370d8d65f48184c36c3c2dec821638794115dd1d13cf60fa095"
@@ -941,6 +966,11 @@
       "path": "tests/donation-workflow.test.mjs",
       "size": 3293,
       "sha256": "ff233d7a35554db53e7a48b7fbb861ccfb522baf9e7c6bfc20eaaac300cb6cf4"
+    },
+    {
+      "path": "tests/edge-gateway-auth.test.mjs",
+      "size": 857,
+      "sha256": "11ab1e2fdad5035f7a42167aa4e8bddc3d19e68ac7a10b9f136d0e55b523872a"
     },
     {
       "path": "tests/exchange-expiry.test.mjs",
