@@ -39,3 +39,8 @@ Do not set these values until the owner approves test deployment. Never reuse th
 6. Build a new Android APK with the exact deployed `workers.dev` URL using build-time `TROC_API_URL`. No manual URL entry.
 
 No Worker, Neon Function, migration, or billing resource is created by this source change.
+
+
+## URL routing note
+
+The Worker preserves any path prefix configured in `NEON_ORIGIN_URL` before appending the incoming API path. Configure the exact Neon Function invocation URL, not only its hostname.
