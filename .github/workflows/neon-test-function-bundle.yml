@@ -57,20 +57,6 @@ jobs:
           if-no-files-found: error
           retention-days: 3
 
-      - name: Stage temporary base64 transfer chunks on this test branch
-        shell: bash
-        run: |
-          set -euo pipefail
-          mkdir -p .neon-transfer
-          base64 -w0 troc-neon-test-function.zip > /tmp/troc-neon-function.b64
-          split -b 12000 -d -a 2 /tmp/troc-neon-function.b64 .neon-transfer/chunk-
-          printf '%s\n' "Temporary deployment payload; remove after successful Neon test deployment." > .neon-transfer/README.txt
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add .neon-transfer
-          git commit -m "chore(neon): stage temporary test deployment transfer"
-          git push origin HEAD:ops/neon-test-function-bundle
-
       - name: Verify deployed Neon HTTPS handler is live
         shell: bash
         run: |
