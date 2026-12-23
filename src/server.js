@@ -2,6 +2,7 @@ import { createServer } from 'node:http';
 import { createHandler } from './http/app.js';
 import { createMemoryRepository } from './repositories/memory-repository.js';
 import { createAuthService } from './security/auth-service.js';
+import { createPostgresLoginRateLimiter } from './security/postgres-login-rate-limiter.js';
 import { startMaintenanceWorker } from './services/maintenance-worker.js';
 import { startNotificationDeliveryWorker } from './services/notification-delivery-worker.js';
 import { createHttpNotificationProvider } from './services/http-notification-provider.js';
@@ -11,10 +12,16 @@ import { createHttpEmbeddingProvider } from './services/semantic-matching-provid
 import { resolvePersistenceMode } from './deployment/persistence-mode.js';
 
 let repository;
+let authLimiters = null;
 const persistenceMode = resolvePersistenceMode(process.env);
 if (persistenceMode === 'postgresql') {
   const { Pool } = await import('pg');
   const pool = new Pool({ connectionString: process.env.DATABASE_URL, max: 10, ssl: process.env.PGSSL === 'true' ? { rejectUnauthorized: true } : undefined });
+  authLimiters = {
+    loginLimiter: createPostgresLoginRateLimiter({ pool, maxAttempts: 8 }),
+    passwordChangeLimiter: createPostgresLoginRateLimiter({ pool, maxAttempts: 5 }),
+    passwordChangeAccountLimiter: createPostgresLoginRateLimiter({ pool, maxAttempts: 10 })
+  };
   const core = (await import('./repositories/postgres-repository.js')).createPostgresRepository(pool);
   const auth = (await import('./repositories/postgres-auth-repository.js')).createPostgresAuthRepository(pool);
   const listings = (await import('./repositories/postgres-listing-repository.js')).createPostgresListingRepository(pool);
@@ -51,7 +58,7 @@ if (process.env.NOTIFICATION_DELIVERY_URL) {
 }
 process.on('SIGTERM', () => { stopNotificationDelivery(); stopMaintenance(); server.close(() => process.exit(0)); });
 process.on('SIGINT', () => { stopNotificationDelivery(); stopMaintenance(); server.close(() => process.exit(0)); });
-const authService = createAuthService({ repository });
+const authService = createAuthService({ repository, ...(authLimiters ?? {}) });
 const photoStorageDriver = process.env.PHOTO_STORAGE_DRIVER ?? 'local';
 let photoStorage;
 if (photoStorageDriver === 'neon-s3') {
