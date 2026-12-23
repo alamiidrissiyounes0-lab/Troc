@@ -255,7 +255,7 @@
     {
       "path": "docs/CLOUDFLARE_EDGE.md",
       "size": 2911,
-      "sha256": "5b7a3ed832f1d6ca4137704b5d9dea7fe7c6376e40144619ea84e2bd63756c27"
+      "sha256": "deabe2a50ce9deda71c7cf4d7565c84d9e9a6debbf91eb78ca43e34f856a9d57"
     },
     {
       "path": "docs/CONTINUITY_2026-12-20.md",
@@ -410,12 +410,12 @@
     {
       "path": "edge/cloudflare-worker/src/index.js",
       "size": 1080,
-      "sha256": "ad264fb9379036b8b37884d9ace1b6013f8f71880b2b9110f7efc218c8a9d797"
+      "sha256": "40bb31551cbaea26739a5c08d20edeb798ccfe977d92bdd61f82a3ba208cb4fa"
     },
     {
       "path": "edge/cloudflare-worker/wrangler.toml",
       "size": 102,
-      "sha256": "34cffa7b97a204bb8681a715178440e1cc0c4a21f17279917640da91ab70af6e"
+      "sha256": "cd67ea1fc4b0e2472e313394bfbe93afd74de6a2fca99ebf3c07253383e0159f"
     },
     {
       "path": "mobile/android/.gitignore",
@@ -630,7 +630,7 @@
     {
       "path": "src/deployment/fetch-adapter.js",
       "size": 4565,
-      "sha256": "79a3d592950a870dbc3ae19b29c17dcd3664a510c52b097173151365b43a9cee"
+      "sha256": "8f9a0090b5ce08807ea3790ff432a2eda393d42e69423fc6446207a67bc3b133"
     },
     {
       "path": "src/deployment/persistence-mode.js",
@@ -715,7 +715,7 @@
     {
       "path": "src/neon-function.js",
       "size": 6578,
-      "sha256": "135c70a6ff18ac797e38ca303ab9aa3a9d774325d7e87d1e1dbff30341219191"
+      "sha256": "f601aeffbfe62c855f37fb0c193688e9913c47c1b414253210128aa603dc9577"
     },
     {
       "path": "src/repositories/memory-donation-workflow.js",
@@ -825,7 +825,7 @@
     {
       "path": "src/security/edge-gateway-auth.js",
       "size": 390,
-      "sha256": "bf5cbeb5e5c58b1bb3da891b07d21a6edee96a3e82980d641bba9609ab710981"
+      "sha256": "aa9e990c0420d75527d036fd1a6e0b9936108f59a5651536d18afc42891b7bab"
     },
     {
       "path": "src/security/login-rate-limiter.js",
@@ -955,7 +955,7 @@
     {
       "path": "tests/cloudflare-edge-worker.test.mjs",
       "size": 3024,
-      "sha256": "fbc714032798e75e630624420042fdec6eca2e623d62204c9b95d0c68773bd3b"
+      "sha256": "59f495fb4c0b3e8586143ae86537223188e0e6a173d730cb2cf986e16b3902d8"
     },
     {
       "path": "tests/community-safety.test.mjs",
@@ -970,7 +970,7 @@
     {
       "path": "tests/edge-gateway-auth.test.mjs",
       "size": 857,
-      "sha256": "11ab1e2fdad5035f7a42167aa4e8bddc3d19e68ac7a10b9f136d0e55b523872a"
+      "sha256": "bcc0cb9c6a25bc283401e8abc42668e49c50b36fa33a3a5282ad6a6590e8e4a9"
     },
     {
       "path": "tests/exchange-expiry.test.mjs",
