@@ -709,13 +709,13 @@
     },
     {
       "path": "src/domain/swap-matching.js",
-      "size": 10145,
-      "sha256": "9d6287a79cccc559dc7f08db54efc464781b4e4bf3c48b2884a7ddffea6a26d9"
+      "size": 10407,
+      "sha256": "f2eb4da6b2de92f8d5169bd5f06c1eb2fbbc0069cdcc93c1e0f7cc66bf44ab21"
     },
     {
       "path": "src/http/app.js",
       "size": 80450,
-      "sha256": "a1f1dfe2fb1e1fecd1cdeb4574b47f5fa583a2721c1e763419195870adf53c66"
+      "sha256": "79cccee636583960bdcbea5b61f3be2661ca468d56fdcd4472ab811ba028101e"
     },
     {
       "path": "src/neon-function.js",
@@ -1399,8 +1399,8 @@
     },
     {
       "path": "tests/swap-matching.test.mjs",
-      "size": 12083,
-      "sha256": "4ca9672b4b7113e592ca9adcf6202cea77a76f63da0b5db8efaaa411a67dc33f"
+      "size": 12922,
+      "sha256": "e15f0a20d95269fb5c92e889e6ac707e16c945bada537c87f66d664481683961"
     },
     {
       "path": "tests/transfer-confirmation-ui-contract.test.mjs",
