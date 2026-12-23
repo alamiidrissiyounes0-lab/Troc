@@ -19,8 +19,8 @@ export default {
     headers.set("x-troc-edge-secret", env.TROC_ORIGIN_SECRET);
     headers.set("x-troc-client-ip", clientIp);
 
-    const upstreamRequest = new Request(target, request);
-    const forwarded = new Request(upstreamRequest, { headers, redirect: "manual" });
-    return fetch(forwarded);
+    const init = { method: request.method, headers, redirect: "manual" };
+    if (request.method !== "GET" && request.method !== "HEAD") init.body = request.body;
+    return fetch(new Request(target, init));
   }
 };
