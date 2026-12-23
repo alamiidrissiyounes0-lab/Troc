@@ -1,4 +1,4 @@
-name: TROC Neon test function bundle
+name: TROC Neon test function bundle # deployment verification
 
 on:
   push:
