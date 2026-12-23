@@ -12,7 +12,10 @@ export default {
     const clientIp = request.headers.get("cf-connecting-ip");
     if (!clientIp) return Response.json({ error: "CLIENT_IP_UNAVAILABLE" }, { status: 400 });
 
-    const target = new URL(incomingUrl.pathname + incomingUrl.search, env.NEON_ORIGIN_URL);
+    const origin = new URL(env.NEON_ORIGIN_URL);
+    if (origin.protocol !== 'https:') return Response.json({ error: 'INVALID_NEON_ORIGIN' }, { status: 503 });
+    const basePath = origin.pathname.replace(/\\/+$/, '');
+    const target = new URL(basePath + incomingUrl.pathname + incomingUrl.search, origin.origin);
     const headers = new Headers(request.headers);
     headers.delete("x-troc-edge-secret");
     headers.delete("x-troc-client-ip");
