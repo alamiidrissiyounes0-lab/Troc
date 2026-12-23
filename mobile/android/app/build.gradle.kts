@@ -55,6 +55,7 @@ android {
 
     buildTypes {
         release {
+            // Production signing is opt-in and requires all four private CI variables.
             // Never sign a distributable release with the public debug key.
             if (releaseSigningConfigured) {
                 signingConfig = signingConfigs.getByName("release")
