@@ -8,6 +8,7 @@ import { createNotificationDeliveryWorker } from './services/notification-delive
 import { createHttpNotificationProvider } from './services/http-notification-provider.js';
 import { createScheduledTasksHandler } from './deployment/scheduled-tasks.js';
 import { createPostgresPollingMessageSubscription } from './deployment/postgres-polling-subscription.js';
+import { attachDatabasePool } from '@neon/functions';
 
 if (!process.env.DATABASE_URL) throw new Error('NEON_FUNCTION_DATABASE_URL_REQUIRED');
 
@@ -18,6 +19,8 @@ const pool = new Pool({
   idleTimeoutMillis: 30_000,
   connectionTimeoutMillis: 10_000
 });
+// Let the Neon runtime release idle pooled connections before suspending an isolate.
+attachDatabasePool(pool);
 pool.on('error', () => {
   // A serverless isolate may be resumed after the database has closed an idle
   // connection. The next pool query obtains a fresh connection.
