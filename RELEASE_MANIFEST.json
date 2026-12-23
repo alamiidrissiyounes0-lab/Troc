@@ -699,8 +699,8 @@
     },
     {
       "path": "src/neon-function.js",
-      "size": 5690,
-      "sha256": "44f643e43b7054a4790f40ca08150a2293037663dd24236d0494c8f743827249"
+      "size": 5856,
+      "sha256": "42baf2522b01c64e6dd764789bf0a0425a3df97ed27e72dc6d5c1c9cb048fbf9"
     },
     {
       "path": "src/repositories/memory-donation-workflow.js",
