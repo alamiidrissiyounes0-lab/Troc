@@ -57,6 +57,14 @@ jobs:
           if-no-files-found: error
           retention-days: 3
 
+      - name: Verify deployed Neon HTTPS handler is live
+        shell: bash
+        run: |
+          set -euo pipefail
+          code=$(curl --silent --show-error --max-time 30 -o /tmp/troc-neon-response.json -w '%{http_code}' 'https://br-shy-pond-bna6c87u-api.compute.c-10.us-east-2.aws.neon.tech/')
+          cat /tmp/troc-neon-response.json
+          test "$code" = "403"
+          grep -q 'EDGE_GATEWAY_REQUIRED' /tmp/troc-neon-response.json
       - name: Stage temporary base64 transfer chunks on this test branch
         shell: bash
         run: |
