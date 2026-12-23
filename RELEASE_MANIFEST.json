@@ -410,7 +410,7 @@
     {
       "path": "edge/cloudflare-worker/src/index.js",
       "size": 1376,
-      "sha256": "1539cc4dc983230e65049fc27963056d077971ac45f1d429000ac7fa9d8b2406"
+      "sha256": "e920a3a7ba51dcb1b169b51899fce04f949ce8cc7ef12fcf22674d85025680e3"
     },
     {
       "path": "edge/cloudflare-worker/wrangler.toml",
