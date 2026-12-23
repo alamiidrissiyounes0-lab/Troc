@@ -201,3 +201,29 @@ test('la limite du pool SWAP distingue exactement 500 annonces de plus de 500', 
     assert.equal(response.body.listingPoolTruncated, total > 500);
   }
 });
+
+
+test('la route SWAP impose un seuil positif même si minScore=0 est demandé', async () => {
+  const repository = createMemoryRepository();
+  const auth = createAuthService({ repository });
+  const handler = createHandler({ repository, authService: auth });
+  async function member(email) {
+    await call(handler, { method: 'POST', url: '/api/v1/auth/register', body: { email, password: 'LongPassword!2026' } });
+    const login = await call(handler, { method: 'POST', url: '/api/v1/auth/login', body: { email, password: 'LongPassword!2026' } });
+    return login.headers['set-cookie'].split(';')[0];
+  }
+  const owner = await member('swap-zero-owner@example.test');
+  const other = await member('swap-zero-other@example.test');
+  await call(handler, { method: 'POST', url: '/api/v1/listings', cookie: owner, body: {
+    listingType: 'GOODS', title: 'Vélo adulte', description: 'Je cherche un ordinateur portable.',
+    category: 'Sport', city: 'Casablanca'
+  } });
+  await call(handler, { method: 'POST', url: '/api/v1/listings', cookie: other, body: {
+    listingType: 'GOODS', title: 'Tapis de sport', description: 'Je cherche une table en bois.',
+    category: 'Maison', city: 'Casablanca'
+  } });
+  const response = await call(handler, { url: '/api/v1/swaps/matches?minScore=0', cookie: owner });
+  assert.equal(response.status, 200);
+  assert.equal(response.body.directMatches.length, 0);
+  assert.equal(response.body.circularChains.length, 0);
+});
