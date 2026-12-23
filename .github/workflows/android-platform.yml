@@ -9,6 +9,7 @@ on:
       - 'mobile/lib/**'
       - 'mobile/pubspec.yaml'
       - 'mobile/pubspec.lock'
+      - 'package.json'
       - 'src/**'
       - 'edge/**'
       - 'tests/**'
