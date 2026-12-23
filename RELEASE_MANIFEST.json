@@ -243,6 +243,11 @@
       "sha256": "0d5ec40666470e84cc59a855bc08680b88a1b198e25ff5942df93cd823b7c3b8"
     },
     {
+      "path": "docs/ANDROID_RELEASE_SIGNING.md",
+      "size": 1148,
+      "sha256": "a65825a04cef269cc4209309bd465f92fabfef510a45530b1d439ecb306f2c47"
+    },
+    {
       "path": "docs/ANDROID-DEMO.md",
       "size": 2565,
       "sha256": "97fee6e40e4e870b8b69eea77fcc20957ca9036060cf7c0618d59b789532a09c"
@@ -424,8 +429,8 @@
     },
     {
       "path": "mobile/android/app/build.gradle.kts",
-      "size": 1772,
-      "sha256": "a3e58db4dbf4645a7521a7db3bb182f1cdbe926a81bf663bf3774eaf96fdd910"
+      "size": 2740,
+      "sha256": "894ef1177ef20bbdd6d48c7ca881d3d7d1cd77b7eefeda0e40df651d1a32c856"
     },
     {
       "path": "mobile/android/app/src/debug/AndroidManifest.xml",
