@@ -9,6 +9,7 @@ import { createHttpNotificationProvider } from './services/http-notification-pro
 import { createScheduledTasksHandler } from './deployment/scheduled-tasks.js';
 import { createPostgresPollingMessageSubscription } from './deployment/postgres-polling-subscription.js';
 import { attachDatabasePool } from '@neon/functions';
+import { timingSafeEqual } from 'node:crypto';
 
 if (!process.env.DATABASE_URL) throw new Error('NEON_FUNCTION_DATABASE_URL_REQUIRED');
 
@@ -120,10 +121,30 @@ const scheduledTasks = createScheduledTasksHandler({
       }
     });
 
+function matchesSecret(received, expected) {
+  if (typeof received !== 'string' || typeof expected !== 'string' || !received || !expected) return false;
+  const left = Buffer.from(received);
+  const right = Buffer.from(expected);
+  return left.length === right.length && timingSafeEqual(left, right);
+}
+
 export default async function fetchHandler(request) {
   const url = new URL(request.url);
   if (url.pathname === '/internal/scheduled-tasks') {
     return scheduledTasks(request);
   }
-  return fetchApi(request);
+
+  // Fail closed: the public Neon invocation URL must not bypass the Cloudflare edge.
+  if (!matchesSecret(request.headers.get('x-troc-edge-secret'), process.env.TROC_EDGE_SHARED_SECRET)) {
+    return Response.json({ error: 'EDGE_GATEWAY_REQUIRED' }, { status: 403 });
+  }
+  if (!request.headers.get('x-troc-client-ip')) {
+    return Response.json({ error: 'TRUSTED_CLIENT_IP_REQUIRED' }, { status: 400 });
+  }
+
+  // Do not expose the shared secret to the application handler or its logs.
+  const headers = new Headers(request.headers);
+  headers.delete('x-troc-edge-secret');
+  const trustedRequest = new Request(request, { headers });
+  return fetchApi(trustedRequest);
 }
