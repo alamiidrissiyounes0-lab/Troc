@@ -24,7 +24,7 @@ export default {
     headers.set("x-troc-client-ip", clientIp);
 
     const init = { method: request.method, headers, redirect: "manual" };
-    if (request.method !== "GET" && request.method !== "HEAD") init.body = request.body;
+    if (request.method !== "GET" && request.method !== "HEAD") { init.body = request.body; init.duplex = "half"; }
     return fetch(new Request(target, init));
   }
 };
