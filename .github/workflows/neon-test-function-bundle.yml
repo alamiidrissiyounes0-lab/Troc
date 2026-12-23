@@ -25,21 +25,27 @@ jobs:
           node-version: 24
       - name: Validate function entrypoint
         run: node --check src/neon-function.js
-      - name: Prepare deployable Neon Function source
+      - name: Bundle deployable Neon Function
         shell: bash
         run: |
           set -euo pipefail
-          npm install --package-lock-only --ignore-scripts --no-audit --no-fund
-          mkdir -p /tmp/troc-neon-function
-          cp -R src /tmp/troc-neon-function/src
-          cp package.json package-lock.json /tmp/troc-neon-function/
-          cat > /tmp/troc-neon-function/index.js <<'EOF'
-          export { default } from './src/neon-function.js';
+          npx --yes esbuild@0.25.12 src/neon-function.js --bundle --platform=node --target=node24 --format=esm --packages=external --minify --outfile=/tmp/troc-neon-function/index.js
+          cat > /tmp/troc-neon-function/package.json <<'EOF'
+          {
+            "name": "troc-neon-function",
+            "private": true,
+            "type": "module",
+            "dependencies": {
+              "@neon/functions": "^0.11.0",
+              "pg": "^8.16.3"
+            }
+          }
           EOF
           cd /tmp/troc-neon-function
-          zip -qr "$GITHUB_WORKSPACE/troc-neon-test-function.zip" .
+          zip -9 -q "$GITHUB_WORKSPACE/troc-neon-test-function.zip" index.js package.json
           cd "$GITHUB_WORKSPACE"
           sha256sum troc-neon-test-function.zip
+          ls -lh troc-neon-test-function.zip
       - name: Upload deployable function bundle
         uses: actions/upload-artifact@v4
         with:
