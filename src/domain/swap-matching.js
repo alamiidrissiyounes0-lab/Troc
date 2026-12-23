@@ -86,6 +86,9 @@ function compatibility(offered, seeker) {
  */
 export function findSwapMatches({ listings = [], userId, maxResults = 20, maxChainSize = 4, minScore = 25, maxPathExpansions = 5_000, maxNeighborsPerListing = 12 } = {}) {
   if (!userId || !Array.isArray(listings)) throw new TypeError('INVALID_MATCHING_INPUT');
+  // Zero would make incompatible zero-score edges pass the threshold.
+  // Keep a positive floor even when callers request minScore=0.
+  const minimumScore = Math.max(1, Math.min(100, Number.isFinite(Number(minScore)) ? Number(minScore) : 25));
   // IDs are graph identities: reject missing/duplicate IDs before building edges.
   const unique = uniqueListings(listings);
   const active = unique.filter(item => item?.ownerUserId && item.ownerUserId !== userId && item.status === 'PUBLISHED' && (item.listingMode ?? 'EXCHANGE') === 'EXCHANGE');
@@ -97,7 +100,7 @@ export function findSwapMatches({ listings = [], userId, maxResults = 20, maxCha
     const score = Math.round((forward.score + reverse.score) / 2);
     // A direct swap is valid only when both participants' needs are met.
     // Averaging one strong and one absent direction would create a false match.
-    if (forward.score >= minScore && reverse.score >= minScore) {
+    if (forward.score >= minimumScore && reverse.score >= minimumScore) {
       const directionalScores = [
         { fromListingId: own.id, toListingId: other.id, score: forward.score, reasons: forward.reasons },
         { fromListingId: other.id, toListingId: own.id, score: reverse.score, reasons: reverse.reasons }
@@ -113,7 +116,7 @@ export function findSwapMatches({ listings = [], userId, maxResults = 20, maxCha
   for (const from of nodes) {
     const choices = nodes.filter(to => to.ownerUserId !== from.ownerUserId && to.id !== from.id)
       .map(to => ({ to, ...compatibility(to, from) }))
-      .filter(edge => edge.score >= minScore)
+      .filter(edge => edge.score >= minimumScore)
       .sort((a, b) => b.score - a.score || a.to.id.localeCompare(b.to.id))
       .slice(0, Math.max(1, Math.min(50, Number(maxNeighborsPerListing) || 12)));
     edges.set(from.id, choices);
@@ -130,7 +133,7 @@ export function findSwapMatches({ listings = [], userId, maxResults = 20, maxCha
       // listing belonging to the same user. This guarantees one listing per person.
       if (path.length >= 2) {
         const closing = compatibility(start, current);
-        if (closing.score >= minScore) {
+        if (closing.score >= minimumScore) {
           const ids = path.map(item => item.id);
           const closingEdge = { fromListingId: current.id, toListingId: start.id, score: closing.score, reasons: closing.reasons };
           const allScores = [...directionalScores, closingEdge];
