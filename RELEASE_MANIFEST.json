@@ -14,8 +14,8 @@
     },
     {
       "path": ".github/workflows/ci.yml",
-      "size": 2846,
-      "sha256": "95a0df619cc04c0a1ab486a92fcf6d6c857748dfcbdd19fa036560cb3b54cc13"
+      "size": 2871,
+      "sha256": "e9c457e4fe8d1d39edcdda47dbcdc8a74d72917610a4a55499a17988778b952f"
     },
     {
       "path": ".github/workflows/import-troc.yml",
@@ -218,6 +218,11 @@
       "sha256": "26921d1338003b68a56ecc038546f1ed973c40f31313ffebf6ebba8fcc99d42b"
     },
     {
+      "path": "database/migrations/039_shared_auth_rate_limit.sql",
+      "size": 614,
+      "sha256": "82dcf8990975b5fe9b921ad663809d4433ee45d8a30483a1a3077be5a5bc61c2"
+    },
+    {
       "path": "database/operations/postgres-runtime-role.sql",
       "size": 5037,
       "sha256": "e2f724cce62f90f7ba67cccbec3030bcd15f1c2acadb2d4f531679eb9d05b08c"
@@ -328,6 +333,11 @@
       "sha256": "fef3b7d77758cff4b692e4e061d4475c1c12b7f8320fc8c04dce7610740e38e7"
     },
     {
+      "path": "docs/NEON_FUNCTIONS.md",
+      "size": 4718,
+      "sha256": "f57bbb506b802e42e7ca60e92a22ca48f5c03259817bbb42c43acb71941bc1f0"
+    },
+    {
       "path": "docs/NEON_PRIVATE_PHOTO_STORAGE.md",
       "size": 2440,
       "sha256": "b3b87cd04dbb6525211e939a3799bd42da3356166d6b7b9e949bbf175288b256"
@@ -418,14 +428,14 @@
       "sha256": "8446143034d01f0ad3928a14793b219c9534f208610400eb0b5627be5ee040a1"
     },
     {
-      "path": "mobile/android/app/src/main/res/drawable/launch_background.xml",
-      "size": 434,
-      "sha256": "94433756fe10005ddd6fc55cc5c0b1e9f3c10b66a08ceac795ece6713d34e28a"
-    },
-    {
       "path": "mobile/android/app/src/main/res/drawable-v21/launch_background.xml",
       "size": 438,
       "sha256": "7ca6d5cec2169c5a98661a119db23a6f3399c8fef2256ff04f3a642831282478"
+    },
+    {
+      "path": "mobile/android/app/src/main/res/drawable/launch_background.xml",
+      "size": 434,
+      "sha256": "94433756fe10005ddd6fc55cc5c0b1e9f3c10b66a08ceac795ece6713d34e28a"
     },
     {
       "path": "mobile/android/app/src/main/res/mipmap-hdpi/ic_launcher.png",
@@ -453,14 +463,14 @@
       "sha256": "3c34e1f298d0c9ea3455d46db6b7759c8211a49e9ec6e44b635fc5c87dfb4180"
     },
     {
-      "path": "mobile/android/app/src/main/res/values/styles.xml",
-      "size": 996,
-      "sha256": "937d7c82f539c72eb94fd3a3773f29b3d3fef1997213c92cb632298cedf4bda9"
-    },
-    {
       "path": "mobile/android/app/src/main/res/values-night/styles.xml",
       "size": 995,
       "sha256": "8c5bad5152f217e837519f9c15211d19f39bd45f5f67faf6dd81cb4b299e518f"
+    },
+    {
+      "path": "mobile/android/app/src/main/res/values/styles.xml",
+      "size": 996,
+      "sha256": "937d7c82f539c72eb94fd3a3773f29b3d3fef1997213c92cb632298cedf4bda9"
     },
     {
       "path": "mobile/android/app/src/profile/AndroidManifest.xml",
@@ -473,14 +483,14 @@
       "sha256": "6a26dba2cb8dfba1e74f540b0d17a89d96c1301d3c3bfda14348bed257fddcba"
     },
     {
-      "path": "mobile/android/gradle/wrapper/gradle-wrapper.properties",
-      "size": 202,
-      "sha256": "b6af85f4d33860b32baaa0b95368061157e4374b190b81cb658f8757b2db88df"
-    },
-    {
       "path": "mobile/android/gradle.properties",
       "size": 300,
       "sha256": "0f82b18017fba6bb5ce3aa4b2d1a00c9382fc8aae7b1d9326e44b18abd66d80b"
+    },
+    {
+      "path": "mobile/android/gradle/wrapper/gradle-wrapper.properties",
+      "size": 202,
+      "sha256": "b6af85f4d33860b32baaa0b95368061157e4374b190b81cb658f8757b2db88df"
     },
     {
       "path": "mobile/android/settings.gradle.kts",
@@ -519,8 +529,8 @@
     },
     {
       "path": "package.json",
-      "size": 11556,
-      "sha256": "3a5ceb3fc72d1b1381342fd5e0821941f63e34e8bb7adcd9d0a193441e8871fe"
+      "size": 12066,
+      "sha256": "d0efcec5c81e63926beec17b729593c23ea31e3bcd4f903934f5ac0d5f1c3164"
     },
     {
       "path": "README.md",
@@ -603,6 +613,11 @@
       "sha256": "40ed4ac2a59af478bd2ecfa9448b672e0505cb90d1d21cb1584db3073862dcf3"
     },
     {
+      "path": "src/deployment/fetch-adapter.js",
+      "size": 4518,
+      "sha256": "39eb4defea046cb6aa3f47805a46774d70db36d8e75cf3d85bef37d5de576065"
+    },
+    {
       "path": "src/deployment/persistence-mode.js",
       "size": 557,
       "sha256": "392cd6e61097a79e0d68d716256f3cbae9728adb8bab3a377c1658b836aa13fb"
@@ -611,6 +626,16 @@
       "path": "src/deployment/pilot-preflight.js",
       "size": 1167,
       "sha256": "2f8419d0b404cc33c5f812e6497c55a11a72e44519dd4f42e7dd808f0853a637"
+    },
+    {
+      "path": "src/deployment/postgres-polling-subscription.js",
+      "size": 2997,
+      "sha256": "39b3a988a0ec335ede844d1b25b4916a520d494d853c88f68f2091af520befc4"
+    },
+    {
+      "path": "src/deployment/scheduled-tasks.js",
+      "size": 1507,
+      "sha256": "fe20cb9c64bc0c11a65a883eb62534eaccd85abdaa779499ff0fd42d3cbe85d4"
     },
     {
       "path": "src/domain/donation-workflow.js",
@@ -671,6 +696,11 @@
       "path": "src/http/app.js",
       "size": 80450,
       "sha256": "a1f1dfe2fb1e1fecd1cdeb4574b47f5fa583a2721c1e763419195870adf53c66"
+    },
+    {
+      "path": "src/neon-function.js",
+      "size": 5856,
+      "sha256": "42baf2522b01c64e6dd764789bf0a0425a3df97ed27e72dc6d5c1c9cb048fbf9"
     },
     {
       "path": "src/repositories/memory-donation-workflow.js",
@@ -769,8 +799,8 @@
     },
     {
       "path": "src/security/auth-service.js",
-      "size": 5731,
-      "sha256": "08a0b7bfc7aa1a9d203a631877631ea3afce462348713a013a0d8616ca79586e"
+      "size": 5797,
+      "sha256": "b48d2450e4b25044c1bdb3414c03351c791db7baae0e18eebab35d5fa7d9ad3e"
     },
     {
       "path": "src/security/credentials.js",
@@ -781,6 +811,11 @@
       "path": "src/security/login-rate-limiter.js",
       "size": 1690,
       "sha256": "591348fad6fa8ae714e9a26436e6e2778691fb85495a45ef56962439cd7be583"
+    },
+    {
+      "path": "src/security/postgres-login-rate-limiter.js",
+      "size": 2215,
+      "sha256": "7b1bdb331b78678150bc947a8c2c06802dad69fbfb753e9075c25630eccd3e14"
     },
     {
       "path": "src/server.js",
@@ -1138,6 +1173,11 @@
       "sha256": "0bf377a2040228fd3c3831a31ef36833855d170e69f9f9bf64d2b5a44f6d5652"
     },
     {
+      "path": "tests/neon-fetch-adapter.test.mjs",
+      "size": 2592,
+      "sha256": "c529a0aceeeb609f61f547ac1b827c7580cbae42a6aa42e4d85d36e34297f806"
+    },
+    {
       "path": "tests/neon-object-photo-storage.test.mjs",
       "size": 2807,
       "sha256": "e5388acf5b0019c59eccd5ec423df2135fb8105e1579c433cb2d9a9e38886c71"
@@ -1233,9 +1273,19 @@
       "sha256": "bf75cf75813943474d6a34170a497fd5fba6b171daf6c67d6a8f34fe80f47392"
     },
     {
+      "path": "tests/postgres-login-rate-limiter.test.mjs",
+      "size": 1815,
+      "sha256": "a737ad504cb3b5f13725270d4fbb52ee5573e44ebadb95d08d3d999ea29cfcde"
+    },
+    {
       "path": "tests/postgres-notification-outbox.test.mjs",
       "size": 2733,
       "sha256": "cfd77bcbd2a1bc19e1ae0dda502881caeaa9bcda29df9d348389a0f1c7833a3d"
+    },
+    {
+      "path": "tests/postgres-polling-subscription.test.mjs",
+      "size": 2695,
+      "sha256": "56bb9048a4bcc64f806b19ceeaa6e6b718d1bc281f8ede040a2fbe77f6867399"
     },
     {
       "path": "tests/postgres-preflight.test.mjs",
@@ -1271,6 +1321,11 @@
       "path": "tests/release-version-contract.test.mjs",
       "size": 1224,
       "sha256": "4efb909ec0fe38f6a7bdbcbab160dac4009fb7647125dcf6c9c77b9a422a42e4"
+    },
+    {
+      "path": "tests/scheduled-tasks.test.mjs",
+      "size": 2792,
+      "sha256": "97d34e758cec994804af55ec49e7e5483a6eb62f11470a966cf82e98e51ed8e7"
     },
     {
       "path": "tests/schema-contract.test.mjs",

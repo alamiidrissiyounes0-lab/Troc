@@ -21,15 +21,15 @@ export function createAuthService({ repository, clock = () => Date.now(), loginL
     async login({ email: rawEmail, password, throttleKey = 'unknown' }) {
       const email = normalizeEmail(rawEmail);
       if (!email || typeof password !== 'string') return { ok: false, code: 'INVALID_CREDENTIALS' };
-      const attempt = loginLimiter.check(email, throttleKey);
+      const attempt = await loginLimiter.check(email, throttleKey);
       if (!attempt.allowed) return { ok: false, code: 'RATE_LIMITED', retryAfterSeconds: attempt.retryAfterSeconds };
       const user = await repository.findUserByEmail(email);
       // Keep the same outward response for unknown, suspended and incorrect-password accounts.
       if (!user || user.accountStatus !== 'ACTIVE' || !(await verifyPassword(password, user.passwordHash))) {
-        loginLimiter.recordFailure(attempt.key);
+        await loginLimiter.recordFailure(attempt.key);
         return { ok: false, code: 'INVALID_CREDENTIALS' };
       }
-      loginLimiter.reset(attempt.key);
+      await loginLimiter.reset(attempt.key);
       const token = createSessionToken();
       const tokenHash = digestSessionToken(token);
       const expiresAt = sessionExpiry(clock());
@@ -48,24 +48,24 @@ export function createAuthService({ repository, clock = () => Date.now(), loginL
       if (!userId || typeof currentPassword !== 'string') return { ok:false, code:'INVALID_CREDENTIALS' };
       // Apply both a per-source and an account-wide limit. The latter prevents
       // attackers from bypassing throttling simply by rotating network addresses.
-      const accountAttempt = passwordChangeAccountLimiter.check(userId, 'account-wide');
+      const accountAttempt = await passwordChangeAccountLimiter.check(userId, 'account-wide');
       if (!accountAttempt.allowed) return { ok:false, code:'RATE_LIMITED', retryAfterSeconds:accountAttempt.retryAfterSeconds };
-      const attempt = passwordChangeLimiter.check(userId, throttleKey);
+      const attempt = await passwordChangeLimiter.check(userId, throttleKey);
       if (!attempt.allowed) return { ok:false, code:'RATE_LIMITED', retryAfterSeconds:attempt.retryAfterSeconds };
       const policy = validatePassword(newPassword);
       if (!policy.valid) return { ok:false, code:policy.code };
       if (typeof repository.findUserById !== 'function' || typeof repository.updatePasswordAndRevokeSessions !== 'function') return { ok:false, code:'PASSWORD_CHANGE_UNAVAILABLE' };
       const user = await repository.findUserById(userId);
       if (!user || user.accountStatus !== 'ACTIVE' || !(await verifyPassword(currentPassword, user.passwordHash))) {
-        passwordChangeLimiter.recordFailure(attempt.key);
-        passwordChangeAccountLimiter.recordFailure(accountAttempt.key);
+        await passwordChangeLimiter.recordFailure(attempt.key);
+        await passwordChangeAccountLimiter.recordFailure(accountAttempt.key);
         return { ok:false, code:'INVALID_CREDENTIALS' };
       }
       const passwordHash = await hashPassword(newPassword);
       const changed = await repository.updatePasswordAndRevokeSessions(userId, passwordHash, user.passwordHash, new Date(clock()));
-      if (!changed) { passwordChangeLimiter.recordFailure(attempt.key); passwordChangeAccountLimiter.recordFailure(accountAttempt.key); return { ok:false, code:'PASSWORD_CHANGE_CONFLICT' }; }
-      passwordChangeLimiter.reset(attempt.key);
-      passwordChangeAccountLimiter.reset(accountAttempt.key);
+      if (!changed) { await passwordChangeLimiter.recordFailure(attempt.key); await passwordChangeAccountLimiter.recordFailure(accountAttempt.key); return { ok:false, code:'PASSWORD_CHANGE_CONFLICT' }; }
+      await passwordChangeLimiter.reset(attempt.key);
+      await passwordChangeAccountLimiter.reset(accountAttempt.key);
       return { ok:true };
     },
     async logout(token) {

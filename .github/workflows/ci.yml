@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
   pull_request:
-    branches: [main, feature/swap-pgvector-storage]
+    branches: [main, feature/swap-pgvector-storage, feat/neon-https-adapter]
   workflow_dispatch:
 
 permissions:
