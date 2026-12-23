@@ -230,3 +230,25 @@ test('SWAP ne dépasse jamais quatre participants, même si une limite supérieu
   assert.equal(result.maxChainSize, 4);
   assert.equal(result.circularChains.some(item => item.participantIds.length > 4), false);
 });
+
+
+test('SWAP refuse les faux positifs lorsque minScore vaut zéro', () => {
+  const listings = [
+    listing('a', 'u1', 'Vélo adulte', 'Je cherche un ordinateur portable.'),
+    listing('b', 'u2', 'Tapis de sport', 'Je cherche une table en bois.')
+  ];
+  const result = findSwapMatches({ listings, userId: 'u1', minScore: 0 });
+  assert.equal(result.directMatches.length, 0);
+  assert.equal(result.circularChains.length, 0);
+});
+
+test('SWAP conserve un seuil strictement positif pour les chaînes circulaires', () => {
+  const listings = [
+    listing('a', 'u1', 'Vélo', ''),
+    listing('b', 'u2', 'Ordinateur', ''),
+    listing('c', 'u3', 'Guitare', '')
+  ];
+  const result = findSwapMatches({ listings, userId: 'u1', minScore: 0 });
+  assert.equal(result.circularChains.length, 0);
+  assert.equal(result.directMatches.length, 0);
+});
