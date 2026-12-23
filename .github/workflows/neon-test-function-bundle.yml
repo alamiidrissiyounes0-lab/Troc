@@ -1,0 +1,49 @@
+name: TROC Neon test function bundle
+
+on:
+  push:
+    branches:
+      - ops/neon-test-function-bundle
+    paths:
+      - ".github/workflows/neon-test-function-bundle.yml"
+      - "src/**"
+      - "package.json"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  bundle:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout exact source revision
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Validate function entrypoint
+        run: node --check src/neon-function.js
+      - name: Prepare deployable Neon Function source
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm install --package-lock-only --ignore-scripts --no-audit --no-fund
+          mkdir -p /tmp/troc-neon-function
+          cp -R src /tmp/troc-neon-function/src
+          cp package.json package-lock.json /tmp/troc-neon-function/
+          cat > /tmp/troc-neon-function/index.js <<'EOF'
+          export { default } from './src/neon-function.js';
+          EOF
+          cd /tmp/troc-neon-function
+          zip -qr "$GITHUB_WORKSPACE/troc-neon-test-function.zip" .
+          cd "$GITHUB_WORKSPACE"
+          sha256sum troc-neon-test-function.zip
+      - name: Upload deployable function bundle
+        uses: actions/upload-artifact@v4
+        with:
+          name: troc-neon-test-function-source
+          path: troc-neon-test-function.zip
+          if-no-files-found: error
+          retention-days: 3
