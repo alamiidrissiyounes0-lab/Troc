@@ -27,9 +27,9 @@ export function createFetchHandler(nodeHandler) {
     const parsedUrl = new URL(request.url);
     incoming.url = parsedUrl.pathname + parsedUrl.search;
     incoming.headers = requestHeaders(request.headers);
-    // Do not trust caller-supplied forwarding headers as an authenticated IP.
-    // A shared, durable login limiter is a separate production-hardening task.
-    incoming.socket = { remoteAddress: 'unknown' };
+    // Neon entrypoint verifies the private edge secret before this adapter runs.
+    // Only the Worker-injected header is treated as the trusted client address.
+    incoming.socket = { remoteAddress: request.headers.get('x-troc-client-ip') || 'unknown' };
 
     const outgoing = new EventEmitter();
     let status = 200;
