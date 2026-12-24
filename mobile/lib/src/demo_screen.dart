@@ -73,7 +73,7 @@ class _TrocDemoScreenState extends State<TrocDemoScreen> {
         ),
         body: SafeArea(child: Column(children: [
           Expanded(child: AnimatedSwitcher(
-            duration: const Duration(milliseconds: 240),
+            duration: MediaQuery.maybeOf(context)?.disableAnimations == true ? Duration.zero : const Duration(milliseconds: 240),
             switchInCurve: Curves.easeOutCubic,
             switchOutCurve: Curves.easeInCubic,
             child: KeyedSubtree(key: ValueKey(_tab), child: _content()),
@@ -374,7 +374,7 @@ class _TrocDemoScreenState extends State<TrocDemoScreen> {
             const SizedBox(height: 14),
             Row(children: List.generate(4, (index) => Expanded(child: Container(height: 4, margin: EdgeInsets.only(right: index == 3 ? 0 : 5), decoration: BoxDecoration(color: index <= step ? _teal : _line, borderRadius: BorderRadius.circular(5)))))),
             const SizedBox(height: 21),
-            Container(width: 54, height: 54, decoration: BoxDecoration(color: const Color(0xFFD9D2C6), borderRadius: BorderRadius.circular(16)), child: Icon(steps[step].$3, color: _teal, size: 27)),
+            AnimatedSwitcher(duration: MediaQuery.maybeOf(context)?.disableAnimations == true ? Duration.zero : const Duration(milliseconds: 260), child: Container(key: ValueKey('swap-step-icon-$step'), width: 54, height: 54, decoration: BoxDecoration(color: const Color(0xFFD9D2C6), borderRadius: BorderRadius.circular(16)), child: Icon(steps[step].$3, color: _teal, size: 27))),
             const SizedBox(height: 16),
             Text('ÉTAPE ${step + 1} / 4', style: const TextStyle(color: _coral, fontSize: 9, letterSpacing: 1.2, fontWeight: FontWeight.w900)),
             const SizedBox(height: 6),
