@@ -6,6 +6,7 @@ import 'src/api_client.dart';
 import 'src/demo_screen.dart';
 import 'src/troc_theme.dart';
 import 'src/troc_sound.dart';
+import 'src/troc_mark.dart';
 
 Map<String, dynamic>? _findListingById(List<Map<String, dynamic>> items, String? id) {
   for (final item in items) { if (item['id']?.toString() == id) return item; }
@@ -90,7 +91,7 @@ class _ApiSetupScreenState extends State<ApiSetupScreen> {
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 420),
             child: Column(mainAxisSize: MainAxisSize.min, children: [
-              Container(width: 66, height: 66, decoration: BoxDecoration(color: const Color(0xFF202522), borderRadius: BorderRadius.circular(21)), child: const Icon(Icons.sync_alt_rounded, color: Colors.white, size: 36)),
+              Container(width: 66, height: 66, decoration: BoxDecoration(color: const Color(0xFF202522), borderRadius: BorderRadius.circular(21)), child: const TrocMark(color: Colors.white, size: 36)),
               const SizedBox(height: 18),
               const Text('TROC', style: TextStyle(color: Color(0xFF202522), fontSize: 27, fontWeight: FontWeight.w900, letterSpacing: 1.2)),
               const SizedBox(height: 22),
@@ -123,7 +124,7 @@ class _ApiSetupScreenState extends State<ApiSetupScreen> {
                     width: 46,
                     height: 46,
                     decoration: BoxDecoration(color: const Color(0xFF202522), borderRadius: BorderRadius.circular(15)),
-                    child: const Icon(Icons.sync_alt_rounded, color: Colors.white, size: 27),
+                    child: const TrocMark(color: Colors.white, size: 27),
                   ),
                   const SizedBox(width: 12),
                   const Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -235,7 +236,7 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen> {
   int _tab = 0;
-  bool _soundEnabled = true;
+  bool _soundEnabled = TrocSound.enabled;
   Future<List<dynamic>>? _exchanges;
   Future<List<dynamic>>? _listings;
   Future<List<dynamic>>? _myListings;
