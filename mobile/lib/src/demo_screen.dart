@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'troc_theme.dart';
 
 class TrocDemoScreen extends StatefulWidget {
   const TrocDemoScreen({super.key});
@@ -10,13 +11,13 @@ class TrocDemoScreen extends StatefulWidget {
 class _TrocDemoScreenState extends State<TrocDemoScreen> {
   int _tab = 0;
   bool _soundEnabled = true;
-  static const _ink = Color(0xFF20272B);
-  static const _muted = Color(0xFF77736C);
-  static const _paper = Color(0xFFF5F1E9);
-  static const _teal = Color(0xFF263E49);
-  static const _coral = Color(0xFFC65D47);
-  static const _gold = Color(0xFFD19A57);
-  static const _line = Color(0xFFE7E1D7);
+  static const _ink = TrocPalette.ink;
+  static const _muted = TrocPalette.muted;
+  static const _paper = TrocPalette.chalk;
+  static const _teal = TrocPalette.ink;
+  static const _coral = TrocPalette.clay;
+  static const _gold = TrocPalette.cobalt;
+  static const _line = TrocPalette.line;
   static const _listings = [
     ('Vélo urbain', 'Sport & mobilité', 'Casablanca', 'Cherche un ordinateur', Icons.directions_bike, Color(0xFFE7EBDD), Color(0xFF536D55), 'https://images.unsplash.com/photo-1601840713997-8e58ae8ceca3?auto=format&fit=crop&w=480&q=82'),
     ('Machine à café', 'Maison', 'Rabat', 'Cherche un meuble compact', Icons.coffee, Color(0xFFF2E2D2), Color(0xFF9B6046), 'https://images.unsplash.com/photo-1772442363880-17ad476bdfee?auto=format&fit=crop&w=480&q=82'),
