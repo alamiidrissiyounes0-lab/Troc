@@ -29,23 +29,22 @@ abstract final class TrocSound {
   }
 
   static Uint8List _waveform(TrocSoundCue cue) {
-    final parts = <List<double>>[];
-    switch (cue) {
-      case TrocSoundCue.tap:
-        parts.add(_tone(980, 72, .20, 38));
-      case TrocSoundCue.accept:
-        parts.add(_tone(620, 115, .17, 15));
-        parts.add(List<double>.filled(28 * 22050 ~/ 1000, 0));
-        parts.add(_tone(830, 155, .15, 12));
-      case TrocSoundCue.complete:
-        for (final frequency in [440, 554, 659, 880]) {
-          parts.add(_tone(frequency, 105, .15, 14));
-        }
-      case TrocSoundCue.error:
-        parts.add(_tone(310, 125, .16, 15));
-        parts.add(List<double>.filled(24 * 22050 ~/ 1000, 0));
-        parts.add(_tone(260, 145, .14, 14));
-    }
+    final parts = switch (cue) {
+      TrocSoundCue.tap => <List<double>>[_tone(980, 72, .20, 38)],
+      TrocSoundCue.accept => <List<double>>[
+        _tone(620, 115, .17, 15),
+        List<double>.filled(28 * 22050 ~/ 1000, 0),
+        _tone(830, 155, .15, 12),
+      ],
+      TrocSoundCue.complete => <List<double>>[
+        for (final frequency in [440, 554, 659, 880]) _tone(frequency, 105, .15, 14),
+      ],
+      TrocSoundCue.error => <List<double>>[
+        _tone(310, 125, .16, 15),
+        List<double>.filled(24 * 22050 ~/ 1000, 0),
+        _tone(260, 145, .14, 14),
+      ],
+    };
     final samples = parts.expand((part) => part).toList(growable: false);
     const sampleRate = 22050;
     final dataLength = samples.length * 2;
