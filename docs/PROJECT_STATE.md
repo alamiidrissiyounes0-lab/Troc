@@ -1,3 +1,21 @@
+# État vérifié — 24 décembre 2026
+
+**Base de référence :** dépôt privé `alamiidrissiyounes0-lab/Troc`, branche `main`, commit `cdb3f0ab8335c5047c5426e842091fe0e9779a2e`. Version du paquet : `3.172.0`.
+
+- La PR #39 « direction artistique marocaine contemporaine » est fusionnée dans `main`. Le thème Material 3, l'identité graphique originale, les sons locaux synthétisés et la démonstration SWAP sont présents dans la branche principale.
+- Les anciennes PR #26 (ancienne itération graphique), #28 (stockage photo Neon) et #36 (ancienne passerelle Cloudflare) ont été fermées comme redondantes/obsolètes après vérification : leurs fonctions utiles sont déjà reprises dans `main`, dans des versions plus récentes. Aucune de ces branches ne doit être fusionnée.
+- Le parcours de démonstration SWAP présente les échanges directs à deux et les chaînes circulaires à trois ou quatre participants maximum. Il est hors ligne et ne crée aucune opération réelle.
+- Les sons sont originaux, synthétisés localement et désactivables. Ils ne dépendent d'aucun service audio distant.
+- L'APK généré par les workflows est un APK **debug de démonstration**, non signé pour publication, non connecté à une API de production et non destiné à être présenté comme une version finale.
+- Les tests sur un appareil Android physique restent à effectuer. La checklist dédiée est `docs/ANDROID_DEVICE_TEST_CHECKLIST.md`.
+- Aucun fichier `LICENSE` n'est présent dans le dépôt à cette date. Le dépôt est privé ; aucune licence open source permissive n'a été ajoutée. La titularité juridique et les formalités de propriété intellectuelle ne sont pas déclarées ici.
+- Le backend Neon de test est documenté dans `docs/CLOUDFLARE_EDGE.md`. Le Worker Cloudflare n'est pas déclaré opérationnel tant que son déploiement et le test de bout en bout ne sont pas prouvés. Aucune URL temporaire ne doit être intégrée à l'application.
+- Aucun déploiement public, migration Neon de production, abonnement, paiement, service payant ou signature de publication n'est autorisé par les travaux de cette branche.
+
+**Règles produit à préserver :** échanges directs à deux ; échanges circulaires à trois ou quatre participants au maximum (initiateur inclus) ; aucun argent, crédit ou jeton dans le troc ; prêts gratuits et prêts contre service conservés ; modèle de frais de plateforme non activé et montants/règles d'annulation à finaliser.
+
+---
+
 > **État vérifié — 22 décembre 2026, après réussite du workflow Android #51058145076.**  
 > Référence du build Android : commit `f5f4d96a216ab19372c66788afb2c2a7bacce503` ; la PR #10 a synchronisé la documentation et a été fusionnée dans `main` au commit `2dfa4803ff40bb8c8c2e5a20ef3776f04bdd1c83`. Le manifeste recense 266 fichiers. Les PR #8, #9 et #10 sont intégrées. La CI qualité #51058145216 a réussi ses trois jobs avant le commit automatique du manifeste ; le workflow Android #51058145076 a ensuite réussi Flutter analyse/tests, build APK debug, contrôles Node, tests Node, vérification du manifeste, build Docker, téléversement de l’artefact et commit du manifeste.
 > Artefact vérifié : `troc-android-debug-apk` (77 803 209 octets), contenant `app-debug.apk` (156 733 298 octets). Conservation GitHub jusqu’au 29 décembre 2026 à 12:38 UTC. Il s’agit d’un APK **debug**, pas d’une version signée de publication.
