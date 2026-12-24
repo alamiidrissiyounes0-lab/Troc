@@ -50,7 +50,7 @@ void main() {
     expect(find.text('Découvrir SWAP'), findsOneWidget);
     await scrollToVisible(find.text('Chaîne circulaire · 4 personnes'));
     expect(find.text('Chaîne circulaire · 4 personnes'), findsOneWidget);
-    expect(find.textContaining('Maximum : 4 participants, initiateur compris.'), findsOneWidget);
+    await scrollToVisible(find.textContaining('Maximum : 4 participants, initiateur compris.'));
     final fourPersonOption = find.text('Chaîne circulaire · 4 personnes');
     final circularJourneyCard = find.ancestor(of: fourPersonOption, matching: find.byType(InkWell)).first;
     await tester.ensureVisible(fourPersonOption);
