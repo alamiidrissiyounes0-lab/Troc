@@ -9,13 +9,13 @@
     },
     {
       "path": ".github/workflows/android-platform.yml",
-      "size": 2500,
-      "sha256": "02b60d6a51885b1cdbcbfe52e4426cccf50b3e9f378d8e49bfd925726ad77b52"
+      "size": 2501,
+      "sha256": "71ebe3db45bda3e6c34b2fcbb6826cbc34b8bf6db18fccf8999c53ac4759bc14"
     },
     {
       "path": ".github/workflows/ci.yml",
-      "size": 3263,
-      "sha256": "c67d569cfef8e669d8ad54b54b80eb07fbe52b8f51600dea5e0b9fbb8b29c162"
+      "size": 3264,
+      "sha256": "f4c7f50bf07a29766ac6cac14162e8ad49e79dbafa08437981cd3331c09c67d1"
     },
     {
       "path": ".github/workflows/deploy-troc-edge-test.yml",
@@ -248,14 +248,19 @@
       "sha256": "0d5ec40666470e84cc59a855bc08680b88a1b198e25ff5942df93cd823b7c3b8"
     },
     {
+      "path": "docs/ANDROID_DEVICE_TEST_CHECKLIST.md",
+      "size": 3095,
+      "sha256": "f61d5e819da65ee9611d55fd9a49a83f488263f8c54b899aa00604c578c31fd6"
+    },
+    {
       "path": "docs/ANDROID_RELEASE_SIGNING.md",
       "size": 1148,
       "sha256": "a65825a04cef269cc4209309bd465f92fabfef510a45530b1d439ecb306f2c47"
     },
     {
       "path": "docs/ANDROID-DEMO.md",
-      "size": 2565,
-      "sha256": "97fee6e40e4e870b8b69eea77fcc20957ca9036060cf7c0618d59b789532a09c"
+      "size": 3880,
+      "sha256": "3f941eb0d6716d53074fa2b55b7825a38e516e4ea37b6e6e8ca61b7824044f01"
     },
     {
       "path": "docs/AUTHENTICATION.md",
@@ -404,18 +409,18 @@
     },
     {
       "path": "docs/PROJECT_CONTINUITY.md",
-      "size": 74521,
-      "sha256": "cc52a57a5ae2a03e766206c7ea38ca62b25d190457009e1145695af44873c636"
+      "size": 76072,
+      "sha256": "5f56a7f6bae4abc3c1456745a7f5c7564f1b0b986f9aaf73cc68a47e0055a06a"
     },
     {
       "path": "docs/PROJECT_STATE.md",
-      "size": 147749,
-      "sha256": "76d02287fe8eab1e8cb55771062f0d00a3af4aa1c08d1101610a2f25f46ec55d"
+      "size": 150250,
+      "sha256": "2dcda523779214fc976cff221ce32775d4c7eae612ddecc085c219e7e97f34f3"
     },
     {
       "path": "docs/VALIDATION_LEDGER.md",
-      "size": 115410,
-      "sha256": "d02f8f5a7b0febef9ad0bd29bf26cb7b48ac0ee3a4b6691e2802c7f77ffd0a32"
+      "size": 116666,
+      "sha256": "29e06d04238b3c49407cb55ca7d1947ef1250f9649bcdb813e5d478487503791"
     },
     {
       "path": "docs/WEB_CLIENT_3_22.md",
@@ -539,8 +544,8 @@
     },
     {
       "path": "mobile/lib/src/demo_screen.dart",
-      "size": 35287,
-      "sha256": "a1b59d75c5cd934f4ec98800a6ea83b6d2250f453b2c8e538b807cb39ff459e4"
+      "size": 35944,
+      "sha256": "addd8e23eb559b868fd1d54f3a7c465708aff5c8efac898d6a15476b6d25459b"
     },
     {
       "path": "mobile/lib/src/troc_mark.dart",
@@ -569,8 +574,8 @@
     },
     {
       "path": "mobile/test/app_smoke_test.dart",
-      "size": 5325,
-      "sha256": "0c52388989e38fd928695ceea00615f520f21f7a9f455ce8185e6f31f6975857"
+      "size": 6777,
+      "sha256": "dd1568ddb3b7c9df46206b2a60621402763dd29f2d0eaaa454929a78dc1e09fb"
     },
     {
       "path": "package.json",
