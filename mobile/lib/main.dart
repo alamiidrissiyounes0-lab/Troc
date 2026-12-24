@@ -91,9 +91,9 @@ class _ApiSetupScreenState extends State<ApiSetupScreen> {
             child: Column(mainAxisSize: MainAxisSize.min, children: [
               Container(width: 66, height: 66, decoration: BoxDecoration(color: const Color(0xFF202522), borderRadius: BorderRadius.circular(21)), child: const Icon(Icons.sync_alt_rounded, color: Colors.white, size: 36)),
               const SizedBox(height: 18),
-              const Text('TROC', style: TextStyle(color: Color(0xFF182820), fontSize: 27, fontWeight: FontWeight.w900, letterSpacing: 1.2)),
+              const Text('TROC', style: TextStyle(color: Color(0xFF202522), fontSize: 27, fontWeight: FontWeight.w900, letterSpacing: 1.2)),
               const SizedBox(height: 22),
-              const Text('Configuration du serveur indisponible', textAlign: TextAlign.center, style: TextStyle(color: Color(0xFF182820), fontSize: 19, fontWeight: FontWeight.w800)),
+              const Text('Configuration du serveur indisponible', textAlign: TextAlign.center, style: TextStyle(color: Color(0xFF202522), fontSize: 19, fontWeight: FontWeight.w800)),
               const SizedBox(height: 9),
               const Text('L’adresse officielle du serveur TROC n’est pas encore intégrée à cette version. Vous pouvez découvrir l’expérience en mode démonstration.', textAlign: TextAlign.center, style: TextStyle(color: Color(0xFF6E716B), fontSize: 13, height: 1.5)),
               const SizedBox(height: 22),
@@ -126,7 +126,7 @@ class _ApiSetupScreenState extends State<ApiSetupScreen> {
                   ),
                   const SizedBox(width: 12),
                   const Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                    Text('TROC', style: TextStyle(color: Color(0xFF182820), fontSize: 22, fontWeight: FontWeight.w900, letterSpacing: 1.1)),
+                    Text('TROC', style: TextStyle(color: Color(0xFF202522), fontSize: 22, fontWeight: FontWeight.w900, letterSpacing: 1.1)),
                     Text('LE TROC, EN MIEUX', style: TextStyle(color: Color(0xFF6E716B), fontSize: 9, letterSpacing: 1.5, fontWeight: FontWeight.w800)),
                   ]),
                 ]),
@@ -135,13 +135,13 @@ class _ApiSetupScreenState extends State<ApiSetupScreen> {
                   padding: const EdgeInsets.fromLTRB(22, 25, 22, 23),
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(25),
-                    gradient: const LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: [Color(0xFF202522), Color(0xFF202522)]),
+                    color: const Color(0xFF202522),
                   ),
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                     Container(
                       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
                       decoration: BoxDecoration(color: Colors.white.withValues(alpha: .12), borderRadius: BorderRadius.circular(30)),
-                      child: const Text('DONNER  ·  RECEVOIR  ·  PARTAGER', style: TextStyle(color: Color(0xFFE5D5B9), fontSize: 9, letterSpacing: 1, fontWeight: FontWeight.w800)),
+                      child: const Text('DONNER  ·  RECEVOIR  ·  PARTAGER', style: TextStyle(color: Color(0xFFD9D2C6), fontSize: 9, letterSpacing: 1, fontWeight: FontWeight.w800)),
                     ),
                     const SizedBox(height: 18),
                     const Text('Et si ce que vous avez\nétait exactement ce\nqu’il manque à quelqu’un ?', style: TextStyle(color: Colors.white, fontSize: 26, height: 1.13, fontWeight: FontWeight.w800, letterSpacing: -.7)),
@@ -152,7 +152,7 @@ class _ApiSetupScreenState extends State<ApiSetupScreen> {
                       width: double.infinity,
                       child: FilledButton.icon(
                         onPressed: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const TrocDemoScreen())),
-                        style: FilledButton.styleFrom(backgroundColor: const Color(0xFFF0E6D5), foregroundColor: const Color(0xFF202522), elevation: 0, padding: const EdgeInsets.symmetric(vertical: 15), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14))),
+                        style: FilledButton.styleFrom(backgroundColor: const Color(0xFFD9D2C6), foregroundColor: const Color(0xFF202522), elevation: 0, padding: const EdgeInsets.symmetric(vertical: 15), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14))),
                         icon: const Icon(Icons.explore_outlined, size: 19),
                         label: const Text('Découvrir la démonstration', style: TextStyle(fontWeight: FontWeight.w800, fontSize: 14)),
                       ),
@@ -170,7 +170,7 @@ class _ApiSetupScreenState extends State<ApiSetupScreen> {
                   padding: const EdgeInsets.all(18),
                   decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(20), border: Border.all(color: const Color(0xFFE5DED3))),
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                    Text(_creatingAccount ? 'Créer votre compte' : 'Déjà membre ?', style: const TextStyle(color: Color(0xFF182820), fontSize: 18, fontWeight: FontWeight.w800)),
+                    Text(_creatingAccount ? 'Créer votre compte' : 'Déjà membre ?', style: const TextStyle(color: Color(0xFF202522), fontSize: 18, fontWeight: FontWeight.w800)),
                     const SizedBox(height: 5),
                     const Text('Connectez-vous pour retrouver vos annonces et vos échanges.', style: TextStyle(color: Color(0xFF6E716B), fontSize: 12, height: 1.4)),
                     const SizedBox(height: 15),
@@ -181,7 +181,7 @@ class _ApiSetupScreenState extends State<ApiSetupScreen> {
                         tilePadding: EdgeInsets.zero,
                         childrenPadding: const EdgeInsets.only(bottom: 10),
                         title: const Text('Configuration technique', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: Color(0xFF6E716B))),
-                        subtitle: const Text('Réservée à la version de développement', style: TextStyle(fontSize: 10, color: Color(0xFF98A19A))),
+                        subtitle: const Text('Réservée à la version de développement', style: TextStyle(fontSize: 10, color: Color(0xFF6E716B))),
                         children: [
                           TextField(controller: _url, keyboardType: TextInputType.url, decoration: const InputDecoration(labelText: 'Adresse HTTPS de l’API TROC', prefixIcon: Icon(Icons.link_rounded))),
                         ],
@@ -213,7 +213,7 @@ class _ApiSetupScreenState extends State<ApiSetupScreen> {
                   ]),
                 ),
                 const SizedBox(height: 14),
-                const Center(child: Text('TROC  ·  ÉCHANGEZ AUTREMENT', style: TextStyle(color: Color(0xFF98A19A), fontSize: 9, letterSpacing: 1.2, fontWeight: FontWeight.w700))),
+                const Center(child: Text('TROC  ·  ÉCHANGEZ AUTREMENT', style: TextStyle(color: Color(0xFF6E716B), fontSize: 9, letterSpacing: 1.2, fontWeight: FontWeight.w700))),
               ],
             ),
           ),
