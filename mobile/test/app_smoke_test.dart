@@ -72,6 +72,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Échanges').last);
     await tester.pumpAndSettle();
+    await scrollToVisible(find.text('Frais de l’opération'));
     expect(find.text('Frais de l’opération'), findsOneWidget);
     expect(find.textContaining('Une chaîne n’est validée qu’après le consentement de tous.'), findsOneWidget);
   });
