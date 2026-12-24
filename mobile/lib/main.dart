@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import 'src/api_client.dart';
 import 'src/demo_screen.dart';
+import 'src/troc_theme.dart';
 
 Map<String, dynamic>? _findListingById(List<Map<String, dynamic>> items, String? id) {
   for (final item in items) { if (item['id']?.toString() == id) return item; }
@@ -17,82 +18,7 @@ class TrocApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) => MaterialApp(
     title: 'TROC', debugShowCheckedModeBanner: false,
-    theme: ThemeData(
-      useMaterial3: true,
-      colorScheme: ColorScheme.fromSeed(
-        seedColor: const Color(0xFF145A43),
-        brightness: Brightness.light,
-      ).copyWith(
-        primary: const Color(0xFF145A43),
-        onPrimary: const Color(0xFFFFFFFF),
-        secondary: const Color(0xFFB84432),
-        onSecondary: const Color(0xFFFFFFFF),
-        tertiary: const Color(0xFFC18A45),
-        surface: const Color(0xFFFFFBF4),
-        error: const Color(0xFFB3261E),
-      ),
-      scaffoldBackgroundColor: const Color(0xFFF7F2E9),
-      appBarTheme: const AppBarTheme(
-        backgroundColor: Color(0xFFF7F2E9),
-        foregroundColor: Color(0xFF20342D),
-        elevation: 0,
-        centerTitle: false,
-      ),
-      cardTheme: CardThemeData(
-        color: const Color(0xFFFFFFFF),
-        surfaceTintColor: Colors.transparent,
-        elevation: 0,
-        margin: const EdgeInsets.only(bottom: 12),
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(18),
-          side: const BorderSide(color: Color(0xFFE7E8E0)),
-        ),
-      ),
-      navigationBarTheme: NavigationBarThemeData(
-        backgroundColor: const Color(0xFFFFFFFF),
-        surfaceTintColor: Colors.transparent,
-        indicatorColor: const Color(0xFFE5EEE8),
-        elevation: 8,
-        height: 70,
-        labelTextStyle: WidgetStateProperty.resolveWith((states) => TextStyle(
-          color: states.contains(WidgetState.selected) ? const Color(0xFF174B3A) : const Color(0xFF68756D),
-          fontSize: 11,
-          fontWeight: states.contains(WidgetState.selected) ? FontWeight.w800 : FontWeight.w500,
-        )),
-      ),
-      inputDecorationTheme: InputDecorationTheme(
-        filled: true,
-        fillColor: const Color(0xFFFFFBF4),
-        border: OutlineInputBorder(
-          borderRadius: BorderRadius.all(Radius.circular(16)),
-          borderSide: BorderSide(color: Color(0xFFE4D9C9)),
-        ),
-        enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.all(Radius.circular(16)),
-          borderSide: BorderSide(color: Color(0xFFE4D9C9)),
-        ),
-        focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.all(Radius.circular(16)),
-          borderSide: BorderSide(color: Color(0xFF145A43), width: 1.6),
-        ),
-        contentPadding: EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-      ),
-      filledButtonTheme: FilledButtonThemeData(
-        style: FilledButton.styleFrom(
-          backgroundColor: const Color(0xFF145A43),
-          foregroundColor: const Color(0xFFFFFFFF),
-          minimumSize: const Size.fromHeight(50),
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-          textStyle: const TextStyle(fontWeight: FontWeight.w600),
-        ),
-      ),
-      textTheme: const TextTheme(
-        headlineMedium: TextStyle(color: Color(0xFF20342D), fontWeight: FontWeight.w700, letterSpacing: -0.5),
-        titleLarge: TextStyle(color: Color(0xFF20342D), fontWeight: FontWeight.w600),
-        bodyLarge: TextStyle(color: Color(0xFF293A34), height: 1.35),
-        bodyMedium: TextStyle(color: Color(0xFF53615A), height: 1.35),
-      ),
-    ),
+    theme: TrocTheme.light,
     home: const ApiSetupScreen(requireConfiguredApi: bool.fromEnvironment('dart.vm.product')),
   );
 }
