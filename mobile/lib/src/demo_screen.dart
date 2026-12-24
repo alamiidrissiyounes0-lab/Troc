@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'troc_sound.dart';
+import 'troc_mark.dart';
 import 'troc_theme.dart';
 
 class TrocDemoScreen extends StatefulWidget {
@@ -10,7 +11,7 @@ class TrocDemoScreen extends StatefulWidget {
 
 class _TrocDemoScreenState extends State<TrocDemoScreen> {
   int _tab = 0;
-  bool _soundEnabled = true;
+  bool _soundEnabled = TrocSound.enabled;
   static const _ink = TrocPalette.ink;
   static const _muted = TrocPalette.muted;
   static const _paper = TrocPalette.chalk;
@@ -57,7 +58,7 @@ class _TrocDemoScreenState extends State<TrocDemoScreen> {
             Container(
               width: 31, height: 31,
               decoration: BoxDecoration(color: _teal, borderRadius: BorderRadius.circular(10)),
-              child: const Icon(Icons.sync_alt_rounded, color: Colors.white, size: 19),
+              child: const TrocMark(color: Colors.white, size: 19),
             ),
             const SizedBox(width: 9),
             const Text('TROC', style: TextStyle(fontSize: 17, fontWeight: FontWeight.w900, letterSpacing: 1.4, color: _ink)),
