@@ -31,7 +31,7 @@ Le Worker Cloudflare constitue la passerelle publique. Il ajoute un secret d'ori
 | APK Android debug | Compilé et archivé | Workflow GitHub Actions n° 51581246962 ; artefact `troc-android-test-branch`, 77 840 392 octets |
 | APK release configuré avec l'URL publique | **Non réalisé** | À construire après validation de l'URL Worker |
 
-Le workflow Android a validé l'analyse Flutter, les tests mobiles, la compilation APK debug et le téléversement de l'artefact. Le backend a également passé ses tests automatisés (572 réussis, 0 échec, 19 ignorés, sur 591).
+Le workflow Android et backend n° 51581246962 est terminé avec la conclusion GitHub `success`. Il a validé l'analyse Flutter, les tests mobiles, la compilation APK debug et le téléversement de l'artefact. Le backend a également passé ses tests automatisés (572 réussis, 0 échec, 19 ignorés, sur 591).
 
 ## 2. Ressources et références exactes
 
@@ -45,7 +45,7 @@ Le workflow Android a validé l'analyse Flutter, les tests mobiles, la compilati
 - Fichier Wrangler : `edge/cloudflare-worker/wrangler.toml`
 - Workflow de déploiement : `.github/workflows/deploy-cloudflare-edge-test.yml`
 - Workflow Android et backend : [exécution 51581246962](https://github.com/alamiidrissiyounes0-lab/Troc/actions/runs/51581246962)
-- Artefact APK : [artefact 17766523118](https://github.com/alamiidrissiyounes0-lab/Troc/actions/runs/51581246962)
+- Artefact APK (77 840 392 octets, archive ZIP, non expiré au contrôle) : [artefact 17766523118](https://github.com/alamiidrissiyounes0-lab/Troc/actions/runs/51581246962). Expiration GitHub annoncée : 31/12/2026 à 12:11 UTC.
 
 L'URL Neon ci-dessus est l'origine privée protégée par le secret d'origine. **Ne pas l'intégrer dans l'application Android ni la publier comme adresse API publique.**
 
@@ -129,3 +129,103 @@ Ne déclarer le travail terminé que lorsque les preuves suivantes sont réunies
 - les journaux et liens des exécutions réussies sont consignés.
 
 **État au moment de la rédaction : HTTPS public via Cloudflare non terminé.** Le blocage précis restant est l'authentification du workflow auprès de Cloudflare avec un jeton valide, puis les vérifications de bout en bout. Ce dossier est un document de reprise et non une déclaration de mise en production.
+
+
+## 8. Résultats de tests déjà présents dans le dépôt
+
+Les tests unitaires de la passerelle et de la validation côté Neon existent déjà :
+
+- `tests/cloudflare-edge-worker.test.mjs` :
+  - configuration Worker manquante → 503 ;
+  - accès public à `/internal/scheduled-tasks` refusé → 404 ;
+  - IP Cloudflare absente → 400 ;
+  - remplacement des en-têtes usurpables par les valeurs edge ;
+  - transfert de méthode, chemin, query string et corps ;
+  - absence de corps pour GET/HEAD.
+- `tests/edge-gateway-auth.test.mjs` :
+  - secret absent ou incorrect refusé ;
+  - secret exact requis ;
+  - IP client doit être une adresse IP valide.
+
+Commandes de contrôle depuis la racine du dépôt :
+
+```bash
+npm install --no-audit --no-fund
+npm run check
+npm test
+```
+
+Ces tests ont été inclus dans la suite backend passée avec succès dans l'exécution 51581246962. Ils ne remplacent pas le test réseau réel après déploiement Cloudflare.
+
+## 9. Contrôles HTTP exacts à exécuter après déploiement
+
+L'API expose les routes de santé suivantes dans `src/http/app.js` :
+
+- `GET /health` — service vivant ;
+- `GET /health/live` — liveness ;
+- `GET /health/ready` — readiness et vérification PostgreSQL.
+
+Après obtention du hostname exact du Worker :
+
+```bash
+curl -i https://<WORKER_HOSTNAME_CONFIRME>/health
+curl -i https://<WORKER_HOSTNAME_CONFIRME>/health/ready
+```
+
+Résultats attendus via le Worker : HTTP 200 et JSON `status: ok` puis `status: ready`.
+
+Tester ensuite les routes applicatives :
+- `POST /api/v1/auth/register` (compte de test uniquement) ;
+- `POST /api/v1/auth/token` (connexion et émission du jeton mobile) ;
+- `GET /api/v1/listings` ;
+- `GET /api/v1/swaps/matches?limit=10&maxChainSize=4` après authentification ;
+- au moins un parcours d'échange authentifié en environnement de test.
+
+Tester l'origine Neon directement, sans en-têtes internes, sur `/health/ready` : résultat attendu HTTP 403 `EDGE_GATEWAY_REQUIRED`. Ne jamais inclure le secret edge dans une commande copiée dans un historique de terminal partagé.
+
+Les tests d'inscription/connexion doivent utiliser des identifiants temporaires de test, jamais les comptes personnels du propriétaire.
+
+## 10. Construction Android après validation du Worker
+
+Le workflow Android actuel produit un APK **debug sans URL d'API publique injectée**. Il valide la compilation Flutter, pas la connexion à un serveur réel.
+
+Après validation complète de l'URL Worker, depuis le répertoire `mobile` :
+
+```bash
+flutter pub get
+flutter analyze --no-fatal-infos --no-fatal-warnings
+flutter test
+flutter build apk --release --dart-define=TROC_API_URL=https://<WORKER_HOSTNAME_CONFIRME>
+```
+
+Le chemin de sortie attendu est :
+
+`mobile/build/app/outputs/flutter-apk/app-release.apk`
+
+Vérifier que la version release n'affiche pas le champ de configuration technique et ne permet pas à l'utilisateur de saisir une URL arbitraire. Installer l'APK sur Android et vérifier création de compte, connexion, consultation des annonces, swap multilatéral (maximum 4 participants) et un échange de bout en bout.
+
+Ne pas publier cet APK comme version finale tant que ces essais ne sont pas passés.
+
+## 11. Ce que le propriétaire doit recevoir à la fin de l'intervention
+
+Le développeur remettra au propriétaire :
+
+1. l'URL HTTPS permanente exacte du Worker ;
+2. la preuve du déploiement Cloudflare réussi et l'identifiant de l'exécution GitHub ;
+3. les résultats horodatés des contrôles `/health`, `/health/ready`, refus direct Neon (403), inscription/connexion et parcours métier ;
+4. le nouvel APK Android release construit avec `TROC_API_URL` intégré ;
+5. la preuve d'installation et d'essai sur un appareil Android ;
+6. la liste des secrets configurés par leur **nom seulement**, sans jamais remettre leurs valeurs dans le document ;
+7. la confirmation que tous les changements restent sous le compte et le dépôt du propriétaire, sans transfert de propriété ni ajout d'un tiers comme propriétaire.
+
+## 12. Limites explicites du présent dossier
+
+Ce dossier est le paquet de reprise technique complet à ce stade, mais **pas une attestation de fonctionnement HTTPS**. À la date de préparation :
+
+- le Worker n'est pas encore déployé ;
+- aucun hostname `workers.dev` n'est donc confirmé ;
+- l'égalité des secrets côté GitHub, Cloudflare et Neon reste à établir ;
+- l'APK disponible est une version debug, sans endpoint public injecté ;
+- aucun test de bout en bout Android → Cloudflare → Neon n'a encore été effectué.
+
+Le blocage préalable objectivement établi est le jeton Cloudflare rejeté par l'API (diagnostic masqué : 19 caractères, jeu de caractères inattendu, erreur 6003/6111). Le développeur doit corriger ce point avec le propriétaire dans son compte Cloudflare, puis suivre les étapes ci-dessus. Aucun contournement consistant à exposer directement l'URL Neon n'est acceptable.
