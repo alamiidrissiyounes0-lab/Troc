@@ -402,7 +402,7 @@ class _TrocDemoScreenState extends State<TrocDemoScreen> {
                   }
                 },
                 style: FilledButton.styleFrom(backgroundColor: _teal, foregroundColor: Colors.white),
-                child: Text(step == 3 ? 'Terminer' : 'Continuer'),
+                child: Text(step == steps.length - 1 ? 'Terminer' : 'Continuer'),
               )),
             ]),
           ])),
