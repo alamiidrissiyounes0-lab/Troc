@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
+import 'troc_sound.dart';
 import 'troc_theme.dart';
 
 class TrocDemoScreen extends StatefulWidget {
@@ -84,7 +84,7 @@ class _TrocDemoScreenState extends State<TrocDemoScreen> {
           onDestinationSelected: (value) {
             if (value == _tab) return;
             setState(() => _tab = value);
-            if (_soundEnabled) SystemSound.play(SystemSoundType.click);
+            if (_soundEnabled) TrocSound.play(TrocSoundCue.tap);
           },
           destinations: const [
             NavigationDestination(icon: Icon(Icons.grid_view_rounded), selectedIcon: Icon(Icons.grid_view_rounded), label: 'Découvrir'),
@@ -391,7 +391,9 @@ class _TrocDemoScreenState extends State<TrocDemoScreen> {
                 onPressed: () {
                   if (step < 3) {
                     setDialogState(() => step++);
+                    TrocSound.play(step == 2 ? TrocSoundCue.accept : TrocSoundCue.tap);
                   } else {
+                    TrocSound.play(TrocSoundCue.complete);
                     Navigator.pop(dialogContext);
                     _showInfo('Parcours terminé', 'Vous avez parcouru les quatre étapes du SWAP. Dans la version connectée, chaque accord et chaque confirmation seront enregistrés individuellement.');
                   }
@@ -422,7 +424,8 @@ class _TrocDemoScreenState extends State<TrocDemoScreen> {
             onChanged: (enabled) {
               setState(() => _soundEnabled = enabled);
               setDialogState(() {});
-              if (enabled) SystemSound.play(SystemSoundType.click);
+              TrocSound.enabled = enabled;
+              if (enabled) TrocSound.play(TrocSoundCue.accept);
             },
           ),
           actions: [TextButton(onPressed: () => Navigator.pop(dialogContext), child: const Text('Fermer'))],
