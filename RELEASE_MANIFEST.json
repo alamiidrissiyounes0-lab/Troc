@@ -288,6 +288,11 @@
       "sha256": "28b8ecdb768d3a2ea63e474f0f15faa4a46fea19f42544a187b4dd9f71827f6e"
     },
     {
+      "path": "docs/design/TROC_ART_DIRECTION.md",
+      "size": 8201,
+      "sha256": "1766ff43625bdd06f39ee19683a84fd16788e6d0d403aca0674c6d4df002d901"
+    },
+    {
       "path": "docs/EXCHANGE_NEGOTIATION.md",
       "size": 2064,
       "sha256": "bfdc78482ef3d813407a8d365536c87dd21983b1895de2c0166e2e04c3b153a4"
@@ -524,8 +529,8 @@
     },
     {
       "path": "mobile/lib/main.dart",
-      "size": 128072,
-      "sha256": "1da52d5a3e682c11cecabaf2ea4b9da4032770ee43f752cb568787b1863809ac"
+      "size": 126052,
+      "sha256": "181ed8dc6a795abba02393805ba61529ea24a1dbd120ddc9178a9434c12b0787"
     },
     {
       "path": "mobile/lib/src/api_client.dart",
@@ -534,13 +539,23 @@
     },
     {
       "path": "mobile/lib/src/demo_screen.dart",
-      "size": 34577,
-      "sha256": "546c4de7698e5623cdb8ca829c21ea495544c946b78928eb241db203b59f88af"
+      "size": 35269,
+      "sha256": "24fa96ef62546724ce54efeb3673f352996a3b3c388269f905016201727e84e2"
+    },
+    {
+      "path": "mobile/lib/src/troc_sound.dart",
+      "size": 3299,
+      "sha256": "3bea43f882edeb7b4d28f2869d1610a7bc773a010e0759438e15dcca85bc8ea6"
+    },
+    {
+      "path": "mobile/lib/src/troc_theme.dart",
+      "size": 4738,
+      "sha256": "abd945d288f68a789d3007de4077a2849488596f4e5c3bbdc7dba3212c4d9fd2"
     },
     {
       "path": "mobile/pubspec.yaml",
-      "size": 398,
-      "sha256": "de85cba7e3db8e68a81dbccc329e71941d12c5482b0e31a1fe74d8579ec7284c"
+      "size": 421,
+      "sha256": "ce4eeb7eeb731b33ab77839e61e80ce24a16d08c37adc4478aa684073dbb61dd"
     },
     {
       "path": "mobile/README.md",
