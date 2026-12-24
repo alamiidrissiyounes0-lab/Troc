@@ -13,6 +13,7 @@ concurrency:
 jobs:
   deploy-test:
     name: Deploy test gateway
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     environment: troc-edge-test
