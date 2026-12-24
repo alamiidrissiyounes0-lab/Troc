@@ -48,9 +48,7 @@ jobs:
           CF_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CF_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
-          response=$(curl --silent --show-error --fail-with-body \\
-            -H "Authorization: Bearer $CF_API_TOKEN" \\
-            "https://api.cloudflare.com/client/v4/accounts/$CF_ACCOUNT_ID") || true
+          response=$(curl --silent --show-error --fail-with-body -H "Authorization: Bearer $CF_API_TOKEN" "https://api.cloudflare.com/client/v4/accounts/$CF_ACCOUNT_ID") || true
           printf '%s' "$response" | node -e '
             let s=""; process.stdin.on("data",d=>s+=d).on("end",()=>{
               try {
