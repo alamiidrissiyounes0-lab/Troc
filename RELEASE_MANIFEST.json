@@ -544,8 +544,8 @@
     },
     {
       "path": "mobile/lib/src/demo_screen.dart",
-      "size": 35944,
-      "sha256": "addd8e23eb559b868fd1d54f3a7c465708aff5c8efac898d6a15476b6d25459b"
+      "size": 35959,
+      "sha256": "10a224c01ab17419f3abf3890171816bced73be814d3abde74187629f3264a16"
     },
     {
       "path": "mobile/lib/src/troc_mark.dart",
