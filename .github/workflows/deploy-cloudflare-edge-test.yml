@@ -43,6 +43,25 @@ jobs:
           test -n "$NEON_ORIGIN_URL" || { echo "Missing TROC_TEST_NEON_ORIGIN_URL"; exit 1; }
           test -n "$EDGE_SHARED_SECRET" || { echo "Missing TROC_EDGE_SHARED_SECRET"; exit 1; }
 
+      - name: Verify Cloudflare account access
+        env:
+          CF_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CF_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          response=$(curl --silent --show-error --fail-with-body \\
+            -H "Authorization: Bearer $CF_API_TOKEN" \\
+            "https://api.cloudflare.com/client/v4/accounts/$CF_ACCOUNT_ID") || true
+          printf '%s' "$response" | node -e '
+            let s=""; process.stdin.on("data",d=>s+=d).on("end",()=>{
+              try {
+                const r=JSON.parse(s);
+                if (r.success) { console.log("Cloudflare account identifier: valid and accessible."); process.exit(0); }
+                const errors=(r.errors||[]).map(e=>String(e.code)+": "+String(e.message)).join("; ");
+                console.error("Cloudflare account check failed: "+(errors||"no structured error returned"));
+                process.exit(1);
+              } catch { console.error("Cloudflare account check returned an unreadable response."); process.exit(1); }
+            });'
+
       - name: Configure Worker secrets
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
