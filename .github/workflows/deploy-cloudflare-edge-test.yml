@@ -54,7 +54,10 @@ jobs:
               try {
                 const r=JSON.parse(s);
                 if (r.success) { console.log("Cloudflare account identifier: valid and accessible."); process.exit(0); }
-                const errors=(r.errors||[]).map(e=>String(e.code)+": "+String(e.message)).join("; ");
+                const errors=(r.errors||[]).map(e=>{
+                  const chain=(e.error_chain||[]).map(c=>String(c.code)+": "+String(c.message)).join(" -> ");
+                  return String(e.code)+": "+String(e.message)+(chain ? " ["+chain+"]" : "");
+                }).join("; ");
                 console.error("Cloudflare account check failed: "+(errors||"no structured error returned"));
                 process.exit(1);
               } catch { console.error("Cloudflare account check returned an unreadable response."); process.exit(1); }
