@@ -52,8 +52,7 @@ jobs:
           test -n "$CF_API_TOKEN" || { echo "Cloudflare API token is empty after normalization."; exit 1; }
           TOKEN_LENGTH=${#CF_API_TOKEN}
           if [[ "$CF_API_TOKEN" =~ ^[A-Za-z0-9_-]+$ ]]; then TOKEN_CHARSET="simple-token-characters"; else TOKEN_CHARSET="contains-other-characters"; fi
-          if [[ "$CF_API_TOKEN" == *\"* || "$CF_API_TOKEN" == *\\'* ]]; then TOKEN_QUOTES="yes"; else TOKEN_QUOTES="no"; fi
-          echo "Cloudflare token diagnostic (value hidden): length=$TOKEN_LENGTH; charset=$TOKEN_CHARSET; embedded_quotes=$TOKEN_QUOTES"
+          echo "Cloudflare token diagnostic (value hidden): length=$TOKEN_LENGTH; charset=$TOKEN_CHARSET"
           response=$(curl --silent --show-error --fail-with-body -H "Authorization: Bearer $CF_API_TOKEN" "https://api.cloudflare.com/client/v4/accounts/$CF_ACCOUNT_ID") || true
           printf '%s' "$response" | node -e '
             let s=""; process.stdin.on("data",d=>s+=d).on("end",()=>{
