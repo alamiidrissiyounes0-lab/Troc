@@ -200,6 +200,7 @@ class _TrocDemoScreenState extends State<TrocDemoScreen> {
     const Text('Découvrir SWAP', style: TextStyle(fontSize: 28, color: _ink, fontWeight: FontWeight.w900, letterSpacing: -.8)),
     const SizedBox(height: 7),
     const Text('Quand deux personnes ne trouvent pas d’accord direct, SWAP peut relier plusieurs besoins dans une même boucle.', style: TextStyle(fontSize: 12, height: 1.5, color: _muted)),
+    const Text('Maximum : 4 participants, initiateur compris.', style: TextStyle(fontSize: 10, color: _muted, height: 1.4)),
     const SizedBox(height: 13),
     _SwapOption(
       eyebrow: 'SIMPLE ET DIRECT',
@@ -251,7 +252,6 @@ class _TrocDemoScreenState extends State<TrocDemoScreen> {
       icon: Icons.account_tree_outlined,
       onTap: () => _showSwapJourney(circular: true, participantCount: 4),
     ),
-    const Text('Maximum : 4 participants, initiateur compris.', style: TextStyle(fontSize: 10, color: _muted, height: 1.4)),
     const Text('Les correspondances de cet écran sont simulées pour la présentation et ne sont pas calculées à partir d’annonces réelles.', style: TextStyle(fontSize: 9, color: _muted, height: 1.4)),
   ]);
 
