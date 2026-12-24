@@ -116,6 +116,8 @@ class _TrocDemoScreenState extends State<TrocDemoScreen> {
   ]);
 
   Widget _discover() => _page([
+    const Text('DÉMONSTRATION — données fictives, aucune opération réelle', style: TextStyle(fontSize: 9, color: _muted, fontWeight: FontWeight.w900)),
+    const SizedBox(height: 8),
     const Text('Bonjour Leïla', style: TextStyle(fontSize: 13, color: _muted)),
     const Text('Les bonnes choses\ntrouvent une nouvelle vie.', style: TextStyle(fontSize: 27, height: 1.08, color: _ink, fontWeight: FontWeight.w900)),
     const SizedBox(height: 12),
@@ -132,7 +134,7 @@ class _TrocDemoScreenState extends State<TrocDemoScreen> {
         SizedBox(width: double.infinity, child: FilledButton(
           onPressed: () => setState(() => _tab = 1),
           style: FilledButton.styleFrom(backgroundColor: const Color(0xFFE9D7B9), foregroundColor: _ink),
-          child: const Text('Explorer les annonces'),
+          child: const Text('Découvrir SWAP'),
         )),
       ]),
     ),
