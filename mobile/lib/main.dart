@@ -5,6 +5,7 @@ import 'package:image_picker/image_picker.dart';
 import 'src/api_client.dart';
 import 'src/demo_screen.dart';
 import 'src/troc_theme.dart';
+import 'src/troc_sound.dart';
 
 Map<String, dynamic>? _findListingById(List<Map<String, dynamic>> items, String? id) {
   for (final item in items) { if (item['id']?.toString() == id) return item; }
@@ -234,6 +235,7 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen> {
   int _tab = 0;
+  bool _soundEnabled = true;
   Future<List<dynamic>>? _exchanges;
   Future<List<dynamic>>? _listings;
   Future<List<dynamic>>? _myListings;
@@ -1547,9 +1549,36 @@ class _HomeScreenState extends State<HomeScreen> {
     },
   );
 
+  Future<void> _showSoundSettings() async {
+    await showDialog<void>(
+      context: context,
+      builder: (dialogContext) => StatefulBuilder(
+        builder: (context, setDialogState) => AlertDialog(
+          title: const Text('Réglages sonores'),
+          content: SwitchListTile(
+            contentPadding: EdgeInsets.zero,
+            value: _soundEnabled,
+            title: const Text('Sons des interactions'),
+            subtitle: const Text('Une signature sonore originale, discrète et désactivable.'),
+            onChanged: (enabled) {
+              setState(() => _soundEnabled = enabled);
+              TrocSound.enabled = enabled;
+              setDialogState(() {});
+              if (enabled) TrocSound.play(TrocSoundCue.accept);
+            },
+          ),
+          actions: [TextButton(onPressed: () => Navigator.pop(dialogContext), child: const Text('Fermer'))],
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: const Text('TROC'), actions: [IconButton(tooltip: 'Déconnexion', onPressed: () async { await widget.api.logout(); if (context.mounted) Navigator.of(context).pushAndRemoveUntil(MaterialPageRoute(builder: (_) => const ApiSetupScreen()), (_) => false); }, icon: const Icon(Icons.logout))]),
+    appBar: AppBar(title: const Text('TROC'), actions: [
+      IconButton(tooltip: 'Sons', onPressed: _showSoundSettings, icon: Icon(_soundEnabled ? Icons.volume_up_outlined : Icons.volume_off_outlined)),
+      IconButton(tooltip: 'Déconnexion', onPressed: () async { await widget.api.logout(); if (context.mounted) Navigator.of(context).pushAndRemoveUntil(MaterialPageRoute(builder: (_) => const ApiSetupScreen()), (_) => false); }, icon: const Icon(Icons.logout)),
+    ]),
     body: RefreshIndicator(onRefresh: _refresh, child: ListView(padding: const EdgeInsets.all(20), children: [
       Text('Bienvenue', style: Theme.of(context).textTheme.headlineMedium), Text(widget.email), const SizedBox(height: 20),
       if (_tab == 0) ...[
@@ -1589,6 +1618,6 @@ class _HomeScreenState extends State<HomeScreen> {
         const SizedBox(height: 12), _swapMatchResults(),
       ],
     ])),
-    bottomNavigationBar: NavigationBar(selectedIndex: _tab, onDestinationSelected: (value) { setState(() => _tab = value); if (value == 6) _loadNotifications(); if (value == 7) _loadSwapMatches(); }, destinations: [const NavigationDestination(icon: Icon(Icons.search), label: 'Annonces'), const NavigationDestination(icon: Icon(Icons.handshake_outlined), label: 'Mes échanges'), const NavigationDestination(icon: Icon(Icons.inventory_2_outlined), label: 'Mes annonces'), const NavigationDestination(icon: Icon(Icons.handshake), label: 'Mes prêts'), const NavigationDestination(icon: Icon(Icons.inventory_outlined), label: 'Prêts gratuits'), const NavigationDestination(icon: Icon(Icons.volunteer_activism_outlined), label: 'Mes dons'), NavigationDestination(icon: Badge(isLabelVisible: _unreadNotifications > 0, label: Text('$_unreadNotifications'), child: const Icon(Icons.notifications_outlined)), label: 'Alertes'), const NavigationDestination(icon: Icon(Icons.auto_awesome), label: 'Suggestions')]),
+    bottomNavigationBar: NavigationBar(selectedIndex: _tab, onDestinationSelected: (value) { if (value == _tab) return; setState(() => _tab = value); if (_soundEnabled) TrocSound.play(TrocSoundCue.tap); if (value == 6) _loadNotifications(); if (value == 7) _loadSwapMatches(); }, destinations: [const NavigationDestination(icon: Icon(Icons.search), label: 'Annonces'), const NavigationDestination(icon: Icon(Icons.handshake_outlined), label: 'Mes échanges'), const NavigationDestination(icon: Icon(Icons.inventory_2_outlined), label: 'Mes annonces'), const NavigationDestination(icon: Icon(Icons.handshake), label: 'Mes prêts'), const NavigationDestination(icon: Icon(Icons.inventory_outlined), label: 'Prêts gratuits'), const NavigationDestination(icon: Icon(Icons.volunteer_activism_outlined), label: 'Mes dons'), NavigationDestination(icon: Badge(isLabelVisible: _unreadNotifications > 0, label: Text('$_unreadNotifications'), child: const Icon(Icons.notifications_outlined)), label: 'Alertes'), const NavigationDestination(icon: Icon(Icons.auto_awesome), label: 'Suggestions')]),
   );
 }
