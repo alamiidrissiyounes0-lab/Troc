@@ -49,6 +49,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Découvrir SWAP'), findsOneWidget);
     expect(find.textContaining('Maximum : 4 participants, initiateur compris.'), findsOneWidget);
+    expect(find.text('Chaîne à cinq'), findsNothing);
     await scrollToVisible(find.text('Chaîne circulaire · 4 personnes'));
     expect(find.text('Chaîne circulaire · 4 personnes'), findsOneWidget);
     final fourPersonOption = find.text('Chaîne circulaire · 4 personnes');
