@@ -33,8 +33,8 @@ class _TrocDemoScreenState extends State<TrocDemoScreen> {
         scaffoldBackgroundColor: _paper,
         appBarTheme: const AppBarTheme(backgroundColor: _paper, foregroundColor: _ink, elevation: 0),
         navigationBarTheme: NavigationBarThemeData(
-          backgroundColor: const Color(0xFFFFFCF7),
-          indicatorColor: const Color(0xFFE8ECE8),
+          backgroundColor: const Color(0xFFFFFEFA),
+          indicatorColor: const Color(0xFFD9D2C6),
           elevation: 0,
           height: 68,
           labelTextStyle: WidgetStateProperty.resolveWith((states) => TextStyle(
@@ -72,7 +72,12 @@ class _TrocDemoScreenState extends State<TrocDemoScreen> {
           ],
         ),
         body: SafeArea(child: Column(children: [
-          Expanded(child: _content()),
+          Expanded(child: AnimatedSwitcher(
+            duration: const Duration(milliseconds: 240),
+            switchInCurve: Curves.easeOutCubic,
+            switchOutCurve: Curves.easeInCubic,
+            child: KeyedSubtree(key: ValueKey(_tab), child: _content()),
+          )),
         ])),
         bottomNavigationBar: NavigationBar(
           selectedIndex: _tab,
@@ -126,7 +131,7 @@ class _TrocDemoScreenState extends State<TrocDemoScreen> {
       padding: const EdgeInsets.all(18),
       decoration: BoxDecoration(color: _teal, borderRadius: BorderRadius.circular(21)),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        const Text('LA COMMUNAUTÉ TROC', style: TextStyle(color: Color(0xFFE9D7B9), fontSize: 9, letterSpacing: 1.1, fontWeight: FontWeight.w900)),
+        const Text('LA COMMUNAUTÉ TROC', style: TextStyle(color: Color(0xFFD9D2C6), fontSize: 9, letterSpacing: 1.1, fontWeight: FontWeight.w900)),
         const SizedBox(height: 9),
         const Text('Ce que vous avez\nest peut-être ce\nqui manque à l’autre.', style: TextStyle(color: Colors.white, fontSize: 25, height: 1.06, fontWeight: FontWeight.w900)),
         const SizedBox(height: 8),
@@ -134,7 +139,7 @@ class _TrocDemoScreenState extends State<TrocDemoScreen> {
         const SizedBox(height: 12),
         SizedBox(width: double.infinity, child: FilledButton(
           onPressed: () => setState(() => _tab = 1),
-          style: FilledButton.styleFrom(backgroundColor: const Color(0xFFE9D7B9), foregroundColor: _ink),
+          style: FilledButton.styleFrom(backgroundColor: const Color(0xFFD9D2C6), foregroundColor: _ink),
           child: const Text('Découvrir SWAP'),
         )),
       ]),
@@ -160,7 +165,7 @@ class _TrocDemoScreenState extends State<TrocDemoScreen> {
     ].map((p) => Container(
       margin: const EdgeInsets.only(bottom: 8),
       padding: const EdgeInsets.all(11),
-      decoration: BoxDecoration(color: const Color(0xFFFFFCF7), borderRadius: BorderRadius.circular(14), border: Border.all(color: _line)),
+      decoration: BoxDecoration(color: const Color(0xFFFFFEFA), borderRadius: BorderRadius.circular(14), border: Border.all(color: _line)),
       child: Row(children: [
         CircleAvatar(radius: 21, backgroundColor: _teal, child: Text(p.$1, style: const TextStyle(color: Colors.white, fontSize: 11, fontWeight: FontWeight.w900))),
         const SizedBox(width: 10),
@@ -189,7 +194,7 @@ class _TrocDemoScreenState extends State<TrocDemoScreen> {
 
   Widget _demoMetric(String value, String label) => Expanded(child: Container(
     padding: const EdgeInsets.symmetric(vertical: 12),
-    decoration: BoxDecoration(color: const Color(0xFFFFFCF7), borderRadius: BorderRadius.circular(13), border: Border.all(color: _line)),
+    decoration: BoxDecoration(color: const Color(0xFFFFFEFA), borderRadius: BorderRadius.circular(13), border: Border.all(color: _line)),
     child: Column(children: [
       Text(value, style: const TextStyle(color: _teal, fontSize: 18, fontWeight: FontWeight.w900)),
       Text(label, style: const TextStyle(color: _muted, fontSize: 9)),
@@ -315,7 +320,7 @@ class _TrocDemoScreenState extends State<TrocDemoScreen> {
 
   Widget _infoPanel(String title, String body) => Container(
     padding: const EdgeInsets.all(15),
-    decoration: BoxDecoration(color: const Color(0xFFECE8DF), borderRadius: BorderRadius.circular(15)),
+    decoration: BoxDecoration(color: const Color(0xFFD9D2C6), borderRadius: BorderRadius.circular(15)),
     child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
       Text(title, style: const TextStyle(fontSize: 12, color: _ink, fontWeight: FontWeight.w800)),
       const SizedBox(height: 5),
@@ -342,7 +347,7 @@ class _TrocDemoScreenState extends State<TrocDemoScreen> {
       context: context,
       builder: (dialogContext) => StatefulBuilder(
         builder: (context, setDialogState) => Dialog(
-          backgroundColor: const Color(0xFFFFFCF7),
+          backgroundColor: const Color(0xFFFFFEFA),
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(22)),
           child: Padding(padding: const EdgeInsets.all(21), child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
             Row(children: [
@@ -354,7 +359,7 @@ class _TrocDemoScreenState extends State<TrocDemoScreen> {
             if (circular) Container(
               width: double.infinity,
               padding: const EdgeInsets.all(11),
-              decoration: BoxDecoration(color: const Color(0xFFECE8DF), borderRadius: BorderRadius.circular(12)),
+              decoration: BoxDecoration(color: const Color(0xFFD9D2C6), borderRadius: BorderRadius.circular(12)),
               child: Text(participantCount == 3
                 ? 'Samira remet son vélo à Yassine. Yassine remet son ordinateur à Mehdi. Mehdi remet sa guitare à Samira.'
                 : 'Leïla remet son appareil photo à Samira. Samira remet son vélo à Yassine. Yassine remet son ordinateur à Mehdi. Mehdi remet sa guitare à Leïla.',
@@ -362,14 +367,14 @@ class _TrocDemoScreenState extends State<TrocDemoScreen> {
             ) else Container(
               width: double.infinity,
               padding: const EdgeInsets.all(11),
-              decoration: BoxDecoration(color: const Color(0xFFECE8DF), borderRadius: BorderRadius.circular(12)),
+              decoration: BoxDecoration(color: const Color(0xFFD9D2C6), borderRadius: BorderRadius.circular(12)),
               child: const Text('Leïla : machine à coudre → Salma. Salma : appareil photo → Leïla. Les deux membres donnent leur accord.',
                 style: TextStyle(color: _ink, fontSize: 10, height: 1.45)),
             ),
             const SizedBox(height: 14),
             Row(children: List.generate(4, (index) => Expanded(child: Container(height: 4, margin: EdgeInsets.only(right: index == 3 ? 0 : 5), decoration: BoxDecoration(color: index <= step ? _teal : _line, borderRadius: BorderRadius.circular(5)))))),
             const SizedBox(height: 21),
-            Container(width: 54, height: 54, decoration: BoxDecoration(color: const Color(0xFFE8ECE8), borderRadius: BorderRadius.circular(16)), child: Icon(steps[step].$3, color: _teal, size: 27)),
+            Container(width: 54, height: 54, decoration: BoxDecoration(color: const Color(0xFFD9D2C6), borderRadius: BorderRadius.circular(16)), child: Icon(steps[step].$3, color: _teal, size: 27)),
             const SizedBox(height: 16),
             Text('ÉTAPE ${step + 1} / 4', style: const TextStyle(color: _coral, fontSize: 9, letterSpacing: 1.2, fontWeight: FontWeight.w900)),
             const SizedBox(height: 6),
@@ -406,7 +411,7 @@ class _TrocDemoScreenState extends State<TrocDemoScreen> {
       context: context,
       builder: (dialogContext) => StatefulBuilder(
         builder: (context, setDialogState) => AlertDialog(
-          backgroundColor: const Color(0xFFFFFCF7),
+          backgroundColor: const Color(0xFFFFFEFA),
           title: const Text('Réglages de TROC', style: TextStyle(color: _ink, fontWeight: FontWeight.w900)),
           content: SwitchListTile(
             contentPadding: EdgeInsets.zero,
@@ -428,7 +433,7 @@ class _TrocDemoScreenState extends State<TrocDemoScreen> {
 
   void _showInfo(String title, String message) {
     showDialog<void>(context: context, builder: (context) => AlertDialog(
-      backgroundColor: const Color(0xFFFFFCF7),
+      backgroundColor: const Color(0xFFFFFEFA),
       title: Text(title, style: const TextStyle(color: _ink, fontWeight: FontWeight.w900)),
       content: Text(message, style: const TextStyle(color: _muted, height: 1.45)),
       actions: [TextButton(onPressed: () => Navigator.pop(context), child: const Text('Fermer', style: TextStyle(color: _coral)))],
@@ -443,8 +448,8 @@ class _CategoryPill extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Container(
     padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 8),
-    decoration: BoxDecoration(color: selected ? const Color(0xFF263E49) : const Color(0xFFECE8DF), borderRadius: BorderRadius.circular(20)),
-    child: Text(label, style: TextStyle(color: selected ? Colors.white : const Color(0xFF77736C), fontSize: 10, fontWeight: FontWeight.w700)),
+    decoration: BoxDecoration(color: selected ? const Color(0xFF202522) : const Color(0xFFD9D2C6), borderRadius: BorderRadius.circular(20)),
+    child: Text(label, style: TextStyle(color: selected ? Colors.white : const Color(0xFF6E716B), fontSize: 10, fontWeight: FontWeight.w700)),
   );
 }
 
@@ -461,7 +466,7 @@ class _ListingTile extends StatelessWidget {
     child: Container(
       margin: const EdgeInsets.only(bottom: 11),
       padding: const EdgeInsets.all(10),
-      decoration: BoxDecoration(color: const Color(0xFFFFFCF7), borderRadius: BorderRadius.circular(17), border: Border.all(color: const Color(0xFFE7E1D7))),
+      decoration: BoxDecoration(color: const Color(0xFFFFFEFA), borderRadius: BorderRadius.circular(17), border: Border.all(color: const Color(0xFFE5DED3))),
       child: Row(children: [
         ClipRRect(
           key: ValueKey('listing-photo-$title'),
@@ -488,15 +493,15 @@ class _ListingTile extends StatelessWidget {
         ),
         const SizedBox(width: 13),
         Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Text(category.toUpperCase(), style: const TextStyle(color: Color(0xFF9A9286), fontSize: 8, letterSpacing: .8, fontWeight: FontWeight.w800)),
+          Text(category.toUpperCase(), style: const TextStyle(color: Color(0xFF6E716B), fontSize: 8, letterSpacing: .8, fontWeight: FontWeight.w800)),
           const SizedBox(height: 4),
-          Text(title, style: const TextStyle(color: Color(0xFF20272B), fontSize: 14, fontWeight: FontWeight.w900)),
+          Text(title, style: const TextStyle(color: Color(0xFF202522), fontSize: 14, fontWeight: FontWeight.w900)),
           const SizedBox(height: 4),
-          Row(children: [const Icon(Icons.location_on_outlined, size: 11, color: Color(0xFF77736C)), const SizedBox(width: 2), Text(city, style: const TextStyle(color: Color(0xFF77736C), fontSize: 9))]),
+          Row(children: [const Icon(Icons.location_on_outlined, size: 11, color: Color(0xFF6E716B)), const SizedBox(width: 2), Text(city, style: const TextStyle(color: Color(0xFF6E716B), fontSize: 9))]),
           const SizedBox(height: 6),
-          Text(wanted, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(color: Color(0xFFC65D47), fontSize: 10, fontWeight: FontWeight.w700)),
+          Text(wanted, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(color: Color(0xFFB85E45), fontSize: 10, fontWeight: FontWeight.w700)),
         ])),
-        const Icon(Icons.chevron_right_rounded, color: Color(0xFF9A9286), size: 20),
+        const Icon(Icons.chevron_right_rounded, color: Color(0xFF6E716B), size: 20),
       ]),
     ),
   );
@@ -515,22 +520,22 @@ class _SwapOption extends StatelessWidget {
     child: Container(
       margin: const EdgeInsets.only(bottom: 10),
       padding: const EdgeInsets.all(15),
-      decoration: BoxDecoration(color: const Color(0xFFFFFCF7), borderRadius: BorderRadius.circular(16), border: Border.all(color: const Color(0xFFE7E1D7))),
+      decoration: BoxDecoration(color: const Color(0xFFFFFEFA), borderRadius: BorderRadius.circular(16), border: Border.all(color: const Color(0xFFE5DED3))),
       child: Row(children: [
         Container(width: 44, height: 44, decoration: BoxDecoration(color: accent.withValues(alpha: .11), borderRadius: BorderRadius.circular(13)), child: Icon(icon, color: accent, size: 22)),
         const SizedBox(width: 12),
         Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Text(eyebrow, style: TextStyle(color: accent, fontSize: 8, letterSpacing: .9, fontWeight: FontWeight.w900)),
           const SizedBox(height: 3),
-          Text(title, style: const TextStyle(color: Color(0xFF20272B), fontSize: 14, fontWeight: FontWeight.w900)),
+          Text(title, style: const TextStyle(color: Color(0xFF202522), fontSize: 14, fontWeight: FontWeight.w900)),
           const SizedBox(height: 3),
-          Text(description, style: const TextStyle(color: Color(0xFF77736C), fontSize: 10, height: 1.35)),
+          Text(description, style: const TextStyle(color: Color(0xFF6E716B), fontSize: 10, height: 1.35)),
           const SizedBox(height: 5),
-          Text(people, style: const TextStyle(color: Color(0xFF77736C), fontSize: 9, fontWeight: FontWeight.w700)),
+          Text(people, style: const TextStyle(color: Color(0xFF6E716B), fontSize: 9, fontWeight: FontWeight.w700)),
           const SizedBox(height: 7),
-          const Text('Parcourir les étapes', style: TextStyle(color: Color(0xFFC65D47), fontSize: 10, fontWeight: FontWeight.w800)),
+          const Text('Parcourir les étapes', style: TextStyle(color: Color(0xFFB85E45), fontSize: 10, fontWeight: FontWeight.w800)),
         ])),
-        const Icon(Icons.arrow_forward_ios_rounded, color: Color(0xFF9A9286), size: 14),
+        const Icon(Icons.arrow_forward_ios_rounded, color: Color(0xFF6E716B), size: 14),
       ]),
     ),
   );
@@ -546,20 +551,20 @@ class _ActivityCard extends StatelessWidget {
   Widget build(BuildContext context) => Container(
     margin: const EdgeInsets.only(bottom: 10),
     padding: const EdgeInsets.all(15),
-    decoration: BoxDecoration(color: const Color(0xFFFFFCF7), borderRadius: BorderRadius.circular(16), border: Border.all(color: const Color(0xFFE7E1D7))),
+    decoration: BoxDecoration(color: const Color(0xFFFFFEFA), borderRadius: BorderRadius.circular(16), border: Border.all(color: const Color(0xFFE5DED3))),
     child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
       Row(children: [
         Container(width: 37, height: 37, decoration: BoxDecoration(color: color.withValues(alpha: .12), borderRadius: BorderRadius.circular(11)), child: Icon(icon, color: color, size: 19)),
         const SizedBox(width: 10),
         Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Text(title, style: const TextStyle(color: Color(0xFF20272B), fontSize: 12, fontWeight: FontWeight.w900)),
+          Text(title, style: const TextStyle(color: Color(0xFF202522), fontSize: 12, fontWeight: FontWeight.w900)),
           const SizedBox(height: 3),
-          Text(detail, style: const TextStyle(color: Color(0xFF77736C), fontSize: 10)),
+          Text(detail, style: const TextStyle(color: Color(0xFF6E716B), fontSize: 10)),
         ])),
         Text(status, style: TextStyle(color: color, fontSize: 9, fontWeight: FontWeight.w800)),
       ]),
       const SizedBox(height: 13),
-      ClipRRect(borderRadius: BorderRadius.circular(8), child: LinearProgressIndicator(value: progress, minHeight: 4, backgroundColor: const Color(0xFFECE8DF), color: color)),
+      ClipRRect(borderRadius: BorderRadius.circular(8), child: LinearProgressIndicator(value: progress, minHeight: 4, backgroundColor: const Color(0xFFD9D2C6), color: color)),
     ]),
   );
 }
@@ -573,14 +578,14 @@ class _LoanCard extends StatelessWidget {
   Widget build(BuildContext context) => Container(
     margin: const EdgeInsets.only(bottom: 11),
     padding: const EdgeInsets.all(17),
-    decoration: BoxDecoration(color: const Color(0xFFFFFCF7), borderRadius: BorderRadius.circular(17), border: Border.all(color: const Color(0xFFE7E1D7))),
+    decoration: BoxDecoration(color: const Color(0xFFFFFEFA), borderRadius: BorderRadius.circular(17), border: Border.all(color: const Color(0xFFE5DED3))),
     child: Row(children: [
       Container(width: 46, height: 46, decoration: BoxDecoration(color: color.withValues(alpha: .11), borderRadius: BorderRadius.circular(14)), child: Icon(icon, color: color, size: 23)),
       const SizedBox(width: 13),
       Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Text(title, style: const TextStyle(color: Color(0xFF20272B), fontSize: 14, fontWeight: FontWeight.w900)),
+        Text(title, style: const TextStyle(color: Color(0xFF202522), fontSize: 14, fontWeight: FontWeight.w900)),
         const SizedBox(height: 4),
-        Text(detail, style: const TextStyle(color: Color(0xFF77736C), fontSize: 11, height: 1.4)),
+        Text(detail, style: const TextStyle(color: Color(0xFF6E716B), fontSize: 11, height: 1.4)),
       ])),
     ]),
   );
@@ -589,5 +594,5 @@ class _LoanCard extends StatelessWidget {
 class _FlowLine extends StatelessWidget {
   const _FlowLine();
   @override
-  Widget build(BuildContext context) => Container(height: 1.5, margin: const EdgeInsets.only(bottom: 19), color: const Color(0xFFB9B2A6));
+  Widget build(BuildContext context) => Container(height: 1.5, margin: const EdgeInsets.only(bottom: 19), color: const Color(0xFFD9D2C6));
 }
