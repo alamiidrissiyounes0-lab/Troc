@@ -352,7 +352,7 @@ class _TrocDemoScreenState extends State<TrocDemoScreen> {
         builder: (context, setDialogState) => Dialog(
           backgroundColor: const Color(0xFFFFFEFA),
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(22)),
-          child: Padding(padding: const EdgeInsets.all(21), child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
+          child: Padding(padding: const EdgeInsets.all(21), child: SingleChildScrollView(child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
             Row(children: [
               Expanded(child: Text(circular ? 'SWAP CIRCULAIRE' : 'SWAP DIRECT', style: const TextStyle(color: _coral, fontSize: 9, letterSpacing: 1.3, fontWeight: FontWeight.w900))),
               IconButton(onPressed: () => Navigator.pop(dialogContext), icon: const Icon(Icons.close_rounded, color: _muted)),
@@ -398,14 +398,14 @@ class _TrocDemoScreenState extends State<TrocDemoScreen> {
                   } else {
                     TrocSound.play(TrocSoundCue.complete);
                     Navigator.pop(dialogContext);
-                    _showInfo('Parcours terminé', 'Vous avez parcouru les quatre étapes du SWAP. Dans la version connectée, chaque accord et chaque confirmation seront enregistrés individuellement.');
+                    _showInfo('Parcours terminé', 'Vous avez parcouru les cinq étapes du SWAP. Dans la version connectée, chaque accord et chaque confirmation seront enregistrés individuellement.');
                   }
                 },
                 style: FilledButton.styleFrom(backgroundColor: _teal, foregroundColor: Colors.white),
                 child: Text(step == steps.length - 1 ? 'Terminer' : 'Continuer'),
               )),
             ]),
-          ])),
+          ]))),
         ),
       ),
     );
