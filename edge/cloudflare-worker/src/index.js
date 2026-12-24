@@ -28,3 +28,5 @@ export default {
     return fetch(new Request(target, init));
   }
 };
+
+// No runtime behavior change: this commit triggers the isolated test deployment workflow.
