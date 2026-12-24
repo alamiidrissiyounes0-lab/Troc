@@ -77,7 +77,7 @@ jobs:
           name: troc-android-debug-apk
           path: mobile/build/app/outputs/flutter-apk/app-debug.apk
           if-no-files-found: error
-          retention-days: 7
+          retention-days: 30
 
       - name: Commit generated Android project and manifest
         run: |
