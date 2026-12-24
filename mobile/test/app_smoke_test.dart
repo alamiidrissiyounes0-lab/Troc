@@ -49,6 +49,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Découvrir SWAP'), findsOneWidget);
     expect(find.textContaining('Maximum : 4 participants, initiateur compris.'), findsOneWidget);
+    expect(find.text('Chaîne à cinq'), findsNothing);
     await scrollToVisible(find.text('Chaîne circulaire · 4 personnes'));
     expect(find.text('Chaîne circulaire · 4 personnes'), findsOneWidget);
     final fourPersonOption = find.text('Chaîne circulaire · 4 personnes');
@@ -67,8 +68,15 @@ void main() {
     expect(find.text('Préparation coordonnée'), findsOneWidget);
     await tester.tap(find.text('Continuer'));
     await tester.pumpAndSettle();
-    expect(find.text('Remises et confirmations'), findsOneWidget);
-    await tester.tap(find.byIcon(Icons.close_rounded));
+    expect(find.text('Remise des biens'), findsOneWidget);
+    await tester.tap(find.text('Continuer'));
+    await tester.pumpAndSettle();
+    expect(find.text('Confirmation finale'), findsOneWidget);
+    await tester.tap(find.text('Terminer'));
+    await tester.pumpAndSettle();
+    expect(find.text('Parcours terminé'), findsOneWidget);
+    await tester.tap(find.text('Fermer'));
+    await tester.pumpAndSettle();
     await tester.pumpAndSettle();
     await tester.tap(find.text('Échanges').last);
     await tester.pumpAndSettle();
@@ -95,7 +103,20 @@ void main() {
     await tester.tap(find.text('Continuer'));
     await tester.pumpAndSettle();
     expect(find.text('Accord des deux membres'), findsOneWidget);
-    await tester.tap(find.byIcon(Icons.close_rounded));
+    await tester.tap(find.text('Continuer'));
+    await tester.pumpAndSettle();
+    expect(find.text('Préparation du rendez-vous'), findsOneWidget);
+    await tester.tap(find.text('Continuer'));
+    await tester.pumpAndSettle();
+    expect(find.text('Remise des biens'), findsOneWidget);
+    await tester.tap(find.text('Continuer'));
+    await tester.pumpAndSettle();
+    expect(find.text('Confirmation finale'), findsOneWidget);
+    await tester.tap(find.text('Terminer'));
+    await tester.pumpAndSettle();
+    expect(find.text('Parcours terminé'), findsOneWidget);
+    await tester.tap(find.text('Fermer'));
+    await tester.pumpAndSettle();
     await tester.pumpAndSettle();
 
     final three = find.text('Chaîne à trois');
@@ -108,5 +129,17 @@ void main() {
     await tester.tap(find.text('Continuer'));
     await tester.pumpAndSettle();
     expect(find.text('Accord individuel'), findsOneWidget);
+    await tester.tap(find.text('Continuer'));
+    await tester.pumpAndSettle();
+    expect(find.text('Préparation coordonnée'), findsOneWidget);
+    await tester.tap(find.text('Continuer'));
+    await tester.pumpAndSettle();
+    expect(find.text('Remise des biens'), findsOneWidget);
+    await tester.tap(find.text('Continuer'));
+    await tester.pumpAndSettle();
+    expect(find.text('Confirmation finale'), findsOneWidget);
+    await tester.tap(find.text('Terminer'));
+    await tester.pumpAndSettle();
+    expect(find.text('Parcours terminé'), findsOneWidget);
   });
 }

@@ -613,3 +613,16 @@ La version 3.134.0 ajoute une vue d'audit administratif unifiée sur les tables 
 - La route SWAP dispose d'un test HTTP couvrant une découverte conceptuelle sans recoupement lexical, avec réciprocité, consentement et absence de transaction automatique.
 - Le fournisseur d'embeddings reste optionnel et doit être configuré explicitement ; les tests injectent un fournisseur simulé.
 - Avant tout pilote : tester le fournisseur distant choisi, contrôler ses conditions de traitement des données, valider PostgreSQL sur instance réelle, compiler Flutter et tester les parcours sur appareils.
+
+
+## Reprise vérifiée — 24 décembre 2026
+
+- Point de départ : `main` au commit `cdb3f0ab8335c5047c5426e842091fe0e9779a2e`, package `3.172.0`.
+- PR #39 est fusionnée ; son identité graphique contemporaine, ses sons originaux locaux et sa démonstration SWAP sont la base à conserver.
+- PR #26, #28 et #36 sont fermées car leurs changements fonctionnels sont déjà intégrés dans `main` dans des versions plus récentes. Ne pas réutiliser leurs branches anciennes.
+- La démonstration SWAP est un parcours hors ligne. Elle doit montrer proposition, consentement individuel, préparation, remise, puis confirmation finale ; elle ne doit jamais simuler une réservation ou un échange réel.
+- Pour récupérer un APK : dépôt GitHub privé → Actions → exécution du workflow `TROC Android platform` ou `TROC quality checks` → section Artifacts. Les artefacts expirent après 30 jours ; télécharger et conserver une copie dans un espace privé contrôlé par le propriétaire. Aucun lien d'artefact GitHub ne doit être présenté comme permanent.
+- Les tests sur appareil Android physique ne sont pas réputés effectués tant que la checklist `docs/ANDROID_DEVICE_TEST_CHECKLIST.md` n'a pas été remplie avec un appareil réel.
+- Le dépôt ne contient pas de fichier `LICENSE`. Ne pas ajouter de licence, de société, de titulaire juridique ou de transfert de droits sans validation explicite.
+- Aucune dépense, migration Neon de production, signature de publication ou mise en ligne publique n'est incluse dans cette étape.
+

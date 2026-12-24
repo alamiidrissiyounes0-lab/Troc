@@ -30,3 +30,18 @@ Les exemples tarifaires évoqués précédemment (50 DH pour une opération à d
 ## Serveur et publication
 
 L'APK final devra embarquer automatiquement l'adresse HTTPS officielle et permanente de l'API. Aucune URL temporaire et aucune saisie manuelle durable ne sont acceptables. L'hébergement payant, la configuration de production, les migrations de production et les paiements restent en attente de la présence et de l'accord de l'utilisateur et de son associé.
+
+
+## Parcours SWAP de démonstration
+
+Le parcours hors ligne est présenté en cinq étapes distinctes : proposition, consentement individuel, préparation coordonnée, remise des biens, confirmation finale. Il existe pour l'échange direct à deux et les chaînes circulaires à trois ou quatre participants. La dernière étape rappelle que la réalisation n'est acquise qu'après confirmation individuelle de tous les participants. Ce parcours reste fictif : aucune réservation, transaction ou confirmation serveur n'est créée.
+
+## Récupérer un APK de démonstration
+
+1. Ouvrir le dépôt GitHub privé puis l'onglet **Actions**.
+2. Ouvrir la dernière exécution réussie de **TROC Android platform** (artefact `troc-android-debug-apk`) ou de **TROC quality checks** (artefact `troc-android-demo-apk`).
+3. Dans **Artifacts**, télécharger l'archive et en extraire l'APK.
+4. Vérifier son empreinte SHA-256 avant installation.
+5. Les artefacts sont conservés 30 jours puis expirent. Pour une conservation durable, enregistrer une copie dans un espace privé contrôlé par le propriétaire. Les URL GitHub d'artefacts ne sont pas permanentes.
+
+L'APK est une démonstration debug hors ligne. Il ne s'agit ni d'une version signée de publication ni d'une application connectée à un serveur de production.

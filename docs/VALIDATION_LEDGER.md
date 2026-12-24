@@ -1229,3 +1229,14 @@ Validation finale TROC 3.161.0 : `npm test` = 487 tests, 475 réussis, 0 échec,
 - Tests contractuels ajoutés pour vérifier l'absence de l'URL fictive et la présence du parcours d'inscription.
 - Vérification Flutter native non exécutée dans cet environnement : Flutter SDK indisponible.
 - Suite complète `npm test` après la mise à jour 3.172.0 : **512 tests, 497 réussis, 0 échec, 15 ignorés**. Les 15 tests ignorés correspondent aux scénarios qui nécessitent une base PostgreSQL d'intégration dédiée ; ils ne constituent pas une validation live de ces scénarios.
+
+
+## TROC — validation de la démonstration Android, 24 décembre 2026
+
+- Référence source : `main` au commit `cdb3f0ab8335c5047c5426e842091fe0e9779a2e`.
+- Vérification du dépôt : PR #39 fusionnée ; PR #26, #28 et #36 fermées comme branches redondantes/obsolètes. Aucune fusion de ces anciennes branches.
+- Le test Flutter `mobile/test/app_smoke_test.dart` couvre l'entrée en démonstration hors ligne, l'affichage des quatre annonces de démonstration, les limites SWAP, les parcours direct à deux et circulaires à trois/quatre participants, ainsi que les avertissements de simulation.
+- La présente mise à jour ajoute une étape distincte de confirmation finale au parcours SWAP et des assertions widget correspondantes. Le résultat CI de cette modification sera consigné après exécution du workflow sur la branche de travail.
+- Les workflows Android et qualité conservent uniquement des artefacts debug/offline ; la conservation est portée à 30 jours. Un artefact GitHub reste temporaire et doit être sauvegardé séparément si nécessaire.
+- Les tests sur appareil Android physique, le test de l'URL HTTPS de production, la signature release, les migrations Neon de production et le déploiement public ne sont pas réalisés.
+

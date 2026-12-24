@@ -335,13 +335,15 @@ class _TrocDemoScreenState extends State<TrocDemoScreen> {
           ('Proposition collective', 'SWAP assemble une chaîne de $participantCount personnes. Chaque bien, le besoin correspondant et le destinataire sont présentés avant toute décision.', Icons.hub_outlined),
           ('Accord individuel', 'Les $participantCount membres examinent la même proposition. Un seul refus ou une modification empêche la validation collective.', Icons.how_to_reg_outlined),
           ('Préparation coordonnée', 'Chaque membre confirme que son bien est prêt. Aucun bien ne doit être remis avant ces confirmations.', Icons.groups_outlined),
-          ('Remises et confirmations', 'Chacun remet le bien au destinataire prévu puis confirme la réception du bien attendu.', Icons.task_alt_outlined),
+          ('Remise des biens', 'Chaque membre remet le bien au destinataire prévu, selon l’ordre de la chaîne. La remise ne suffit pas à elle seule à clôturer l’échange.', Icons.inventory_2_outlined),
+          ('Confirmation finale', 'Chaque participant confirme individuellement la réception du bien attendu. L’échange n’est terminé que lorsque tous ont confirmé ; en cas de confirmation manquante ou de litige, il reste en attente.', Icons.task_alt_outlined),
         ]
       : [
           ('Votre proposition', 'Vous comparez votre annonce avec celle de l’autre membre. Les biens, leur état et les conditions sont précisés.', Icons.compare_arrows_rounded),
           ('Accord des deux membres', 'Chacun accepte explicitement les mêmes conditions. Une modification impose un nouvel accord.', Icons.how_to_reg_outlined),
           ('Préparation du rendez-vous', 'Les deux membres confirment leur disponibilité et la préparation des biens.', Icons.event_available_outlined),
-          ('Remise et confirmation', 'Chacun confirme la réception du bien attendu, puis la réalisation de l’échange.', Icons.task_alt_outlined),
+          ('Remise des biens', 'Les deux membres remettent les biens convenus. La remise physique ne clôture pas automatiquement l’échange.', Icons.inventory_2_outlined),
+          ('Confirmation finale', 'Chaque membre confirme individuellement la réception du bien attendu. L’échange n’est terminé que lorsque les deux ont confirmé ; en cas de confirmation manquante ou de litige, il reste en attente.', Icons.task_alt_outlined),
         ];
     var step = 0;
     await showDialog<void>(
@@ -350,7 +352,7 @@ class _TrocDemoScreenState extends State<TrocDemoScreen> {
         builder: (context, setDialogState) => Dialog(
           backgroundColor: const Color(0xFFFFFEFA),
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(22)),
-          child: Padding(padding: const EdgeInsets.all(21), child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
+          child: Padding(padding: const EdgeInsets.all(21), child: SingleChildScrollView(child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
             Row(children: [
               Expanded(child: Text(circular ? 'SWAP CIRCULAIRE' : 'SWAP DIRECT', style: const TextStyle(color: _coral, fontSize: 9, letterSpacing: 1.3, fontWeight: FontWeight.w900))),
               IconButton(onPressed: () => Navigator.pop(dialogContext), icon: const Icon(Icons.close_rounded, color: _muted)),
@@ -373,11 +375,11 @@ class _TrocDemoScreenState extends State<TrocDemoScreen> {
                 style: TextStyle(color: _ink, fontSize: 10, height: 1.45)),
             ),
             const SizedBox(height: 14),
-            Row(children: List.generate(4, (index) => Expanded(child: Container(height: 4, margin: EdgeInsets.only(right: index == 3 ? 0 : 5), decoration: BoxDecoration(color: index <= step ? _teal : _line, borderRadius: BorderRadius.circular(5)))))),
+            Row(children: List.generate(steps.length, (index) => Expanded(child: Container(height: 4, margin: EdgeInsets.only(right: index == steps.length - 1 ? 0 : 5), decoration: BoxDecoration(color: index <= step ? _teal : _line, borderRadius: BorderRadius.circular(5)))))),
             const SizedBox(height: 21),
             AnimatedSwitcher(duration: MediaQuery.maybeOf(context)?.disableAnimations == true ? Duration.zero : const Duration(milliseconds: 260), child: Container(key: ValueKey('swap-step-icon-$step'), width: 54, height: 54, decoration: BoxDecoration(color: const Color(0xFFD9D2C6), borderRadius: BorderRadius.circular(16)), child: Icon(steps[step].$3, color: _teal, size: 27))),
             const SizedBox(height: 16),
-            Text('ÉTAPE ${step + 1} / 4', style: const TextStyle(color: _coral, fontSize: 9, letterSpacing: 1.2, fontWeight: FontWeight.w900)),
+            Text('ÉTAPE ${step + 1} / ${steps.length}', style: const TextStyle(color: _coral, fontSize: 9, letterSpacing: 1.2, fontWeight: FontWeight.w900)),
             const SizedBox(height: 6),
             Text(steps[step].$1, style: const TextStyle(color: _ink, fontSize: 18, fontWeight: FontWeight.w900)),
             const SizedBox(height: 8),
@@ -390,20 +392,20 @@ class _TrocDemoScreenState extends State<TrocDemoScreen> {
               if (step > 0) const SizedBox(width: 8),
               Expanded(flex: 2, child: FilledButton(
                 onPressed: () {
-                  if (step < 3) {
+                  if (step < steps.length - 1) {
                     setDialogState(() => step++);
                     TrocSound.play(step == 2 ? TrocSoundCue.accept : TrocSoundCue.tap);
                   } else {
                     TrocSound.play(TrocSoundCue.complete);
                     Navigator.pop(dialogContext);
-                    _showInfo('Parcours terminé', 'Vous avez parcouru les quatre étapes du SWAP. Dans la version connectée, chaque accord et chaque confirmation seront enregistrés individuellement.');
+                    _showInfo('Parcours terminé', 'Vous avez parcouru les cinq étapes du SWAP. Dans la version connectée, chaque accord et chaque confirmation seront enregistrés individuellement.');
                   }
                 },
                 style: FilledButton.styleFrom(backgroundColor: _teal, foregroundColor: Colors.white),
-                child: Text(step == 3 ? 'Terminer' : 'Continuer'),
+                child: Text(step == steps.length - 1 ? 'Terminer' : 'Continuer'),
               )),
             ]),
-          ])),
+          ]))),
         ),
       ),
     );
