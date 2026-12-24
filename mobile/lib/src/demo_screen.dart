@@ -375,7 +375,7 @@ class _TrocDemoScreenState extends State<TrocDemoScreen> {
                 style: TextStyle(color: _ink, fontSize: 10, height: 1.45)),
             ),
             const SizedBox(height: 14),
-            Row(children: List.generate(steps.length, (index) => Expanded(child: Container(height: 4, margin: EdgeInsets.only(right: index == 3 ? 0 : 5), decoration: BoxDecoration(color: index <= step ? _teal : _line, borderRadius: BorderRadius.circular(5)))))),
+            Row(children: List.generate(steps.length, (index) => Expanded(child: Container(height: 4, margin: EdgeInsets.only(right: index == steps.length - 1 ? 0 : 5), decoration: BoxDecoration(color: index <= step ? _teal : _line, borderRadius: BorderRadius.circular(5)))))),
             const SizedBox(height: 21),
             AnimatedSwitcher(duration: MediaQuery.maybeOf(context)?.disableAnimations == true ? Duration.zero : const Duration(milliseconds: 260), child: Container(key: ValueKey('swap-step-icon-$step'), width: 54, height: 54, decoration: BoxDecoration(color: const Color(0xFFD9D2C6), borderRadius: BorderRadius.circular(16)), child: Icon(steps[step].$3, color: _teal, size: 27))),
             const SizedBox(height: 16),
