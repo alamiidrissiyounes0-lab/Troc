@@ -420,7 +420,7 @@ class _TrocDemoScreenState extends State<TrocDemoScreen> {
             value: _soundEnabled,
             activeThumbColor: _teal,
             title: const Text('Sons de navigation', style: TextStyle(color: _ink, fontWeight: FontWeight.w700)),
-            subtitle: const Text('Petit son discret lors du changement d’onglet.', style: TextStyle(color: _muted, fontSize: 11)),
+            subtitle: const Text('Sons originaux et discrets pour les interactions TROC.', style: TextStyle(color: _muted, fontSize: 11)),
             onChanged: (enabled) {
               setState(() => _soundEnabled = enabled);
               setDialogState(() {});
