@@ -197,37 +197,10 @@ class _TrocDemoScreenState extends State<TrocDemoScreen> {
 
   Widget _swap() => _page([
     const Text('Le moteur d’échange', style: TextStyle(fontSize: 13, color: _muted)),
-    const Text('SWAP voit plus loin', style: TextStyle(fontSize: 28, color: _ink, fontWeight: FontWeight.w900, letterSpacing: -.8)),
+    const Text('Découvrir SWAP', style: TextStyle(fontSize: 28, color: _ink, fontWeight: FontWeight.w900, letterSpacing: -.8)),
     const SizedBox(height: 7),
     const Text('Quand deux personnes ne trouvent pas d’accord direct, SWAP peut relier plusieurs besoins dans une même boucle.', style: TextStyle(fontSize: 12, height: 1.5, color: _muted)),
-    const SizedBox(height: 16),
-    Container(
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(color: const Color(0xFFE9E4D9), borderRadius: BorderRadius.circular(19)),
-      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Row(children: [
-          const Expanded(child: Text('SCÉNARIO SIMULÉ · 4 MEMBRES', style: TextStyle(fontSize: 9, letterSpacing: 1, color: _muted, fontWeight: FontWeight.w900))),
-          Container(padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4), decoration: BoxDecoration(color: _teal, borderRadius: BorderRadius.circular(20)), child: const Text('SWAP', style: TextStyle(color: Colors.white, fontSize: 8, fontWeight: FontWeight.w900))),
-        ]),
-        const SizedBox(height: 13),
-        _demoChainRow('LE', 'Leïla', 'Appareil photo', 'reçoit un vélo', _teal),
-        _demoChainRow('SA', 'Samira', 'Vélo urbain', 'reçoit un ordinateur', _coral),
-        _demoChainRow('YA', 'Yassine', 'Ordinateur', 'reçoit une guitare', _gold),
-        _demoChainRow('ME', 'Mehdi', 'Guitare', 'reçoit un appareil photo', const Color(0xFF6D7186)),
-        const SizedBox(height: 8),
-        const Text('Quatre personnes. Quatre besoins satisfaits. Aucun paiement entre membres.', style: TextStyle(color: _ink, fontSize: 10, height: 1.4, fontWeight: FontWeight.w700)),
-        const SizedBox(height: 10),
-        SizedBox(width: double.infinity, child: FilledButton.icon(
-          onPressed: () => _showSwapJourney(circular: true, participantCount: 4),
-          style: FilledButton.styleFrom(backgroundColor: _teal),
-          icon: const Icon(Icons.play_arrow_rounded),
-          label: const Text('Lancer la démonstration complète'),
-        )),
-      ]),
-    ),
-    const SizedBox(height: 20),
-    const Text('Trois formats possibles', style: TextStyle(fontSize: 19, color: _ink, fontWeight: FontWeight.w900)),
-    const SizedBox(height: 10),
+    const SizedBox(height: 13),
     _SwapOption(
       eyebrow: 'SIMPLE ET DIRECT',
       title: 'Échange à deux',
@@ -246,6 +219,29 @@ class _TrocDemoScreenState extends State<TrocDemoScreen> {
       icon: Icons.hub_outlined,
       onTap: () => _showSwapJourney(circular: true, participantCount: 3),
     ),
+    const SizedBox(height: 9),
+    Container(
+      padding: const EdgeInsets.all(15),
+      decoration: BoxDecoration(color: const Color(0xFFE9E4D9), borderRadius: BorderRadius.circular(19)),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        const Text('SCÉNARIO SIMULÉ · 4 MEMBRES', style: TextStyle(fontSize: 9, letterSpacing: 1, color: _muted, fontWeight: FontWeight.w900)),
+        const SizedBox(height: 12),
+        _demoChainRow('LE', 'Leïla', 'Appareil photo', 'reçoit un vélo', _teal),
+        _demoChainRow('SA', 'Samira', 'Vélo urbain', 'reçoit un ordinateur', _coral),
+        _demoChainRow('YA', 'Yassine', 'Ordinateur', 'reçoit une guitare', _gold),
+        _demoChainRow('ME', 'Mehdi', 'Guitare', 'reçoit un appareil photo', const Color(0xFF6D7186)),
+        const SizedBox(height: 8),
+        const Text('Quatre personnes. Quatre besoins satisfaits. Aucun paiement entre membres.', style: TextStyle(color: _ink, fontSize: 10, height: 1.4, fontWeight: FontWeight.w700)),
+        const SizedBox(height: 10),
+        SizedBox(width: double.infinity, child: FilledButton.icon(
+          onPressed: () => _showSwapJourney(circular: true, participantCount: 4),
+          style: FilledButton.styleFrom(backgroundColor: _teal),
+          icon: const Icon(Icons.play_arrow_rounded),
+          label: const Text('Lancer la démonstration complète'),
+        )),
+      ]),
+    ),
+    const SizedBox(height: 15),
     _SwapOption(
       eyebrow: 'BOUCLE CIRCULAIRE',
       title: 'Chaîne circulaire · 4 personnes',
@@ -255,7 +251,6 @@ class _TrocDemoScreenState extends State<TrocDemoScreen> {
       icon: Icons.account_tree_outlined,
       onTap: () => _showSwapJourney(circular: true, participantCount: 4),
     ),
-    const SizedBox(height: 8),
     const Text('Maximum : 4 participants, initiateur compris.', style: TextStyle(fontSize: 10, color: _muted, height: 1.4)),
     const Text('Les correspondances de cet écran sont simulées pour la présentation et ne sont pas calculées à partir d’annonces réelles.', style: TextStyle(fontSize: 9, color: _muted, height: 1.4)),
   ]);
