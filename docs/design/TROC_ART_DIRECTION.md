@@ -18,6 +18,20 @@ Le corpus initial rassemble des pratiques contemporaines, pas des modèles à co
 
 La traduction produit est originale : composition éditoriale, aplats minéraux, typographie nette, formes généreuses mais contrôlées, détails de matière très discrets, iconographie fonctionnelle. Les références servent à comprendre des principes de composition, jamais à reproduire leurs créations.
 
+### Corpus complémentaire — graphisme, identité et expériences numériques
+Ces références élargissent le regard au-delà du design d'objet et de l'architecture. Elles sont étudiées pour leurs méthodes et leurs champs de compétence, sans copier leurs réalisations.
+
+- **Hicham Lahlou** — design industriel, art contemporain, artisanat et conscience des matériaux ; utile pour penser un objet numérique avec une présence matérielle et une identité marquée. Portfolio : https://www.hichamlahlou.com/fr/hicham-lahlou
+- **Mohamed Bachaoui** — identité de marque, design éditorial, infographie et UX/UI ; utile pour la hiérarchie de l'information, les écrans de données et la lisibilité des annonces. Portfolio : https://bachaoui.com/
+- **Anas Benhamou** — graphisme, UI/UX, identité, motion et univers événementiels ; utile pour l'énergie graphique urbaine et les déclinaisons numériques. Portfolio : https://www.dsiign3r.com/
+- **FADA** — direction graphique et illustration numérique, avec une pratique entre le Maroc et l'international ; utile pour le travail de couleur et les compositions expressives. Portfolio : https://agencyfada.com/
+- **REVO** — studio de Casablanca travaillant l'identité comme un langage complet : signe, typographie, couleur, mouvement et voix ; utile pour la cohérence de marque sur tous les supports. https://www.revo.ma/services/branding
+- **Noor Studio** — expériences numériques, identité et direction artistique ; utile pour le passage de la stratégie à une expérience digitale cohérente. https://noorstudioagency.com/
+- **2Med.casa** — expériences web et applications, identité et animation ; utile pour étudier la fluidité et la relation entre design et développement. https://2med.casa/
+- **STUDUO** — stratégie, créativité, identité et expériences digitales ; utile pour le travail de différenciation et la cohérence entre marque et produit. https://studuo.ma/studuo/
+
+Les références de studios sont un corpus de pratiques et de savoir-faire, pas une liste de prestataires retenus ni une recommandation commerciale. La direction TROC reste conçue et réalisée comme un système original.
+
 ## 3. Territoire visuel
 Mots-clés : urbain, tactile, éditorial, solaire, contemporain, humain, précis, calme mais vivant.
 
