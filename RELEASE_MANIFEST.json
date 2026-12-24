@@ -10,12 +10,12 @@
     {
       "path": ".github/workflows/android-platform.yml",
       "size": 2501,
-      "sha256": "71ebe3db45bda3e6c34b2fcbb6826cbc34b8bf6db18fccf8999c53ac4759bc14"
+      "sha256": "f93d27b66b43e324859a201d632a7d065b34c3e54f7c5a8b1ec8c5349f37fd23"
     },
     {
       "path": ".github/workflows/ci.yml",
       "size": 3264,
-      "sha256": "f4c7f50bf07a29766ac6cac14162e8ad49e79dbafa08437981cd3331c09c67d1"
+      "sha256": "4056a41ce8dd406823d6e857df864aaa85357a4a46951f99e96f0be1491504bb"
     },
     {
       "path": ".github/workflows/deploy-troc-edge-test.yml",
@@ -250,7 +250,7 @@
     {
       "path": "docs/ANDROID_DEVICE_TEST_CHECKLIST.md",
       "size": 3095,
-      "sha256": "f61d5e819da65ee9611d55fd9a49a83f488263f8c54b899aa00604c578c31fd6"
+      "sha256": "6b06bd28329a0ada56e1ea55f82acc4bae25bf8df5f28b69661a1d0573e23df1"
     },
     {
       "path": "docs/ANDROID_RELEASE_SIGNING.md",
@@ -260,7 +260,7 @@
     {
       "path": "docs/ANDROID-DEMO.md",
       "size": 3880,
-      "sha256": "3f941eb0d6716d53074fa2b55b7825a38e516e4ea37b6e6e8ca61b7824044f01"
+      "sha256": "eecc71bebe26d6bee0f35bc0781686eeb1d6c72bffefb701aeb4838cc4f98b77"
     },
     {
       "path": "docs/AUTHENTICATION.md",
@@ -410,17 +410,17 @@
     {
       "path": "docs/PROJECT_CONTINUITY.md",
       "size": 76072,
-      "sha256": "5f56a7f6bae4abc3c1456745a7f5c7564f1b0b986f9aaf73cc68a47e0055a06a"
+      "sha256": "f62a05f4de32ec8c01c8340c75577f8125590e6e619f12e4866c255b0a2f5766"
     },
     {
       "path": "docs/PROJECT_STATE.md",
       "size": 150250,
-      "sha256": "2dcda523779214fc976cff221ce32775d4c7eae612ddecc085c219e7e97f34f3"
+      "sha256": "272391b931506597eedb09516fda8b9887a85ef8f7b233ea93637c4c439a6a55"
     },
     {
       "path": "docs/VALIDATION_LEDGER.md",
       "size": 116666,
-      "sha256": "29e06d04238b3c49407cb55ca7d1947ef1250f9649bcdb813e5d478487503791"
+      "sha256": "a0a65e76877f108b94705c953016e68f4cd90a8fc61c72af9dc3e192c0db2a27"
     },
     {
       "path": "docs/WEB_CLIENT_3_22.md",
