@@ -173,6 +173,7 @@ void main() {
   test('loads and persists independent sound preferences before startup', () {
     final sound = File('lib/src/troc_sound.dart').readAsStringSync();
     final app = File('lib/main.dart').readAsStringSync();
+    final theme = File('lib/src/troc_theme.dart').readAsStringSync();
     expect(sound, contains('FlutterSecureStorage'));
     expect(sound, contains('Future<void> loadSettings()'));
     expect(sound, contains('Future<void> saveSettings()'));
@@ -180,6 +181,8 @@ void main() {
     expect(app, contains('await TrocSound.saveSettings()'));
     expect(sound, contains("sound.ambience"));
     expect(sound, contains('ambienceEnabled'));
+    expect(sound, contains('.clamp(0.0, 1.0).toDouble()'));
+    expect(theme, contains('0xFF352A24'));
   });
 
   test('keeps the approved forest-green wordmark and the complete TROC sound identity', () {
