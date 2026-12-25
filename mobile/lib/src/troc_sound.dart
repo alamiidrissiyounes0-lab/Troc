@@ -16,6 +16,7 @@ abstract final class TrocSound {
   static bool notificationsEnabled = true;
   static bool swapEnabled = true;
   static bool launchEnabled = true;
+  static bool ambienceEnabled = true;
   static bool _configured = false;
 
   /// Restore independent sound preferences before the app starts.
@@ -26,6 +27,7 @@ abstract final class TrocSound {
       notificationsEnabled = (await _preferences.read(key: 'sound.notifications')) != 'false';
       swapEnabled = (await _preferences.read(key: 'sound.swap')) != 'false';
       launchEnabled = (await _preferences.read(key: 'sound.launch')) != 'false';
+      ambienceEnabled = (await _preferences.read(key: 'sound.ambience')) != 'false';
     } catch (_) {
       // Keep safe defaults if secure preferences are temporarily unavailable.
     }
@@ -39,6 +41,7 @@ abstract final class TrocSound {
       await _preferences.write(key: 'sound.notifications', value: notificationsEnabled.toString());
       await _preferences.write(key: 'sound.swap', value: swapEnabled.toString());
       await _preferences.write(key: 'sound.launch', value: launchEnabled.toString());
+      await _preferences.write(key: 'sound.ambience', value: ambienceEnabled.toString());
     } catch (_) {
       // A storage failure must never interrupt a listing or exchange action.
     }
@@ -67,6 +70,7 @@ abstract final class TrocSound {
   static Uint8List _waveform(TrocSoundCue cue) {
     final parts = switch (cue) {
       TrocSoundCue.launch => <List<double>>[
+        if (ambienceEnabled) _urbanAmbience(),
         _tone(392, 180, .11, 7),
         List<double>.filled(45 * 22050 ~/ 1000, 0),
         _tone(523, 210, .10, 6),
@@ -131,6 +135,27 @@ abstract final class TrocSound {
       header.setInt16(44 + i * 2, sample, Endian.little);
     }
     return bytes;
+  }
+
+  /// A short, optional urban sound texture: airy harmonics and restrained off-beat pulses.
+  /// It is synthesized locally and avoids sampled instruments or folkloric cues.
+  static List<double> _urbanAmbience() {
+    const sampleRate = 22050;
+    const milliseconds = 680;
+    final count = sampleRate * milliseconds ~/ 1000;
+    return List<double>.generate(count, (index) {
+      final time = index / sampleRate;
+      final fadeIn = (time / .11).clamp(0.0, 1.0);
+      final fadeOut = ((milliseconds / 1000 - time) / .18).clamp(0.0, 1.0);
+      final envelope = fadeIn * fadeOut;
+      final pulse = .55 + .45 * math.sin(2 * math.pi * 1.8 * time).abs();
+      final bass = math.sin(2 * math.pi * 110 * time);
+      final body = .28 * math.sin(2 * math.pi * 164.81 * time + .08 * math.sin(2 * math.pi * .7 * time));
+      final air = .12 * math.sin(2 * math.pi * 329.63 * time + .05 * math.sin(2 * math.pi * .35 * time));
+      final beatPhase = time % .34;
+      final beat = math.exp(-beatPhase * 26) * math.sin(2 * math.pi * 620 * time);
+      return .065 * envelope * pulse * (.5 * bass + .35 * body + .15 * air) + .009 * envelope * beat;
+    }, growable: false);
   }
 
   static List<double> _tone(int frequency, int milliseconds, double amplitude, double decay) {
