@@ -1726,8 +1726,8 @@ Le propriétaire devra encore accepter votre demande.'),
         builder: (context, setDialogState) => AlertDialog(
           title: const Text('Réglages sonores'),
           content: Column(mainAxisSize: MainAxisSize.min, children: [
-            _soundSwitch('Sons de navigation et d’action', _soundEnabled, (v) {
-              setState(() => _soundEnabled = v); TrocSound.enabled = v;
+            _soundSwitch('Sons de navigation et d’action', _soundEnabled, (v) async {
+              setState(() => _soundEnabled = v); TrocSound.enabled = v; await TrocSound.saveSettings();
               setDialogState(() {});
               if (v) TrocSound.play(TrocSoundCue.accept);
             }),
