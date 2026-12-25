@@ -32,3 +32,7 @@ flutter build appbundle --release --dart-define=TROC_API_URL=https://ADRESSE-HTT
 ## État actuel
 
 Ce document décrit la procédure de compilation ; il ne signifie pas qu'un APK de production a déjà été construit ou testé. L'URL de production n'est pas encore disponible et doit être ajoutée seulement après le déploiement réel de l'API.
+
+## Démonstration Android ARM64
+
+Le workflow `TROC Android ARM64 demo` produit un APK de démonstration optimisé pour les téléphones Android ARM64, au lieu de regrouper les bibliothèques ARM64, ARMv7 et x86_64 dans un seul paquet de développement. La signature de ce paquet est temporaire et ne doit pas être utilisée comme clé de publication ni comme identité de mise à jour durable.
