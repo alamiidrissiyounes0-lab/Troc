@@ -52,7 +52,7 @@ abstract final class TrocSound {
     if (cue == TrocSoundCue.imageTap && !imageTapEnabled) return;
     if (cue == TrocSoundCue.notification && !notificationsEnabled) return;
     if (cue == TrocSoundCue.swapMatch && !swapEnabled) return;
-    if (cue == TrocSoundCue.launch && !launchEnabled) return;
+    if (cue == TrocSoundCue.launch && !launchEnabled && !ambienceEnabled) return;
     try {
       if (!_configured) {
         await _player.setReleaseMode(ReleaseMode.stop);
@@ -71,11 +71,13 @@ abstract final class TrocSound {
     final parts = switch (cue) {
       TrocSoundCue.launch => <List<double>>[
         if (ambienceEnabled) _urbanAmbience(),
-        _tone(392, 180, .11, 7),
-        List<double>.filled(45 * 22050 ~/ 1000, 0),
-        _tone(523, 210, .10, 6),
-        List<double>.filled(35 * 22050 ~/ 1000, 0),
-        _tone(659, 260, .09, 5),
+        if (launchEnabled) ...[
+          _tone(392, 180, .11, 7),
+          List<double>.filled(45 * 22050 ~/ 1000, 0),
+          _tone(523, 210, .10, 6),
+          List<double>.filled(35 * 22050 ~/ 1000, 0),
+          _tone(659, 260, .09, 5),
+        ],
       ],
       TrocSoundCue.tap => <List<double>>[_tone(980, 72, .20, 38)],
       TrocSoundCue.imageTap => <List<double>>[_tone(1240, 58, .12, 54)],
