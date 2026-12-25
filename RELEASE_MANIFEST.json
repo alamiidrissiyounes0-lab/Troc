@@ -459,8 +459,8 @@
     },
     {
       "path": "mobile/android/app/src/main/AndroidManifest.xml",
-      "size": 2325,
-      "sha256": "2e2feae1d9863243ac0e25f3ed28347046a3fc7e64decd8bf4a3b62e1260131c"
+      "size": 2220,
+      "sha256": "63e08abaabd25a9c2dbe7281397d4b79d980da6bfe6b9924d093c8e31c592b4c"
     },
     {
       "path": "mobile/android/app/src/main/kotlin/com/example/troc_mobile/MainActivity.kt",
