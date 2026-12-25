@@ -1049,8 +1049,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     : snapshot.hasError ? const Icon(Icons.broken_image_outlined) : const Center(child: SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2))),
               ))),
               title: Text('Photo ${index + 1} · $statusLabel'),
-              subtitle: Text('${photo['contentType'] ?? ''} · ${((photo['byteSize'] as num?)?.toInt() ?? 0) ~/ 1024} Ko${reason != null && reason.isNotEmpty ? '
-Motif : $reason' : ''}'),
+              subtitle: Text('${photo['contentType'] ?? ''} · ${((photo['byteSize'] as num?)?.toInt() ?? 0) ~/ 1024} Ko${reason != null && reason.isNotEmpty ? '\nMotif : $reason' : ''}'),
               trailing: Wrap(children: [
                 IconButton(tooltip: 'Monter', onPressed: busy || index == 0 ? null : () => move(index, -1), icon: const Icon(Icons.arrow_upward)),
                 IconButton(tooltip: 'Descendre', onPressed: busy || index == photos.length - 1 ? null : () => move(index, 1), icon: const Icon(Icons.arrow_downward)),
