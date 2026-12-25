@@ -14,7 +14,11 @@ Map<String, dynamic>? _findListingById(List<Map<String, dynamic>> items, String?
   return null;
 }
 
-void main() => runApp(const TrocApp());
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await TrocSound.loadSettings();
+  runApp(const TrocApp());
+}
 
 class TrocApp extends StatelessWidget {
   const TrocApp({super.key});
@@ -34,6 +38,14 @@ class ApiSetupScreen extends StatefulWidget {
 }
 
 class _ApiSetupScreenState extends State<ApiSetupScreen> {
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) TrocSound.play(TrocSoundCue.launch);
+    });
+  }
+
   static const _configuredApiUrl = String.fromEnvironment('TROC_API_URL');
   final _url = TextEditingController(text: _configuredApiUrl);
   final _email = TextEditingController();
@@ -92,9 +104,9 @@ class _ApiSetupScreenState extends State<ApiSetupScreen> {
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 420),
             child: Column(mainAxisSize: MainAxisSize.min, children: [
-              Container(width: 66, height: 66, decoration: BoxDecoration(color: TrocPalette.ink, borderRadius: BorderRadius.circular(21)), child: const TrocMark(color: Colors.white, size: 36)),
+              Container(width: 66, height: 54, padding: const EdgeInsets.all(7), decoration: BoxDecoration(color: TrocPalette.paper, borderRadius: BorderRadius.circular(16)), child: const TrocMark(size: 50)),
               const SizedBox(height: 18),
-              const Text('TROC', style: TextStyle(color: TrocPalette.ink, fontSize: 27, fontWeight: FontWeight.w900, letterSpacing: 1.2)),
+              const Text('TROC', style: TextStyle(color: TrocPalette.forest, fontSize: 27, fontWeight: FontWeight.w900, letterSpacing: 1.2)),
               const SizedBox(height: 22),
               const Text('Configuration du serveur indisponible', textAlign: TextAlign.center, style: TextStyle(color: TrocPalette.ink, fontSize: 19, fontWeight: FontWeight.w800)),
               const SizedBox(height: 9),
@@ -102,7 +114,7 @@ class _ApiSetupScreenState extends State<ApiSetupScreen> {
               const SizedBox(height: 22),
               SizedBox(width: double.infinity, child: FilledButton.icon(
                 onPressed: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const TrocDemoScreen())),
-                style: FilledButton.styleFrom(backgroundColor: TrocPalette.ink, padding: const EdgeInsets.symmetric(vertical: 15), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14))),
+                style: FilledButton.styleFrom(backgroundColor: TrocPalette.forest, padding: const EdgeInsets.symmetric(vertical: 15), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14))),
                 icon: const Icon(Icons.explore_outlined),
                 label: const Text('Découvrir la démonstration', style: TextStyle(fontWeight: FontWeight.w800)),
               )),
@@ -124,13 +136,13 @@ class _ApiSetupScreenState extends State<ApiSetupScreen> {
                   Container(
                     width: 46,
                     height: 46,
-                    decoration: BoxDecoration(color: TrocPalette.ink, borderRadius: BorderRadius.circular(15)),
-                    child: const TrocMark(color: Colors.white, size: 27),
+                    decoration: BoxDecoration(color: TrocPalette.paper, borderRadius: BorderRadius.circular(15)),
+                    child: const Padding(padding: EdgeInsets.all(6), child: TrocMark(size: 34)),
                   ),
                   const SizedBox(width: 12),
                   const Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                     Text('TROC', style: TextStyle(color: TrocPalette.ink, fontSize: 22, fontWeight: FontWeight.w900, letterSpacing: 1.1)),
-                    Text('LE TROC, EN MIEUX', style: TextStyle(color: TrocPalette.muted, fontSize: 9, letterSpacing: 1.5, fontWeight: FontWeight.w800)),
+                    Text('Échanger  •  Partager  •  Avancer', style: TextStyle(color: TrocPalette.muted, fontSize: 9, letterSpacing: .25, fontWeight: FontWeight.w700)),
                   ]),
                 ]),
                 const SizedBox(height: 26),
@@ -138,7 +150,7 @@ class _ApiSetupScreenState extends State<ApiSetupScreen> {
                   padding: const EdgeInsets.fromLTRB(22, 25, 22, 23),
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(25),
-                    color: TrocPalette.ink,
+                    color: TrocPalette.forest,
                   ),
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                     Container(
@@ -155,7 +167,7 @@ class _ApiSetupScreenState extends State<ApiSetupScreen> {
                       width: double.infinity,
                       child: FilledButton.icon(
                         onPressed: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const TrocDemoScreen())),
-                        style: FilledButton.styleFrom(backgroundColor: TrocPalette.stone, foregroundColor: TrocPalette.ink, elevation: 0, padding: const EdgeInsets.symmetric(vertical: 15), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14))),
+                        style: FilledButton.styleFrom(backgroundColor: TrocPalette.paper, foregroundColor: TrocPalette.forest, elevation: 0, padding: const EdgeInsets.symmetric(vertical: 15), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14))),
                         icon: const Icon(Icons.explore_outlined, size: 19),
                         label: const Text('Découvrir la démonstration', style: TextStyle(fontWeight: FontWeight.w800, fontSize: 14)),
                       ),
@@ -206,7 +218,7 @@ class _ApiSetupScreenState extends State<ApiSetupScreen> {
                     const SizedBox(height: 15),
                     SizedBox(width: double.infinity, child: FilledButton(
                       onPressed: _busy ? null : _login,
-                      style: FilledButton.styleFrom(backgroundColor: TrocPalette.ink, padding: const EdgeInsets.symmetric(vertical: 14), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(13))),
+                      style: FilledButton.styleFrom(backgroundColor: TrocPalette.forest, padding: const EdgeInsets.symmetric(vertical: 14), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(13))),
                       child: Text(_busy ? 'Veuillez patienter…' : _creatingAccount ? 'Créer mon compte' : 'Se connecter'),
                     )),
                     Center(child: TextButton(
@@ -249,6 +261,8 @@ class _HomeScreenState extends State<HomeScreen> {
   int _unreadNotifications = 0;
   bool _notificationsInitialized = false;
   bool _notificationsLoading = false;
+  final Set<String> _knownSwapMatchKeys = <String>{};
+  bool _swapMatchesInitialized = false;
   Timer? _notificationTimer;
   final _city = TextEditingController();
   final _category = TextEditingController();
@@ -270,8 +284,46 @@ class _HomeScreenState extends State<HomeScreen> {
     _loadSwapMatches();
   }
 
-  void _loadSwapMatches() {
-    setState(() { _swapMatches = widget.api.swapMatches(limit: 30, maxChainSize: 4); });
+  void _loadSwapMatches({bool announceNew = false}) {
+    final future = widget.api.swapMatches(limit: 30, maxChainSize: 4);
+    setState(() { _swapMatches = future; });
+    _trackSwapMatches(future, announceNew: announceNew);
+  }
+
+  Future<void> _trackSwapMatches(
+    Future<Map<String, dynamic>> future, {
+    required bool announceNew,
+  }) async {
+    try {
+      final data = await future;
+      if (!mounted || !identical(_swapMatches, future)) return;
+      final direct = data['directMatches'] is List
+          ? (data['directMatches'] as List).whereType<Map>()
+          : const <Map>[];
+      final circular = data['circularChains'] is List
+          ? (data['circularChains'] as List).whereType<Map>()
+          : const <Map>[];
+      final currentKeys = <String>{};
+      for (final match in [...direct, ...circular]) {
+        final ids = match['listings'] is List
+            ? (match['listings'] as List).map((id) => id.toString()).toList()
+            : <String>[];
+        if (ids.isNotEmpty) {
+          currentKeys.add('${match['type'] ?? 'SWAP'}:${ids.join('|')}');
+        }
+      }
+      final hasNewMatch = _swapMatchesInitialized &&
+          currentKeys.difference(_knownSwapMatchKeys).isNotEmpty;
+      _knownSwapMatchKeys
+        ..clear()
+        ..addAll(currentKeys);
+      _swapMatchesInitialized = true;
+      if (announceNew && hasNewMatch && _soundEnabled) {
+        TrocSound.play(TrocSoundCue.swapMatch);
+      }
+    } catch (_) {
+      // A failed refresh must not produce a false SWAP sound.
+    }
   }
 
   Widget _swapMatchResults() => FutureBuilder<Map<String, dynamic>>(
@@ -302,7 +354,7 @@ class _HomeScreenState extends State<HomeScreen> {
             }, child: const Text('Réafficher')),
           )),
         ]))),
-        Card(child: ListTile(leading: Icon(semantic ? Icons.auto_awesome : Icons.tune), title: Text(semantic ? 'Classement IA activé' : 'Suggestions de correspondances'), subtitle: Text(semantic ? 'Les annonces sont classées avec une comparaison sémantique.' : 'Recherche classique. Le classement IA sera activé lorsque le fournisseur sera configuré.'), trailing: IconButton(tooltip: 'Actualiser', onPressed: _loadSwapMatches, icon: const Icon(Icons.refresh)))),
+        Card(child: ListTile(leading: Icon(semantic ? Icons.auto_awesome : Icons.tune), title: Text(semantic ? 'Classement IA activé' : 'Suggestions de correspondances'), subtitle: Text(semantic ? 'Les annonces sont classées avec une comparaison sémantique.' : 'Recherche classique. Le classement IA sera activé lorsque le fournisseur sera configuré.'), trailing: IconButton(tooltip: 'Actualiser', onPressed: () => _loadSwapMatches(announceNew: true), icon: const Icon(Icons.refresh)))),
         Padding(padding: const EdgeInsets.symmetric(vertical: 8), child: Text('${all.length} suggestion(s) · ${data['listingPoolSize'] ?? 0} annonces examinées', style: Theme.of(context).textTheme.bodySmall)),
         if (all.isEmpty) const Card(child: ListTile(leading: Icon(Icons.search_off), title: Text('Aucune correspondance pour le moment'), subtitle: Text('Publiez des annonces précises et décrivez clairement ce que vous recherchez.'))),
         ...all.map((match) {
@@ -745,6 +797,81 @@ class _HomeScreenState extends State<HomeScreen> {
     });
   }
 
+  void _showListingPhotoPreview(Uint8List bytes, String title, String heroTag) {
+    showDialog<void>(
+      context: context,
+      builder: (dialogContext) => Dialog(
+        backgroundColor: TrocPalette.ink,
+        insetPadding: const EdgeInsets.all(14),
+        clipBehavior: Clip.antiAlias,
+        child: SizedBox(
+          width: double.infinity,
+          height: MediaQuery.of(dialogContext).size.height * .72,
+          child: Stack(children: [
+            Positioned.fill(
+              child: Padding(
+                padding: const EdgeInsets.all(18),
+                child: Center(child: Hero(
+                  tag: heroTag,
+                  child: Container(
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(18),
+                      border: Border.all(color: TrocPalette.paper.withValues(alpha: .16)),
+                      boxShadow: [
+                        BoxShadow(color: TrocPalette.clay.withValues(alpha: .20), blurRadius: 30, spreadRadius: 2),
+                        BoxShadow(color: Colors.black.withValues(alpha: .48), blurRadius: 24, offset: const Offset(0, 16)),
+                      ],
+                    ),
+                    child: ClipRRect(
+                      borderRadius: BorderRadius.circular(17),
+                      child: Stack(children: [
+                        InteractiveViewer(
+                          minScale: .8,
+                          maxScale: 4,
+                          child: Image.memory(bytes, fit: BoxFit.contain),
+                        ),
+                        Positioned.fill(
+                          child: IgnorePointer(child: DecoratedBox(
+                            decoration: BoxDecoration(
+                              gradient: LinearGradient(
+                                begin: Alignment.topLeft,
+                                end: Alignment.center,
+                                colors: [Colors.white.withValues(alpha: .12), Colors.transparent],
+                                stops: const [0, .42],
+                              ),
+                            ),
+                          )),
+                        ),
+                      ]),
+                    ),
+                  ),
+                )),
+              ),
+            ),
+            Positioned(
+              top: 4,
+              right: 4,
+              child: IconButton(
+                tooltip: 'Fermer la photo',
+                onPressed: () => Navigator.pop(dialogContext),
+                icon: const Icon(Icons.close, color: TrocPalette.paper),
+              ),
+            ),
+            Positioned(
+              left: 18,
+              bottom: 12,
+              child: Text(title, style: const TextStyle(
+                color: TrocPalette.paper,
+                fontSize: 13,
+                fontWeight: FontWeight.w700,
+              )),
+            ),
+          ]),
+        ),
+      ),
+    );
+  }
+
   Future<void> _publishListing() async {
     final formKey = GlobalKey<FormState>();
     final title = TextEditingController();
@@ -900,18 +1027,30 @@ class _HomeScreenState extends State<HomeScreen> {
           if (!busy && photos.isEmpty && loadError == null) const ListTile(leading: Icon(Icons.photo_library_outlined), title: Text('Aucune photo pour cette annonce.')),
           Flexible(child: ListView.builder(shrinkWrap: true, itemCount: photos.length, itemBuilder: (context, index) {
             final photo = photos[index];
+            final photoId = photo['id'].toString();
+            final photoHeroTag = 'listing-photo-$photoId';
             final status = photo['moderationStatus']?.toString() ?? 'PENDING';
             final statusLabel = switch (status) { 'APPROVED' => 'Approuvée', 'REJECTED' => 'Refusée', _ => 'En attente de modération' };
             final reason = photo['moderationReason']?.toString();
             return Card(child: ListTile(
               leading: ClipRRect(borderRadius: BorderRadius.circular(8), child: SizedBox(width: 64, height: 64, child: FutureBuilder<Uint8List>(
-                future: widget.api.ownerListingPhotoBytes(listingId, photo['id'].toString()),
+                future: widget.api.ownerListingPhotoBytes(listingId, photoId),
                 builder: (context, snapshot) => snapshot.hasData
-                    ? Image.memory(snapshot.data!, fit: BoxFit.cover, errorBuilder: (_, __, ___) => const Icon(Icons.broken_image_outlined))
+                    ? GestureDetector(
+                        onTap: () {
+                          if (_soundEnabled) TrocSound.play(TrocSoundCue.imageTap);
+                          _showListingPhotoPreview(snapshot.data!, 'Photo ${index + 1}', photoHeroTag);
+                        },
+                        child: Hero(
+                          tag: photoHeroTag,
+                          child: Image.memory(snapshot.data!, fit: BoxFit.cover, errorBuilder: (_, __, ___) => const Icon(Icons.broken_image_outlined)),
+                        ),
+                      )
                     : snapshot.hasError ? const Icon(Icons.broken_image_outlined) : const Center(child: SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2))),
               ))),
               title: Text('Photo ${index + 1} · $statusLabel'),
-              subtitle: Text('${photo['contentType'] ?? ''} · ${((photo['byteSize'] as num?)?.toInt() ?? 0) ~/ 1024} Ko${reason != null && reason.isNotEmpty ? '\nMotif : $reason' : ''}'),
+              subtitle: Text('${photo['contentType'] ?? ''} · ${((photo['byteSize'] as num?)?.toInt() ?? 0) ~/ 1024} Ko${reason != null && reason.isNotEmpty ? '
+Motif : $reason' : ''}'),
               trailing: Wrap(children: [
                 IconButton(tooltip: 'Monter', onPressed: busy || index == 0 ? null : () => move(index, -1), icon: const Icon(Icons.arrow_upward)),
                 IconButton(tooltip: 'Descendre', onPressed: busy || index == photos.length - 1 ? null : () => move(index, 1), icon: const Icon(Icons.arrow_downward)),
@@ -926,6 +1065,7 @@ class _HomeScreenState extends State<HomeScreen> {
           FilledButton.icon(onPressed: busy || photos.length >= 8 ? null : () async {
             final file = await picker.pickImage(source: ImageSource.gallery, imageQuality: 88, maxWidth: 2400, maxHeight: 2400);
             if (file == null || !dialogContext.mounted) return;
+            if (_soundEnabled) TrocSound.play(TrocSoundCue.imageTap);
             final extension = file.name.toLowerCase().split('.').last;
             final contentType = switch (extension) { 'jpg' || 'jpeg' => 'image/jpeg', 'png' => 'image/png', 'webp' => 'image/webp', _ => '' };
             if (contentType.isEmpty) { ScaffoldMessenger.of(dialogContext).showSnackBar(const SnackBar(content: Text('Format non accepté. Choisissez JPEG, PNG ou WebP.'))); return; }
@@ -1572,27 +1712,40 @@ class _HomeScreenState extends State<HomeScreen> {
       builder: (dialogContext) => StatefulBuilder(
         builder: (context, setDialogState) => AlertDialog(
           title: const Text('Réglages sonores'),
-          content: SwitchListTile(
-            contentPadding: EdgeInsets.zero,
-            value: _soundEnabled,
-            title: const Text('Sons des interactions'),
-            subtitle: const Text('Une signature sonore originale, discrète et désactivable.'),
-            onChanged: (enabled) {
-              setState(() => _soundEnabled = enabled);
-              TrocSound.enabled = enabled;
+          content: Column(mainAxisSize: MainAxisSize.min, children: [
+            _soundSwitch('Sons de navigation et d’action', _soundEnabled, (v) async {
+              setState(() => _soundEnabled = v); TrocSound.enabled = v; await TrocSound.saveSettings();
               setDialogState(() {});
-              if (enabled) TrocSound.play(TrocSoundCue.accept);
-            },
-          ),
+              if (v) TrocSound.play(TrocSoundCue.accept);
+            }),
+            _soundSwitch('Toucher et ouverture des photos', TrocSound.imageTapEnabled, (v) async { TrocSound.imageTapEnabled = v; await TrocSound.saveSettings(); setDialogState(() {}); }),
+            _soundSwitch('Notifications', TrocSound.notificationsEnabled, (v) async { TrocSound.notificationsEnabled = v; await TrocSound.saveSettings(); setDialogState(() {}); }),
+            _soundSwitch('Découverte d’un rapprochement SWAP', TrocSound.swapEnabled, (v) async { TrocSound.swapEnabled = v; await TrocSound.saveSettings(); setDialogState(() {}); }),
+            _soundSwitch('Signature au lancement', TrocSound.launchEnabled, (v) async { TrocSound.launchEnabled = v; await TrocSound.saveSettings(); setDialogState(() {}); }),
+            _soundSwitch('Texture d’ambiance à l’accueil', TrocSound.ambienceEnabled, (v) async { TrocSound.ambienceEnabled = v; await TrocSound.saveSettings(); setDialogState(() {}); }),
+          ]),
           actions: [TextButton(onPressed: () => Navigator.pop(dialogContext), child: const Text('Fermer'))],
         ),
       ),
     );
   }
 
+  Widget _soundSwitch(String label, bool value, ValueChanged<bool> onChanged) =>
+    SwitchListTile(
+      dense: true, contentPadding: EdgeInsets.zero, value: value,
+      title: Text(label, style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600)),
+      onChanged: onChanged,
+    );
+
   @override
   Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: const Text('TROC'), actions: [
+    appBar: AppBar(title: const Row(mainAxisSize: MainAxisSize.min, children: [
+      TrocMark(size: 28),
+      SizedBox(width: 8),
+      Text('TROC', style: TextStyle(color: TrocPalette.forest, fontWeight: FontWeight.w900, letterSpacing: 1.1)),
+      SizedBox(width: 6),
+      SizedBox(width: 5, height: 5, child: DecoratedBox(decoration: BoxDecoration(color: TrocPalette.clay, shape: BoxShape.circle))),
+    ]), actions: [
       IconButton(tooltip: 'Sons', onPressed: _showSoundSettings, icon: Icon(_soundEnabled ? Icons.volume_up_outlined : Icons.volume_off_outlined)),
       IconButton(tooltip: 'Déconnexion', onPressed: () async { await widget.api.logout(); if (context.mounted) Navigator.of(context).pushAndRemoveUntil(MaterialPageRoute(builder: (_) => const ApiSetupScreen()), (_) => false); }, icon: const Icon(Icons.logout)),
     ]),
@@ -1635,6 +1788,6 @@ class _HomeScreenState extends State<HomeScreen> {
         const SizedBox(height: 12), _swapMatchResults(),
       ],
     ])),
-    bottomNavigationBar: NavigationBar(selectedIndex: _tab, onDestinationSelected: (value) { if (value == _tab) return; setState(() => _tab = value); if (_soundEnabled) TrocSound.play(TrocSoundCue.tap); if (value == 6) _loadNotifications(); if (value == 7) _loadSwapMatches(); }, destinations: [const NavigationDestination(icon: Icon(Icons.search), label: 'Annonces'), const NavigationDestination(icon: Icon(Icons.handshake_outlined), label: 'Mes échanges'), const NavigationDestination(icon: Icon(Icons.inventory_2_outlined), label: 'Mes annonces'), const NavigationDestination(icon: Icon(Icons.handshake), label: 'Mes prêts'), const NavigationDestination(icon: Icon(Icons.inventory_outlined), label: 'Prêts gratuits'), const NavigationDestination(icon: Icon(Icons.volunteer_activism_outlined), label: 'Mes dons'), NavigationDestination(icon: Badge(isLabelVisible: _unreadNotifications > 0, label: Text('$_unreadNotifications'), child: const Icon(Icons.notifications_outlined)), label: 'Alertes'), const NavigationDestination(icon: Icon(Icons.auto_awesome), label: 'Suggestions')]),
+    bottomNavigationBar: NavigationBar(selectedIndex: _tab, onDestinationSelected: (value) { if (value == _tab) return; setState(() => _tab = value); if (_soundEnabled) TrocSound.play(TrocSoundCue.tap); if (value == 6) _loadNotifications(); if (value == 7) _loadSwapMatches(announceNew: true); }, destinations: [const NavigationDestination(icon: Icon(Icons.search), label: 'Annonces'), const NavigationDestination(icon: Icon(Icons.handshake_outlined), label: 'Mes échanges'), const NavigationDestination(icon: Icon(Icons.inventory_2_outlined), label: 'Mes annonces'), const NavigationDestination(icon: Icon(Icons.handshake), label: 'Mes prêts'), const NavigationDestination(icon: Icon(Icons.inventory_outlined), label: 'Prêts gratuits'), const NavigationDestination(icon: Icon(Icons.volunteer_activism_outlined), label: 'Mes dons'), NavigationDestination(icon: Badge(isLabelVisible: _unreadNotifications > 0, label: Text('$_unreadNotifications'), child: const Icon(Icons.notifications_outlined)), label: 'Alertes'), const NavigationDestination(icon: Icon(Icons.auto_awesome), label: 'Suggestions')]),
   );
 }
