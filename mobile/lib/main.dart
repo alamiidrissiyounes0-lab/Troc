@@ -34,6 +34,14 @@ class ApiSetupScreen extends StatefulWidget {
 }
 
 class _ApiSetupScreenState extends State<ApiSetupScreen> {
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) TrocSound.play(TrocSoundCue.launch);
+    });
+  }
+
   static const _configuredApiUrl = String.fromEnvironment('TROC_API_URL');
   final _url = TextEditingController(text: _configuredApiUrl);
   final _email = TextEditingController();
@@ -1598,7 +1606,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: const Text('TROC'), actions: [
+    appBar: AppBar(title: const Text('TROC', style: TextStyle(color: TrocPalette.forest, fontWeight: FontWeight.w900, letterSpacing: 1.1)), actions: [
       IconButton(tooltip: 'Sons', onPressed: _showSoundSettings, icon: Icon(_soundEnabled ? Icons.volume_up_outlined : Icons.volume_off_outlined)),
       IconButton(tooltip: 'Déconnexion', onPressed: () async { await widget.api.logout(); if (context.mounted) Navigator.of(context).pushAndRemoveUntil(MaterialPageRoute(builder: (_) => const ApiSetupScreen()), (_) => false); }, icon: const Icon(Icons.logout)),
     ]),
