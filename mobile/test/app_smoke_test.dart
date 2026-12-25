@@ -184,6 +184,7 @@ void main() {
     expect(sound, contains('!launchEnabled && !ambienceEnabled'));
     expect(sound, contains('if (launchEnabled) ...['));
     expect(sound, contains('.clamp(0.0, 1.0).toDouble()'));
+    expect(sound, contains('final attack = (time / .008).clamp(0.0, 1.0).toDouble();'));
     expect(theme, contains('0xFF352A24'));
   });
 
