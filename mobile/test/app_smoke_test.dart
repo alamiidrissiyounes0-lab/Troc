@@ -178,6 +178,8 @@ void main() {
     expect(sound, contains('Future<void> saveSettings()'));
     expect(app, contains('await TrocSound.loadSettings()'));
     expect(app, contains('await TrocSound.saveSettings()'));
+    expect(sound, contains("sound.ambience"));
+    expect(sound, contains('ambienceEnabled'));
   });
 
   test('keeps the approved forest-green wordmark and the complete TROC sound identity', () {
@@ -196,6 +198,8 @@ void main() {
     expect(demo, contains('TrocSound.notificationsEnabled'));
     expect(demo, contains('TrocSound.swapEnabled'));
     expect(demo, contains('TrocSound.launchEnabled'));
+    expect(demo, contains('TrocSound.ambienceEnabled'));
+    expect(app, contains('TrocSound.ambienceEnabled'));
   });
 
   test('connected app uses the bicolour brand mark, photo preview and new-match-only SWAP sound', () {
