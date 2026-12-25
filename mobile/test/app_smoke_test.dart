@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:troc_mobile/main.dart';
@@ -142,4 +144,81 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Parcours terminé'), findsOneWidget);
   });
+
+  test('Android launcher, splash and Flutter painter share the exact TROC mark paths', () {
+    final splash = File('android/app/src/main/res/drawable/troc_mark_splash.xml').readAsStringSync();
+    final launcher = File('android/app/src/main/res/drawable/troc_launcher_icon.xml').readAsStringSync();
+    final flutterPainter = File('lib/src/troc_mark.dart').readAsStringSync();
+    final pathPattern = RegExp(
+      r'<path android:fillColor="#([0-9A-Fa-f]+)" android:pathData="([^"]+)"\s*/>',
+    );
+    List<String> markPaths(String xml) => pathPattern
+        .allMatches(xml)
+        .where((match) => match.group(1)!.toUpperCase() != 'FFFDFA')
+        .map((match) => '${match.group(1)!.toUpperCase()}:${match.group(2)}')
+        .toList(growable: false);
+
+    final splashPaths = markPaths(splash);
+    expect(splashPaths, hasLength(6));
+    expect(splashPaths.where((path) => path.startsWith('244B3F:')), hasLength(4));
+    expect(splashPaths.where((path) => path.startsWith('B9654B:')), hasLength(2));
+    expect(markPaths(launcher), equals(splashPaths));
+    for (final path in splashPaths) {
+      expect(flutterPainter, contains(path.substring(path.indexOf(':') + 1)));
+    }
+    expect(launcher, contains('android:translateY="57.5"'));
+    expect(launcher, contains('android:viewportHeight="310"'));
+  });
+
+  test('loads and persists independent sound preferences before startup', () {
+    final sound = File('lib/src/troc_sound.dart').readAsStringSync();
+    final app = File('lib/main.dart').readAsStringSync();
+    final theme = File('lib/src/troc_theme.dart').readAsStringSync();
+    expect(sound, contains('FlutterSecureStorage'));
+    expect(sound, contains('Future<void> loadSettings()'));
+    expect(sound, contains('Future<void> saveSettings()'));
+    expect(app, contains('await TrocSound.loadSettings()'));
+    expect(app, contains('await TrocSound.saveSettings()'));
+    expect(sound, contains("sound.ambience"));
+    expect(sound, contains('ambienceEnabled'));
+    expect(sound, contains('!launchEnabled && !ambienceEnabled'));
+    expect(sound, contains('if (launchEnabled) ...['));
+    expect(sound, contains('.clamp(0.0, 1.0).toDouble()'));
+    expect(sound, contains('final attack = (time / .008).clamp(0.0, 1.0).toDouble();'));
+    expect(theme, contains('0xFF352A24'));
+  });
+
+  test('keeps the approved forest-green wordmark and the complete TROC sound identity', () {
+    final demo = File('lib/src/demo_screen.dart').readAsStringSync();
+    final app = File('lib/main.dart').readAsStringSync();
+    final sound = File('lib/src/troc_sound.dart').readAsStringSync();
+    expect(demo, contains("letterSpacing: 1.4, color: _teal"));
+    expect(app, contains("color: TrocPalette.forest, fontSize: 27"));
+    expect(app, contains('TrocSoundCue.launch'));
+    expect(app, contains('TrocSoundCue.swapMatch'));
+    expect(sound, contains('TrocSoundCue.imageTap'));
+    expect(sound, contains('TrocSoundCue.notification'));
+    expect(sound, contains('TrocSoundCue.swapMatch'));
+    expect(sound, contains('TrocSoundCue.launch'));
+    expect(demo, contains('TrocSound.imageTapEnabled'));
+    expect(demo, contains('TrocSound.notificationsEnabled'));
+    expect(demo, contains('TrocSound.swapEnabled'));
+    expect(demo, contains('TrocSound.launchEnabled'));
+    expect(demo, contains('TrocSound.ambienceEnabled'));
+    expect(app, contains('TrocSound.ambienceEnabled'));
+  });
+
+  test('connected app uses the bicolour brand mark, photo preview and new-match-only SWAP sound', () {
+    final app = File('lib/main.dart').readAsStringSync();
+    expect(app, contains('TrocMark(size: 28)'));
+    expect(app, contains('_showListingPhotoPreview'));
+    expect(app, contains('InteractiveViewer('));
+    expect(app, contains('TrocPalette.clay.withValues(alpha: .20)'));
+    expect(app, contains('LinearGradient('));
+    expect(app, contains('TrocSoundCue.imageTap'));
+    expect(app, contains('_trackSwapMatches(future, announceNew: announceNew)'));
+    expect(app, contains('currentKeys.difference(_knownSwapMatchKeys).isNotEmpty'));
+    expect(app, contains('_loadSwapMatches(announceNew: true)'));
+  });
+
 }
