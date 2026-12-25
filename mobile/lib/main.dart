@@ -159,9 +159,7 @@ class _ApiSetupScreenState extends State<ApiSetupScreen> {
                       child: const Text('DONNER  ·  RECEVOIR  ·  PARTAGER', style: TextStyle(color: TrocPalette.stone, fontSize: 9, letterSpacing: 1, fontWeight: FontWeight.w800)),
                     ),
                     const SizedBox(height: 18),
-                    const Text('Et si ce que vous avez
-était exactement ce
-qu’il manque à quelqu’un ?', style: TextStyle(color: Colors.white, fontSize: 26, height: 1.13, fontWeight: FontWeight.w800, letterSpacing: -.7)),
+                    const Text('Et si ce que vous avez\nétait exactement ce\nqu’il manque à quelqu’un ?', style: TextStyle(color: Colors.white, fontSize: 26, height: 1.13, fontWeight: FontWeight.w800, letterSpacing: -.7)),
                     const SizedBox(height: 11),
                     Text('Découvrez une nouvelle façon d’échanger, fondée sur les besoins de chacun.', style: TextStyle(color: Colors.white.withValues(alpha: .78), fontSize: 13, height: 1.45)),
                     const SizedBox(height: 21),
@@ -368,9 +366,7 @@ class _HomeScreenState extends State<HomeScreen> {
             onTap: () => _showSwapMatchDetails(match),
             leading: CircleAvatar(child: Icon(isChain ? Icons.hub_outlined : Icons.swap_horiz)),
             title: Text(isChain ? 'Chaîne circulaire · ${match['participantIds'] is List ? (match['participantIds'] as List).length : ids} personnes' : 'Échange direct'),
-            subtitle: Text('$ids annonces liées · Compatibilité $score/100
-${reasons.isEmpty ? 'Correspondance à examiner' : reasons}
-Touchez pour voir les annonces et agir. Accord de chaque participant obligatoire.'),
+            subtitle: Text('$ids annonces liées · Compatibilité $score/100\n${reasons.isEmpty ? 'Correspondance à examiner' : reasons}\nTouchez pour voir les annonces et agir. Accord de chaque participant obligatoire.'),
             isThreeLine: true,
             trailing: const Icon(Icons.chevron_right),
           ));
@@ -1109,8 +1105,7 @@ Motif : $reason' : ''}'),
         return Card(child: ListTile(
           leading: const CircleAvatar(child: Icon(Icons.swap_horiz)),
           title: Text(title, maxLines: 2, overflow: TextOverflow.ellipsis),
-          subtitle: Text([metadata, description].where((v) => v.isNotEmpty).join('
-'), maxLines: 3, overflow: TextOverflow.ellipsis),
+          subtitle: Text([metadata, description].where((v) => v.isNotEmpty).join('\n'), maxLines: 3, overflow: TextOverflow.ellipsis),
           isThreeLine: description.isNotEmpty,
           onTap: () => _showListing(value),
         ));
@@ -1217,8 +1212,7 @@ Motif : $reason' : ''}'),
               final number = version['version']?.toString() ?? '?';
               final terms = version['terms']?.toString().trim();
               final date = version['createdAt']?.toString() ?? '';
-              return ListTile(isThreeLine: true, title: Text('Version $number'), subtitle: Text([if (terms != null && terms.isNotEmpty) terms else 'Aucune condition particulière', if (date.isNotEmpty) date].join('
-')));
+              return ListTile(isThreeLine: true, title: Text('Version $number'), subtitle: Text([if (terms != null && terms.isNotEmpty) terms else 'Aucune condition particulière', if (date.isNotEmpty) date].join('\n')));
             }).toList())),
         actions: [TextButton(onPressed: () => Navigator.pop(dialogContext), child: const Text('Fermer'))],
       ));
@@ -1381,14 +1375,7 @@ Motif : $reason' : ''}'),
     if (serviceDue == null || !mounted) return;
     final accepted = await showDialog<bool>(context: context, builder: (dialogContext) => AlertDialog(
       title: const Text('Confirmer la demande'),
-      content: Text('Vous demandez ce bien en acceptant le service annoncé :
-
-$serviceDescription
-
-Restitution du bien : ${loanDue.day.toString().padLeft(2, '0')}/${loanDue.month.toString().padLeft(2, '0')}/${loanDue.year}
-Service prévu au plus tard : ${serviceDue.day.toString().padLeft(2, '0')}/${serviceDue.month.toString().padLeft(2, '0')}/${serviceDue.year}
-
-Le propriétaire devra encore accepter votre demande.'),
+      content: Text('Vous demandez ce bien en acceptant le service annoncé :\n\n$serviceDescription\n\nRestitution du bien : ${loanDue.day.toString().padLeft(2, '0')}/${loanDue.month.toString().padLeft(2, '0')}/${loanDue.year}\nService prévu au plus tard : ${serviceDue.day.toString().padLeft(2, '0')}/${serviceDue.month.toString().padLeft(2, '0')}/${serviceDue.year}\n\nLe propriétaire devra encore accepter votre demande.'),
       actions: [TextButton(onPressed: () => Navigator.pop(dialogContext, false), child: const Text('Annuler')), FilledButton(onPressed: () => Navigator.pop(dialogContext, true), child: const Text('J’accepte et je demande'))],
     ));
     if (accepted != true || !mounted) return;
