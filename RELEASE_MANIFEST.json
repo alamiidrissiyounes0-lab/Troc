@@ -479,13 +479,13 @@
     },
     {
       "path": "mobile/android/app/src/main/res/drawable/troc_launcher_icon.xml",
-      "size": 4970,
-      "sha256": "6e4926d7efae7adaf035dd5079500a61497d1e36d3814a5689c67aefcc7ccded"
+      "size": 4821,
+      "sha256": "f6ade59d2870302f7083a47a2047f69983966130428f2e679d4983a8e29ef5a8"
     },
     {
       "path": "mobile/android/app/src/main/res/drawable/troc_mark_splash.xml",
-      "size": 4827,
-      "sha256": "f7bd324ffc953cbe5377a9fc410a7304f77c141ad1e1db99e3867c9cd3547058"
+      "size": 4789,
+      "sha256": "be2caa8af8ca70fcebb358a54f05f725f5d69cf0c91a69b41c3a09ea2c4e8107"
     },
     {
       "path": "mobile/android/app/src/main/res/mipmap-hdpi/ic_launcher.png",
@@ -569,8 +569,8 @@
     },
     {
       "path": "mobile/lib/src/troc_mark.dart",
-      "size": 5605,
-      "sha256": "9d5e5327522209cdfb5ca5bb4b2ac8f1f033d59af106977d5df2abaf94637208"
+      "size": 5885,
+      "sha256": "798470c5f4590876e774765039bf5e2f5e071a2625eabf3d0e8b7fcf37686cea"
     },
     {
       "path": "mobile/lib/src/troc_sound.dart",
