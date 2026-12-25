@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:troc_mobile/main.dart';
@@ -142,4 +144,30 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Parcours terminé'), findsOneWidget);
   });
+
+  test('Android launcher, splash and Flutter painter share the exact TROC mark paths', () {
+    final splash = File('android/app/src/main/res/drawable/troc_mark_splash.xml').readAsStringSync();
+    final launcher = File('android/app/src/main/res/drawable/troc_launcher_icon.xml').readAsStringSync();
+    final flutterPainter = File('lib/src/troc_mark.dart').readAsStringSync();
+    final pathPattern = RegExp(
+      r'<path android:fillColor="#([0-9A-Fa-f]+)" android:pathData="([^"]+)"\\s*/>',
+    );
+    List<String> markPaths(String xml) => pathPattern
+        .allMatches(xml)
+        .where((match) => match.group(1)!.toUpperCase() != 'FFFDFA')
+        .map((match) => '${match.group(1)!.toUpperCase()}:${match.group(2)}')
+        .toList(growable: false);
+
+    final splashPaths = markPaths(splash);
+    expect(splashPaths, hasLength(6));
+    expect(splashPaths.where((path) => path.startsWith('244B3F:')), hasLength(4));
+    expect(splashPaths.where((path) => path.startsWith('B9654B:')), hasLength(2));
+    expect(markPaths(launcher), equals(splashPaths));
+    for (final path in splashPaths) {
+      expect(flutterPainter, contains(path.substring(path.indexOf(':') + 1)));
+    }
+    expect(launcher, contains('android:translateY="57.5"'));
+    expect(launcher, contains('android:viewportHeight="310"'));
+  });
+
 }
