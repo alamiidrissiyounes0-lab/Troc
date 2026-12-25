@@ -10,7 +10,8 @@ abstract final class TrocPalette {
   static const line = Color(0xFFE6DED2);
 
   // Human, readable typography and surfaces.
-  static const ink = Color(0xFF202720);
+  static const brown = Color(0xFF352A24);
+  static const ink = brown;
   static const muted = Color(0xFF70736A);
 
   // Brand accents: deep green, fired clay and restrained blue.
@@ -41,7 +42,7 @@ abstract final class TrocTheme {
       onSurfaceVariant: TrocPalette.muted,
       outline: TrocPalette.stone,
       outlineVariant: TrocPalette.line,
-      shadow: Color(0x1A202720),
+      shadow: Color(0x1A352A24),
       scrim: Color(0x66000000),
       inverseSurface: TrocPalette.ink,
       onInverseSurface: TrocPalette.paper,
@@ -77,6 +78,20 @@ abstract final class TrocTheme {
           side: const BorderSide(color: TrocPalette.line),
         ),
       ),
+      iconTheme: const IconThemeData(color: TrocPalette.forest),
+      dividerTheme: const DividerThemeData(color: TrocPalette.line, thickness: 1, space: 1),
+      chipTheme: ChipThemeData(
+        backgroundColor: TrocPalette.paper,
+        selectedColor: TrocPalette.forestSoft,
+        secondarySelectedColor: TrocPalette.forestSoft,
+        disabledColor: TrocPalette.chalk,
+        labelStyle: const TextStyle(color: TrocPalette.ink, fontSize: 12, fontWeight: FontWeight.w600),
+        side: const BorderSide(color: TrocPalette.line),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+      ),
+      textButtonTheme: TextButtonThemeData(
+        style: TextButton.styleFrom(foregroundColor: TrocPalette.forest, textStyle: const TextStyle(fontWeight: FontWeight.w700)),
+      ),
       navigationBarTheme: NavigationBarThemeData(
         backgroundColor: TrocPalette.paper,
         surfaceTintColor: Colors.transparent,
@@ -97,6 +112,17 @@ abstract final class TrocTheme {
               ? TrocPalette.forest
               : TrocPalette.muted,
         )),
+      ),
+      dialogTheme: DialogThemeData(
+        backgroundColor: TrocPalette.paper,
+        surfaceTintColor: Colors.transparent,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(22)),
+      ),
+      snackBarTheme: SnackBarThemeData(
+        backgroundColor: TrocPalette.ink,
+        contentTextStyle: const TextStyle(color: TrocPalette.paper, fontSize: 13),
+        behavior: SnackBarBehavior.floating,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
       ),
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
