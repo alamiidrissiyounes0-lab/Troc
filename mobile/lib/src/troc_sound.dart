@@ -5,15 +5,23 @@ import 'package:audioplayers/audioplayers.dart';
 
 /// Original, locally synthesized TROC interaction sounds.
 /// No remote audio, background music, cultural clichés or network dependency.
-enum TrocSoundCue { tap, imageTap, notification, accept, complete, error }
+enum TrocSoundCue { launch, tap, imageTap, notification, swapMatch, accept, complete, error }
 
 abstract final class TrocSound {
   static final AudioPlayer _player = AudioPlayer();
   static bool enabled = true;
+  static bool imageTapEnabled = true;
+  static bool notificationsEnabled = true;
+  static bool swapEnabled = true;
+  static bool launchEnabled = true;
   static bool _configured = false;
 
   static Future<void> play(TrocSoundCue cue) async {
     if (!enabled) return;
+    if (cue == TrocSoundCue.imageTap && !imageTapEnabled) return;
+    if (cue == TrocSoundCue.notification && !notificationsEnabled) return;
+    if (cue == TrocSoundCue.swapMatch && !swapEnabled) return;
+    if (cue == TrocSoundCue.launch && !launchEnabled) return;
     try {
       if (!_configured) {
         await _player.setReleaseMode(ReleaseMode.stop);
@@ -30,6 +38,13 @@ abstract final class TrocSound {
 
   static Uint8List _waveform(TrocSoundCue cue) {
     final parts = switch (cue) {
+      TrocSoundCue.launch => <List<double>>[
+        _tone(392, 180, .11, 7),
+        List<double>.filled(45 * 22050 ~/ 1000, 0),
+        _tone(523, 210, .10, 6),
+        List<double>.filled(35 * 22050 ~/ 1000, 0),
+        _tone(659, 260, .09, 5),
+      ],
       TrocSoundCue.tap => <List<double>>[_tone(980, 72, .20, 38)],
       TrocSoundCue.imageTap => <List<double>>[_tone(1240, 58, .12, 54)],
       TrocSoundCue.notification => <List<double>>[
@@ -38,6 +53,13 @@ abstract final class TrocSound {
         _tone(988, 155, .15, 16),
         List<double>.filled(28 * 22050 ~/ 1000, 0),
         _tone(1175, 175, .13, 14),
+      ],
+      TrocSoundCue.swapMatch => <List<double>>[
+        _tone(587, 100, .13, 12),
+        List<double>.filled(26 * 22050 ~/ 1000, 0),
+        _tone(740, 125, .12, 10),
+        List<double>.filled(24 * 22050 ~/ 1000, 0),
+        _tone(880, 165, .11, 9),
       ],
       TrocSoundCue.accept => <List<double>>[
         _tone(620, 115, .17, 15),
