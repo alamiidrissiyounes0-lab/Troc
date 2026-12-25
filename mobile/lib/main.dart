@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
@@ -247,6 +248,8 @@ class _HomeScreenState extends State<HomeScreen> {
   Future<Map<String, dynamic>>? _swapMatches;
   int _unreadNotifications = 0;
   bool _notificationsInitialized = false;
+  bool _notificationsLoading = false;
+  Timer? _notificationTimer;
   final _city = TextEditingController();
   final _category = TextEditingController();
   String _listingModeFilter = '';
@@ -260,6 +263,9 @@ class _HomeScreenState extends State<HomeScreen> {
     _freeLoans = widget.api.myFreeLoans();
     _donations = widget.api.myDonations();
     _loadNotifications();
+    _notificationTimer = Timer.periodic(const Duration(seconds: 30), (_) {
+      if (mounted && !_notificationsLoading) _loadNotifications();
+    });
     _loadListings();
     _loadSwapMatches();
   }
@@ -414,6 +420,8 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   Future<void> _loadNotifications() async {
+    if (_notificationsLoading) return;
+    _notificationsLoading = true;
     final future = widget.api.notifications();
     if (mounted) setState(() { _notifications = future; });
     try {
@@ -426,6 +434,8 @@ class _HomeScreenState extends State<HomeScreen> {
       }
     } catch (_) {
       if (mounted) setState(() { _notifications = Future.error(Exception('NOTIFICATIONS_UNAVAILABLE')); });
+    } finally {
+      _notificationsLoading = false;
     }
   }
 
@@ -523,6 +533,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
   @override
   void dispose() {
+    _notificationTimer?.cancel();
     _city.dispose();
     _category.dispose();
     super.dispose();
