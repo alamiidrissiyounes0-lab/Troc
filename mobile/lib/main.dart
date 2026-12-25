@@ -130,7 +130,7 @@ class _ApiSetupScreenState extends State<ApiSetupScreen> {
                   const SizedBox(width: 12),
                   const Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                     Text('TROC', style: TextStyle(color: TrocPalette.ink, fontSize: 22, fontWeight: FontWeight.w900, letterSpacing: 1.1)),
-                    Text('LE TROC, EN MIEUX', style: TextStyle(color: TrocPalette.muted, fontSize: 9, letterSpacing: 1.5, fontWeight: FontWeight.w800)),
+                    Text('Échanger  •  Partager  •  Avancer', style: TextStyle(color: TrocPalette.muted, fontSize: 9, letterSpacing: .25, fontWeight: FontWeight.w700)),
                   ]),
                 ]),
                 const SizedBox(height: 26),
