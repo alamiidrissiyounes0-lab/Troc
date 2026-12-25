@@ -246,6 +246,7 @@ class _HomeScreenState extends State<HomeScreen> {
   Future<List<Map<String, dynamic>>>? _notifications;
   Future<Map<String, dynamic>>? _swapMatches;
   int _unreadNotifications = 0;
+  bool _notificationsInitialized = false;
   final _city = TextEditingController();
   final _category = TextEditingController();
   String _listingModeFilter = '';
@@ -418,7 +419,11 @@ class _HomeScreenState extends State<HomeScreen> {
     try {
       final values = await future;
       final count = await widget.api.unreadNotificationCount();
-      if (mounted) setState(() { _notifications = Future.value(values); _unreadNotifications = count; });
+      if (mounted) {
+        final hasNewUnread = _notificationsInitialized && count > _unreadNotifications;
+        setState(() { _notifications = Future.value(values); _unreadNotifications = count; _notificationsInitialized = true; });
+        if (hasNewUnread && _soundEnabled) TrocSound.play(TrocSoundCue.notification);
+      }
     } catch (_) {
       if (mounted) setState(() { _notifications = Future.error(Exception('NOTIFICATIONS_UNAVAILABLE')); });
     }
