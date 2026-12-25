@@ -165,7 +165,7 @@ abstract final class TrocSound {
     final count = sampleRate * milliseconds ~/ 1000;
     return List<double>.generate(count, (index) {
       final time = index / sampleRate;
-      final attack = (time / .008).clamp(0.0, 1.0);
+      final attack = (time / .008).clamp(0.0, 1.0).toDouble();
       final envelope = math.exp(-decay * time) * attack;
       final fundamental = math.sin(2 * math.pi * frequency * time);
       final overtone = .16 * math.sin(2 * math.pi * frequency * 2.01 * time);
