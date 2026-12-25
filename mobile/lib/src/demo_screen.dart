@@ -431,21 +431,21 @@ class _TrocDemoScreenState extends State<TrocDemoScreen> {
           title: const Text('Réglages de TROC', style: TextStyle(color: _ink, fontWeight: FontWeight.w900)),
           content: Column(mainAxisSize: MainAxisSize.min, children: [
             _soundSwitch('Sons de navigation et d’action', _soundEnabled, (v) {
-              setState(() => _soundEnabled = v); TrocSound.enabled = v;
+              setState(() => _soundEnabled = v); TrocSound.enabled = v; await TrocSound.saveSettings();
               setDialogState(() {});
               if (v) TrocSound.play(TrocSoundCue.accept);
             }),
             _soundSwitch('Toucher et ouverture des photos', TrocSound.imageTapEnabled, (v) {
-              TrocSound.imageTapEnabled = v; setDialogState(() {});
+              TrocSound.imageTapEnabled = v; await TrocSound.saveSettings(); setDialogState(() {});
             }),
             _soundSwitch('Notifications', TrocSound.notificationsEnabled, (v) {
-              TrocSound.notificationsEnabled = v; setDialogState(() {});
+              TrocSound.notificationsEnabled = v; await TrocSound.saveSettings(); setDialogState(() {});
             }),
             _soundSwitch('Découverte d’un rapprochement SWAP', TrocSound.swapEnabled, (v) {
-              TrocSound.swapEnabled = v; setDialogState(() {});
+              TrocSound.swapEnabled = v; await TrocSound.saveSettings(); setDialogState(() {});
             }),
             _soundSwitch('Signature au lancement', TrocSound.launchEnabled, (v) {
-              TrocSound.launchEnabled = v; setDialogState(() {});
+              TrocSound.launchEnabled = v; await TrocSound.saveSettings(); setDialogState(() {});
             }),
           ]),
           actions: [TextButton(onPressed: () => Navigator.pop(dialogContext), child: const Text('Fermer'))],
