@@ -641,8 +641,8 @@ class _TrocPhotoSheenState extends State<_TrocPhotoSheen>
     with SingleTickerProviderStateMixin {
   late final AnimationController _controller = AnimationController(
     vsync: this,
-    duration: const Duration(milliseconds: 3400),
-  )..repeat();
+    duration: const Duration(milliseconds: 900),
+  )..forward();
 
   @override
   void dispose() {
