@@ -77,6 +77,20 @@ abstract final class TrocTheme {
           side: const BorderSide(color: TrocPalette.line),
         ),
       ),
+      iconTheme: const IconThemeData(color: TrocPalette.forest),
+      dividerTheme: const DividerThemeData(color: TrocPalette.line, thickness: 1, space: 1),
+      chipTheme: ChipThemeData(
+        backgroundColor: TrocPalette.paper,
+        selectedColor: TrocPalette.forestSoft,
+        secondarySelectedColor: TrocPalette.forestSoft,
+        disabledColor: TrocPalette.chalk,
+        labelStyle: const TextStyle(color: TrocPalette.ink, fontSize: 12, fontWeight: FontWeight.w600),
+        side: const BorderSide(color: TrocPalette.line),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+      ),
+      textButtonTheme: TextButtonThemeData(
+        style: TextButton.styleFrom(foregroundColor: TrocPalette.forest, textStyle: const TextStyle(fontWeight: FontWeight.w700)),
+      ),
       navigationBarTheme: NavigationBarThemeData(
         backgroundColor: TrocPalette.paper,
         surfaceTintColor: Colors.transparent,
@@ -97,6 +111,17 @@ abstract final class TrocTheme {
               ? TrocPalette.forest
               : TrocPalette.muted,
         )),
+      ),
+      dialogTheme: DialogThemeData(
+        backgroundColor: TrocPalette.paper,
+        surfaceTintColor: Colors.transparent,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(22)),
+      ),
+      snackBarTheme: SnackBarThemeData(
+        backgroundColor: TrocPalette.ink,
+        contentTextStyle: const TextStyle(color: TrocPalette.paper, fontSize: 13),
+        behavior: SnackBarBehavior.floating,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
       ),
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
