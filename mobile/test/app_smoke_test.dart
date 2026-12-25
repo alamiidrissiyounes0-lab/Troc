@@ -170,4 +170,22 @@ void main() {
     expect(launcher, contains('android:viewportHeight="310"'));
   });
 
+  test('keeps the approved forest-green wordmark and the complete TROC sound identity', () {
+    final demo = File('lib/src/demo_screen.dart').readAsStringSync();
+    final app = File('lib/main.dart').readAsStringSync();
+    final sound = File('lib/src/troc_sound.dart').readAsStringSync();
+    expect(demo, contains("letterSpacing: 1.4, color: _teal"));
+    expect(app, contains("color: TrocPalette.forest, fontSize: 27"));
+    expect(app, contains('TrocSoundCue.launch'));
+    expect(app, contains('TrocSoundCue.swapMatch'));
+    expect(sound, contains('TrocSoundCue.imageTap'));
+    expect(sound, contains('TrocSoundCue.notification'));
+    expect(sound, contains('TrocSoundCue.swapMatch'));
+    expect(sound, contains('TrocSoundCue.launch'));
+    expect(demo, contains('TrocSound.imageTapEnabled'));
+    expect(demo, contains('TrocSound.notificationsEnabled'));
+    expect(demo, contains('TrocSound.swapEnabled'));
+    expect(demo, contains('TrocSound.launchEnabled'));
+  });
+
 }
