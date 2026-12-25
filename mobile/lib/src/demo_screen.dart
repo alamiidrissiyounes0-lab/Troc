@@ -447,6 +447,9 @@ class _TrocDemoScreenState extends State<TrocDemoScreen> {
             _soundSwitch('Signature au lancement', TrocSound.launchEnabled, (v) async {
               TrocSound.launchEnabled = v; await TrocSound.saveSettings(); setDialogState(() {});
             }),
+            _soundSwitch('Texture d’ambiance à l’accueil', TrocSound.ambienceEnabled, (v) async {
+              TrocSound.ambienceEnabled = v; await TrocSound.saveSettings(); setDialogState(() {});
+            }),
           ]),
           actions: [TextButton(onPressed: () => Navigator.pop(dialogContext), child: const Text('Fermer'))],
         ),
