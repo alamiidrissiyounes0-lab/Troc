@@ -5,7 +5,7 @@ import 'package:audioplayers/audioplayers.dart';
 
 /// Original, locally synthesized TROC interaction sounds.
 /// No remote audio, background music, cultural clichés or network dependency.
-enum TrocSoundCue { tap, accept, complete, error }
+enum TrocSoundCue { tap, imageTap, notification, accept, complete, error }
 
 abstract final class TrocSound {
   static final AudioPlayer _player = AudioPlayer();
@@ -31,6 +31,14 @@ abstract final class TrocSound {
   static Uint8List _waveform(TrocSoundCue cue) {
     final parts = switch (cue) {
       TrocSoundCue.tap => <List<double>>[_tone(980, 72, .20, 38)],
+      TrocSoundCue.imageTap => <List<double>>[_tone(1240, 58, .12, 54)],
+      TrocSoundCue.notification => <List<double>>[
+        _tone(740, 105, .16, 20),
+        List<double>.filled(32 * 22050 ~/ 1000, 0),
+        _tone(988, 155, .15, 16),
+        List<double>.filled(28 * 22050 ~/ 1000, 0),
+        _tone(1175, 175, .13, 14),
+      ],
       TrocSoundCue.accept => <List<double>>[
         _tone(620, 115, .17, 15),
         List<double>.filled(28 * 22050 ~/ 1000, 0),

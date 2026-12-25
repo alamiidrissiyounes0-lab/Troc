@@ -15,9 +15,9 @@ class _TrocDemoScreenState extends State<TrocDemoScreen> {
   static const _ink = TrocPalette.ink;
   static const _muted = TrocPalette.muted;
   static const _paper = TrocPalette.chalk;
-  static const _teal = TrocPalette.ink;
+  static const _teal = TrocPalette.forest;
   static const _coral = TrocPalette.clay;
-  static const _gold = TrocPalette.cobalt;
+  static const _gold = TrocPalette.sage;
   static const _line = TrocPalette.line;
   static const _listings = [
     ('Vélo urbain', 'Sport & mobilité', 'Casablanca', 'Cherche un ordinateur', Icons.directions_bike, Color(0xFFE7EBDD), Color(0xFF536D55), 'https://images.unsplash.com/photo-1601840713997-8e58ae8ceca3?auto=format&fit=crop&w=480&q=82'),
@@ -34,8 +34,8 @@ class _TrocDemoScreenState extends State<TrocDemoScreen> {
         scaffoldBackgroundColor: _paper,
         appBarTheme: const AppBarTheme(backgroundColor: _paper, foregroundColor: _ink, elevation: 0),
         navigationBarTheme: NavigationBarThemeData(
-          backgroundColor: const Color(0xFFFFFEFA),
-          indicatorColor: const Color(0xFFD9D2C6),
+          backgroundColor: TrocPalette.paper,
+          indicatorColor: TrocPalette.stone,
           elevation: 0,
           height: 68,
           labelTextStyle: WidgetStateProperty.resolveWith((states) => TextStyle(
@@ -68,6 +68,10 @@ class _TrocDemoScreenState extends State<TrocDemoScreen> {
             const Text('DÉMO', style: TextStyle(fontSize: 9, letterSpacing: 1.1, fontWeight: FontWeight.w800, color: _muted)),
           ]),
           actions: [
+            IconButton(onPressed: () {
+              if (_soundEnabled) TrocSound.play(TrocSoundCue.notification);
+              _showInfo('Nouvelle notification', 'Une proposition SWAP vient de vous être signalée. Ceci est un exemple sonore de démonstration.');
+            }, tooltip: 'Tester le son de notification', icon: const Icon(Icons.notifications_active_outlined, size: 22)),
             IconButton(onPressed: _showSettings, tooltip: 'Réglages', icon: const Icon(Icons.tune_rounded, size: 23)),
             const SizedBox(width: 7),
           ],
@@ -132,7 +136,7 @@ class _TrocDemoScreenState extends State<TrocDemoScreen> {
       padding: const EdgeInsets.all(18),
       decoration: BoxDecoration(color: _teal, borderRadius: BorderRadius.circular(21)),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        const Text('LA COMMUNAUTÉ TROC', style: TextStyle(color: Color(0xFFD9D2C6), fontSize: 9, letterSpacing: 1.1, fontWeight: FontWeight.w900)),
+        const Text('LA COMMUNAUTÉ TROC', style: TextStyle(color: TrocPalette.stone, fontSize: 9, letterSpacing: 1.1, fontWeight: FontWeight.w900)),
         const SizedBox(height: 9),
         const Text('Ce que vous avez\nest peut-être ce\nqui manque à l’autre.', style: TextStyle(color: Colors.white, fontSize: 25, height: 1.06, fontWeight: FontWeight.w900)),
         const SizedBox(height: 8),
@@ -140,7 +144,7 @@ class _TrocDemoScreenState extends State<TrocDemoScreen> {
         const SizedBox(height: 12),
         SizedBox(width: double.infinity, child: FilledButton(
           onPressed: () => setState(() => _tab = 1),
-          style: FilledButton.styleFrom(backgroundColor: const Color(0xFFD9D2C6), foregroundColor: _ink),
+          style: FilledButton.styleFrom(backgroundColor: TrocPalette.stone, foregroundColor: _ink),
           child: const Text('Découvrir SWAP'),
         )),
       ]),
@@ -166,7 +170,7 @@ class _TrocDemoScreenState extends State<TrocDemoScreen> {
     ].map((p) => Container(
       margin: const EdgeInsets.only(bottom: 8),
       padding: const EdgeInsets.all(11),
-      decoration: BoxDecoration(color: const Color(0xFFFFFEFA), borderRadius: BorderRadius.circular(14), border: Border.all(color: _line)),
+      decoration: BoxDecoration(color: TrocPalette.paper, borderRadius: BorderRadius.circular(14), border: Border.all(color: _line)),
       child: Row(children: [
         CircleAvatar(radius: 21, backgroundColor: _teal, child: Text(p.$1, style: const TextStyle(color: Colors.white, fontSize: 11, fontWeight: FontWeight.w900))),
         const SizedBox(width: 10),
@@ -186,7 +190,14 @@ class _TrocDemoScreenState extends State<TrocDemoScreen> {
     ..._listings.map((item) => _ListingTile(
       title: item.$1, category: item.$2, city: item.$3, wanted: item.$4,
       icon: item.$5, background: item.$6, foreground: item.$7, imageUrl: item.$8,
-      onTap: () => _showInfo(item.$1, 'Annonce fictive de démonstration. Profil du membre, état du bien et besoin recherché. Vous pouvez ensuite explorer une proposition SWAP.'),
+      onTap: () {
+        if (_soundEnabled) TrocSound.play(TrocSoundCue.tap);
+        _showInfo(item.$1, 'Annonce fictive de démonstration. Profil du membre, état du bien et besoin recherché. Vous pouvez ensuite explorer une proposition SWAP.');
+      },
+      onImageTap: () {
+        if (_soundEnabled) TrocSound.play(TrocSoundCue.imageTap);
+        _showListingPhoto(item.$1, item.$8);
+      },
     )),
     const Text('Les annonces présentées sont des exemples de démonstration.', style: TextStyle(color: _muted, fontSize: 10, height: 1.4)),
     const SizedBox(height: 4),
@@ -195,7 +206,7 @@ class _TrocDemoScreenState extends State<TrocDemoScreen> {
 
   Widget _demoMetric(String value, String label) => Expanded(child: Container(
     padding: const EdgeInsets.symmetric(vertical: 12),
-    decoration: BoxDecoration(color: const Color(0xFFFFFEFA), borderRadius: BorderRadius.circular(13), border: Border.all(color: _line)),
+    decoration: BoxDecoration(color: TrocPalette.paper, borderRadius: BorderRadius.circular(13), border: Border.all(color: _line)),
     child: Column(children: [
       Text(value, style: const TextStyle(color: _teal, fontSize: 18, fontWeight: FontWeight.w900)),
       Text(label, style: const TextStyle(color: _muted, fontSize: 9)),
@@ -230,14 +241,14 @@ class _TrocDemoScreenState extends State<TrocDemoScreen> {
     const SizedBox(height: 9),
     Container(
       padding: const EdgeInsets.all(15),
-      decoration: BoxDecoration(color: const Color(0xFFE9E4D9), borderRadius: BorderRadius.circular(19)),
+      decoration: BoxDecoration(color: TrocPalette.sand, borderRadius: BorderRadius.circular(19)),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         const Text('SCÉNARIO SIMULÉ · 4 MEMBRES', style: TextStyle(fontSize: 9, letterSpacing: 1, color: _muted, fontWeight: FontWeight.w900)),
         const SizedBox(height: 12),
         _demoChainRow('LE', 'Leïla', 'Appareil photo', 'reçoit un vélo', _teal),
         _demoChainRow('SA', 'Samira', 'Vélo urbain', 'reçoit un ordinateur', _coral),
         _demoChainRow('YA', 'Yassine', 'Ordinateur', 'reçoit une guitare', _gold),
-        _demoChainRow('ME', 'Mehdi', 'Guitare', 'reçoit un appareil photo', const Color(0xFF6D7186)),
+        _demoChainRow('ME', 'Mehdi', 'Guitare', 'reçoit un appareil photo', TrocPalette.cobalt),
         const SizedBox(height: 8),
         const Text('Quatre personnes. Quatre besoins satisfaits. Aucun paiement entre membres.', style: TextStyle(color: _ink, fontSize: 10, height: 1.4, fontWeight: FontWeight.w700)),
         const SizedBox(height: 10),
@@ -321,7 +332,7 @@ class _TrocDemoScreenState extends State<TrocDemoScreen> {
 
   Widget _infoPanel(String title, String body) => Container(
     padding: const EdgeInsets.all(15),
-    decoration: BoxDecoration(color: const Color(0xFFD9D2C6), borderRadius: BorderRadius.circular(15)),
+    decoration: BoxDecoration(color: TrocPalette.stone, borderRadius: BorderRadius.circular(15)),
     child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
       Text(title, style: const TextStyle(fontSize: 12, color: _ink, fontWeight: FontWeight.w800)),
       const SizedBox(height: 5),
@@ -350,7 +361,7 @@ class _TrocDemoScreenState extends State<TrocDemoScreen> {
       context: context,
       builder: (dialogContext) => StatefulBuilder(
         builder: (context, setDialogState) => Dialog(
-          backgroundColor: const Color(0xFFFFFEFA),
+          backgroundColor: TrocPalette.paper,
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(22)),
           child: Padding(padding: const EdgeInsets.all(21), child: SingleChildScrollView(child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
             Row(children: [
@@ -362,7 +373,7 @@ class _TrocDemoScreenState extends State<TrocDemoScreen> {
             if (circular) Container(
               width: double.infinity,
               padding: const EdgeInsets.all(11),
-              decoration: BoxDecoration(color: const Color(0xFFD9D2C6), borderRadius: BorderRadius.circular(12)),
+              decoration: BoxDecoration(color: TrocPalette.stone, borderRadius: BorderRadius.circular(12)),
               child: Text(participantCount == 3
                 ? 'Samira remet son vélo à Yassine. Yassine remet son ordinateur à Mehdi. Mehdi remet sa guitare à Samira.'
                 : 'Leïla remet son appareil photo à Samira. Samira remet son vélo à Yassine. Yassine remet son ordinateur à Mehdi. Mehdi remet sa guitare à Leïla.',
@@ -370,14 +381,14 @@ class _TrocDemoScreenState extends State<TrocDemoScreen> {
             ) else Container(
               width: double.infinity,
               padding: const EdgeInsets.all(11),
-              decoration: BoxDecoration(color: const Color(0xFFD9D2C6), borderRadius: BorderRadius.circular(12)),
+              decoration: BoxDecoration(color: TrocPalette.stone, borderRadius: BorderRadius.circular(12)),
               child: const Text('Leïla : machine à coudre → Salma. Salma : appareil photo → Leïla. Les deux membres donnent leur accord.',
                 style: TextStyle(color: _ink, fontSize: 10, height: 1.45)),
             ),
             const SizedBox(height: 14),
             Row(children: List.generate(steps.length, (index) => Expanded(child: Container(height: 4, margin: EdgeInsets.only(right: index == steps.length - 1 ? 0 : 5), decoration: BoxDecoration(color: index <= step ? _teal : _line, borderRadius: BorderRadius.circular(5)))))),
             const SizedBox(height: 21),
-            AnimatedSwitcher(duration: MediaQuery.maybeOf(context)?.disableAnimations == true ? Duration.zero : const Duration(milliseconds: 260), child: Container(key: ValueKey('swap-step-icon-$step'), width: 54, height: 54, decoration: BoxDecoration(color: const Color(0xFFD9D2C6), borderRadius: BorderRadius.circular(16)), child: Icon(steps[step].$3, color: _teal, size: 27))),
+            AnimatedSwitcher(duration: MediaQuery.maybeOf(context)?.disableAnimations == true ? Duration.zero : const Duration(milliseconds: 260), child: Container(key: ValueKey('swap-step-icon-$step'), width: 54, height: 54, decoration: BoxDecoration(color: TrocPalette.stone, borderRadius: BorderRadius.circular(16)), child: Icon(steps[step].$3, color: _teal, size: 27))),
             const SizedBox(height: 16),
             Text('ÉTAPE ${step + 1} / ${steps.length}', style: const TextStyle(color: _coral, fontSize: 9, letterSpacing: 1.2, fontWeight: FontWeight.w900)),
             const SizedBox(height: 6),
@@ -416,7 +427,7 @@ class _TrocDemoScreenState extends State<TrocDemoScreen> {
       context: context,
       builder: (dialogContext) => StatefulBuilder(
         builder: (context, setDialogState) => AlertDialog(
-          backgroundColor: const Color(0xFFFFFEFA),
+          backgroundColor: TrocPalette.paper,
           title: const Text('Réglages de TROC', style: TextStyle(color: _ink, fontWeight: FontWeight.w900)),
           content: SwitchListTile(
             contentPadding: EdgeInsets.zero,
@@ -437,9 +448,72 @@ class _TrocDemoScreenState extends State<TrocDemoScreen> {
     );
   }
 
+
+  void _showListingPhoto(String title, String imageUrl) {
+    showDialog<void>(
+      context: context,
+      builder: (dialogContext) => Dialog(
+        backgroundColor: TrocPalette.paper,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
+        clipBehavior: Clip.antiAlias,
+        child: Padding(
+          padding: const EdgeInsets.all(14),
+          child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
+            ClipRRect(
+              borderRadius: BorderRadius.circular(17),
+              child: SizedBox(
+                height: 250,
+                width: double.infinity,
+                child: Stack(fit: StackFit.expand, children: [
+                  Image.network(
+                    imageUrl,
+                    fit: BoxFit.cover,
+                    errorBuilder: (context, error, stackTrace) => Container(
+                      color: TrocPalette.sand,
+                      alignment: Alignment.center,
+                      child: const Icon(Icons.inventory_2_outlined, color: TrocPalette.forest, size: 52),
+                    ),
+                  ),
+                  const _TrocPhotoSheen(),
+                  IgnorePointer(child: DecoratedBox(
+                    decoration: BoxDecoration(
+                      gradient: LinearGradient(
+                        begin: Alignment.topCenter,
+                        end: Alignment.bottomCenter,
+                        colors: [Colors.transparent, TrocPalette.ink.withValues(alpha: .28)],
+                      ),
+                    ),
+                  )),
+                  Positioned(
+                    left: 13,
+                    bottom: 13,
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                      decoration: BoxDecoration(color: TrocPalette.paper.withValues(alpha: .94), borderRadius: BorderRadius.circular(20)),
+                      child: const Text('OBJET À DÉCOUVRIR', style: TextStyle(color: TrocPalette.forest, fontSize: 9, letterSpacing: .8, fontWeight: FontWeight.w900)),
+                    ),
+                  ),
+                ]),
+              ),
+            ),
+            const SizedBox(height: 16),
+            Text(title, style: const TextStyle(color: TrocPalette.ink, fontSize: 21, fontWeight: FontWeight.w900)),
+            const SizedBox(height: 5),
+            const Text('Un objet, une histoire, une nouvelle possibilité.', style: TextStyle(color: TrocPalette.muted, fontSize: 12, height: 1.4)),
+            const SizedBox(height: 14),
+            SizedBox(width: double.infinity, child: FilledButton(
+              onPressed: () => Navigator.pop(dialogContext),
+              child: const Text('Fermer'),
+            )),
+          ]),
+        ),
+      ),
+    );
+  }
+
   void _showInfo(String title, String message) {
     showDialog<void>(context: context, builder: (context) => AlertDialog(
-      backgroundColor: const Color(0xFFFFFEFA),
+      backgroundColor: TrocPalette.paper,
       title: Text(title, style: const TextStyle(color: _ink, fontWeight: FontWeight.w900)),
       content: Text(message, style: const TextStyle(color: _muted, height: 1.45)),
       actions: [TextButton(onPressed: () => Navigator.pop(context), child: const Text('Fermer', style: TextStyle(color: _coral)))],
@@ -454,17 +528,17 @@ class _CategoryPill extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Container(
     padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 8),
-    decoration: BoxDecoration(color: selected ? const Color(0xFF202522) : const Color(0xFFD9D2C6), borderRadius: BorderRadius.circular(20)),
-    child: Text(label, style: TextStyle(color: selected ? Colors.white : const Color(0xFF6E716B), fontSize: 10, fontWeight: FontWeight.w700)),
+    decoration: BoxDecoration(color: selected ? TrocPalette.ink : TrocPalette.stone, borderRadius: BorderRadius.circular(20)),
+    child: Text(label, style: TextStyle(color: selected ? Colors.white : TrocPalette.muted, fontSize: 10, fontWeight: FontWeight.w700)),
   );
 }
 
 class _ListingTile extends StatelessWidget {
-  const _ListingTile({required this.title, required this.category, required this.city, required this.wanted, required this.icon, required this.background, required this.foreground, required this.imageUrl, required this.onTap});
+  const _ListingTile({required this.title, required this.category, required this.city, required this.wanted, required this.icon, required this.background, required this.foreground, required this.imageUrl, required this.onTap, required this.onImageTap});
   final String title, category, city, wanted, imageUrl;
   final IconData icon;
   final Color background, foreground;
-  final VoidCallback onTap;
+  final VoidCallback onTap, onImageTap;
   @override
   Widget build(BuildContext context) => InkWell(
     onTap: onTap,
@@ -472,45 +546,143 @@ class _ListingTile extends StatelessWidget {
     child: Container(
       margin: const EdgeInsets.only(bottom: 11),
       padding: const EdgeInsets.all(10),
-      decoration: BoxDecoration(color: const Color(0xFFFFFEFA), borderRadius: BorderRadius.circular(17), border: Border.all(color: const Color(0xFFE5DED3))),
-      child: Row(children: [
-        ClipRRect(
-          key: ValueKey('listing-photo-$title'),
-          borderRadius: BorderRadius.circular(13),
-          child: Image.network(
-            imageUrl,
-            width: 83,
-            height: 83,
-            fit: BoxFit.cover,
-            frameBuilder: (context, child, frame, wasSynchronouslyLoaded) =>
-              wasSynchronouslyLoaded ? child : AnimatedOpacity(
-                opacity: frame == null ? 0 : 1,
-                duration: const Duration(milliseconds: 220),
-                child: child,
-              ),
-            errorBuilder: (context, error, stackTrace) => Container(
-              width: 83,
-              height: 83,
-              color: background,
-              alignment: Alignment.center,
-              child: Icon(icon, color: foreground, size: 35),
-            ),
+      decoration: BoxDecoration(
+        color: TrocPalette.paper,
+        borderRadius: BorderRadius.circular(17),
+        border: Border.all(color: TrocPalette.line),
+        boxShadow: [
+          BoxShadow(
+            color: TrocPalette.ink.withValues(alpha: .055),
+            blurRadius: 18,
+            offset: const Offset(0, 7),
           ),
+        ],
+      ),
+      child: Row(children: [
+        GestureDetector(
+          onTap: onImageTap,
+          child: Container(
+          width: 83,
+          height: 83,
+          decoration: BoxDecoration(
+            color: background,
+            borderRadius: BorderRadius.circular(13),
+            boxShadow: [
+              BoxShadow(
+                color: TrocPalette.forest.withValues(alpha: .12),
+                blurRadius: 13,
+                spreadRadius: 1,
+              ),
+            ],
+          ),
+          child: ClipRRect(
+            key: ValueKey('listing-photo-$title'),
+            borderRadius: BorderRadius.circular(13),
+            child: Stack(fit: StackFit.expand, children: [
+              Image.network(
+                imageUrl,
+                fit: BoxFit.cover,
+                frameBuilder: (context, child, frame, wasSynchronouslyLoaded) =>
+                  wasSynchronouslyLoaded ? child : AnimatedOpacity(
+                    opacity: frame == null ? 0 : 1,
+                    duration: const Duration(milliseconds: 260),
+                    child: child,
+                  ),
+                errorBuilder: (context, error, stackTrace) => Container(
+                  color: background,
+                  alignment: Alignment.center,
+                  child: Icon(icon, color: foreground, size: 35),
+                ),
+              ),
+              IgnorePointer(child: DecoratedBox(
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    begin: Alignment.topLeft,
+                    end: Alignment.bottomRight,
+                    colors: [
+                      Colors.white.withValues(alpha: .12),
+                      Colors.transparent,
+                      TrocPalette.ink.withValues(alpha: .08),
+                    ],
+                    stops: const [0, .42, 1],
+                  ),
+                ),
+              )),
+              const _TrocPhotoSheen(),
+            ]),
+          ),
+        ),
         ),
         const SizedBox(width: 13),
         Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Text(category.toUpperCase(), style: const TextStyle(color: Color(0xFF6E716B), fontSize: 8, letterSpacing: .8, fontWeight: FontWeight.w800)),
+          Text(category.toUpperCase(), style: const TextStyle(color: TrocPalette.muted, fontSize: 8, letterSpacing: .8, fontWeight: FontWeight.w800)),
           const SizedBox(height: 4),
-          Text(title, style: const TextStyle(color: Color(0xFF202522), fontSize: 14, fontWeight: FontWeight.w900)),
+          Text(title, style: const TextStyle(color: TrocPalette.ink, fontSize: 14, fontWeight: FontWeight.w900)),
           const SizedBox(height: 4),
-          Row(children: [const Icon(Icons.location_on_outlined, size: 11, color: Color(0xFF6E716B)), const SizedBox(width: 2), Text(city, style: const TextStyle(color: Color(0xFF6E716B), fontSize: 9))]),
+          Row(children: [const Icon(Icons.location_on_outlined, size: 11, color: TrocPalette.muted), const SizedBox(width: 2), Text(city, style: const TextStyle(color: TrocPalette.muted, fontSize: 9))]),
           const SizedBox(height: 6),
-          Text(wanted, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(color: Color(0xFFB85E45), fontSize: 10, fontWeight: FontWeight.w700)),
+          Text(wanted, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(color: TrocPalette.clay, fontSize: 10, fontWeight: FontWeight.w700)),
         ])),
-        const Icon(Icons.chevron_right_rounded, color: Color(0xFF6E716B), size: 20),
+        const Icon(Icons.chevron_right_rounded, color: TrocPalette.muted, size: 20),
       ]),
     ),
   );
+}
+
+
+class _TrocPhotoSheen extends StatefulWidget {
+  const _TrocPhotoSheen();
+
+  @override
+  State<_TrocPhotoSheen> createState() => _TrocPhotoSheenState();
+}
+
+class _TrocPhotoSheenState extends State<_TrocPhotoSheen>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _controller = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 900),
+  )..forward();
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (MediaQuery.maybeOf(context)?.disableAnimations == true) {
+      return const SizedBox.expand();
+    }
+    return Positioned.fill(
+      child: IgnorePointer(
+        child: AnimatedBuilder(
+          animation: _controller,
+          builder: (context, child) => Align(
+            alignment: Alignment(-1.35 + _controller.value * 2.7, 0),
+            child: child,
+          ),
+          child: Transform.rotate(
+            angle: -.32,
+            child: Container(
+              width: 22,
+              height: 100,
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  colors: [
+                    Colors.white.withValues(alpha: 0),
+                    Colors.white.withValues(alpha: .25),
+                    Colors.white.withValues(alpha: 0),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
 }
 
 class _SwapOption extends StatelessWidget {
@@ -526,22 +698,22 @@ class _SwapOption extends StatelessWidget {
     child: Container(
       margin: const EdgeInsets.only(bottom: 10),
       padding: const EdgeInsets.all(15),
-      decoration: BoxDecoration(color: const Color(0xFFFFFEFA), borderRadius: BorderRadius.circular(16), border: Border.all(color: const Color(0xFFE5DED3))),
+      decoration: BoxDecoration(color: TrocPalette.paper, borderRadius: BorderRadius.circular(16), border: Border.all(color: TrocPalette.line)),
       child: Row(children: [
         Container(width: 44, height: 44, decoration: BoxDecoration(color: accent.withValues(alpha: .11), borderRadius: BorderRadius.circular(13)), child: Icon(icon, color: accent, size: 22)),
         const SizedBox(width: 12),
         Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Text(eyebrow, style: TextStyle(color: accent, fontSize: 8, letterSpacing: .9, fontWeight: FontWeight.w900)),
           const SizedBox(height: 3),
-          Text(title, style: const TextStyle(color: Color(0xFF202522), fontSize: 14, fontWeight: FontWeight.w900)),
+          Text(title, style: const TextStyle(color: TrocPalette.ink, fontSize: 14, fontWeight: FontWeight.w900)),
           const SizedBox(height: 3),
-          Text(description, style: const TextStyle(color: Color(0xFF6E716B), fontSize: 10, height: 1.35)),
+          Text(description, style: const TextStyle(color: TrocPalette.muted, fontSize: 10, height: 1.35)),
           const SizedBox(height: 5),
-          Text(people, style: const TextStyle(color: Color(0xFF6E716B), fontSize: 9, fontWeight: FontWeight.w700)),
+          Text(people, style: const TextStyle(color: TrocPalette.muted, fontSize: 9, fontWeight: FontWeight.w700)),
           const SizedBox(height: 7),
-          const Text('Parcourir les étapes', style: TextStyle(color: Color(0xFFB85E45), fontSize: 10, fontWeight: FontWeight.w800)),
+          const Text('Parcourir les étapes', style: TextStyle(color: TrocPalette.clay, fontSize: 10, fontWeight: FontWeight.w800)),
         ])),
-        const Icon(Icons.arrow_forward_ios_rounded, color: Color(0xFF6E716B), size: 14),
+        const Icon(Icons.arrow_forward_ios_rounded, color: TrocPalette.muted, size: 14),
       ]),
     ),
   );
@@ -557,20 +729,20 @@ class _ActivityCard extends StatelessWidget {
   Widget build(BuildContext context) => Container(
     margin: const EdgeInsets.only(bottom: 10),
     padding: const EdgeInsets.all(15),
-    decoration: BoxDecoration(color: const Color(0xFFFFFEFA), borderRadius: BorderRadius.circular(16), border: Border.all(color: const Color(0xFFE5DED3))),
+    decoration: BoxDecoration(color: TrocPalette.paper, borderRadius: BorderRadius.circular(16), border: Border.all(color: TrocPalette.line)),
     child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
       Row(children: [
         Container(width: 37, height: 37, decoration: BoxDecoration(color: color.withValues(alpha: .12), borderRadius: BorderRadius.circular(11)), child: Icon(icon, color: color, size: 19)),
         const SizedBox(width: 10),
         Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Text(title, style: const TextStyle(color: Color(0xFF202522), fontSize: 12, fontWeight: FontWeight.w900)),
+          Text(title, style: const TextStyle(color: TrocPalette.ink, fontSize: 12, fontWeight: FontWeight.w900)),
           const SizedBox(height: 3),
-          Text(detail, style: const TextStyle(color: Color(0xFF6E716B), fontSize: 10)),
+          Text(detail, style: const TextStyle(color: TrocPalette.muted, fontSize: 10)),
         ])),
         Text(status, style: TextStyle(color: color, fontSize: 9, fontWeight: FontWeight.w800)),
       ]),
       const SizedBox(height: 13),
-      ClipRRect(borderRadius: BorderRadius.circular(8), child: LinearProgressIndicator(value: progress, minHeight: 4, backgroundColor: const Color(0xFFD9D2C6), color: color)),
+      ClipRRect(borderRadius: BorderRadius.circular(8), child: LinearProgressIndicator(value: progress, minHeight: 4, backgroundColor: TrocPalette.stone, color: color)),
     ]),
   );
 }
@@ -584,14 +756,14 @@ class _LoanCard extends StatelessWidget {
   Widget build(BuildContext context) => Container(
     margin: const EdgeInsets.only(bottom: 11),
     padding: const EdgeInsets.all(17),
-    decoration: BoxDecoration(color: const Color(0xFFFFFEFA), borderRadius: BorderRadius.circular(17), border: Border.all(color: const Color(0xFFE5DED3))),
+    decoration: BoxDecoration(color: TrocPalette.paper, borderRadius: BorderRadius.circular(17), border: Border.all(color: TrocPalette.line)),
     child: Row(children: [
       Container(width: 46, height: 46, decoration: BoxDecoration(color: color.withValues(alpha: .11), borderRadius: BorderRadius.circular(14)), child: Icon(icon, color: color, size: 23)),
       const SizedBox(width: 13),
       Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Text(title, style: const TextStyle(color: Color(0xFF202522), fontSize: 14, fontWeight: FontWeight.w900)),
+        Text(title, style: const TextStyle(color: TrocPalette.ink, fontSize: 14, fontWeight: FontWeight.w900)),
         const SizedBox(height: 4),
-        Text(detail, style: const TextStyle(color: Color(0xFF6E716B), fontSize: 11, height: 1.4)),
+        Text(detail, style: const TextStyle(color: TrocPalette.muted, fontSize: 11, height: 1.4)),
       ])),
     ]),
   );
@@ -600,5 +772,5 @@ class _LoanCard extends StatelessWidget {
 class _FlowLine extends StatelessWidget {
   const _FlowLine();
   @override
-  Widget build(BuildContext context) => Container(height: 1.5, margin: const EdgeInsets.only(bottom: 19), color: const Color(0xFFD9D2C6));
+  Widget build(BuildContext context) => Container(height: 1.5, margin: const EdgeInsets.only(bottom: 19), color: TrocPalette.stone);
 }

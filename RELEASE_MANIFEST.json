@@ -298,6 +298,11 @@
       "sha256": "15ed1a8edac779f35dc3890ad8ef019feda585460725deec4fee7466c20ed149"
     },
     {
+      "path": "docs/design/TROC_VISUAL_IDENTITY.md",
+      "size": 3179,
+      "sha256": "0927d522450c8d7803b4935fe46ae175bfca4050f674f10c19beff2737083aed"
+    },
+    {
       "path": "docs/EXCHANGE_NEGOTIATION.md",
       "size": 2064,
       "sha256": "bfdc78482ef3d813407a8d365536c87dd21983b1895de2c0166e2e04c3b153a4"
@@ -463,14 +468,14 @@
       "sha256": "8446143034d01f0ad3928a14793b219c9534f208610400eb0b5627be5ee040a1"
     },
     {
-      "path": "mobile/android/app/src/main/res/drawable/launch_background.xml",
-      "size": 434,
-      "sha256": "94433756fe10005ddd6fc55cc5c0b1e9f3c10b66a08ceac795ece6713d34e28a"
-    },
-    {
       "path": "mobile/android/app/src/main/res/drawable-v21/launch_background.xml",
       "size": 438,
       "sha256": "7ca6d5cec2169c5a98661a119db23a6f3399c8fef2256ff04f3a642831282478"
+    },
+    {
+      "path": "mobile/android/app/src/main/res/drawable/launch_background.xml",
+      "size": 434,
+      "sha256": "94433756fe10005ddd6fc55cc5c0b1e9f3c10b66a08ceac795ece6713d34e28a"
     },
     {
       "path": "mobile/android/app/src/main/res/mipmap-hdpi/ic_launcher.png",
@@ -498,14 +503,14 @@
       "sha256": "3c34e1f298d0c9ea3455d46db6b7759c8211a49e9ec6e44b635fc5c87dfb4180"
     },
     {
-      "path": "mobile/android/app/src/main/res/values/styles.xml",
-      "size": 996,
-      "sha256": "937d7c82f539c72eb94fd3a3773f29b3d3fef1997213c92cb632298cedf4bda9"
-    },
-    {
       "path": "mobile/android/app/src/main/res/values-night/styles.xml",
       "size": 995,
       "sha256": "8c5bad5152f217e837519f9c15211d19f39bd45f5f67faf6dd81cb4b299e518f"
+    },
+    {
+      "path": "mobile/android/app/src/main/res/values/styles.xml",
+      "size": 996,
+      "sha256": "937d7c82f539c72eb94fd3a3773f29b3d3fef1997213c92cb632298cedf4bda9"
     },
     {
       "path": "mobile/android/app/src/profile/AndroidManifest.xml",
@@ -518,14 +523,14 @@
       "sha256": "6a26dba2cb8dfba1e74f540b0d17a89d96c1301d3c3bfda14348bed257fddcba"
     },
     {
-      "path": "mobile/android/gradle/wrapper/gradle-wrapper.properties",
-      "size": 202,
-      "sha256": "b6af85f4d33860b32baaa0b95368061157e4374b190b81cb658f8757b2db88df"
-    },
-    {
       "path": "mobile/android/gradle.properties",
       "size": 300,
       "sha256": "0f82b18017fba6bb5ce3aa4b2d1a00c9382fc8aae7b1d9326e44b18abd66d80b"
+    },
+    {
+      "path": "mobile/android/gradle/wrapper/gradle-wrapper.properties",
+      "size": 202,
+      "sha256": "b6af85f4d33860b32baaa0b95368061157e4374b190b81cb658f8757b2db88df"
     },
     {
       "path": "mobile/android/settings.gradle.kts",
@@ -534,8 +539,8 @@
     },
     {
       "path": "mobile/lib/main.dart",
-      "size": 126054,
-      "sha256": "2422c44420763499daa4a41feeda8f443e7c8b7a9eef6b35ef1713d57753d193"
+      "size": 126625,
+      "sha256": "1ba08584c8b4828cefdfd7e01c968998abe53423b16ccf1afde1c8f407839e91"
     },
     {
       "path": "mobile/lib/src/api_client.dart",
@@ -544,23 +549,23 @@
     },
     {
       "path": "mobile/lib/src/demo_screen.dart",
-      "size": 36002,
-      "sha256": "19ef155fb3a28473ab6559d680f8d7707f309d227fc1aa8682c08f597f515de1"
+      "size": 42155,
+      "sha256": "e98f318a29e78376fb6ef6b05becbcfebde875693034decff0242648f260044c"
     },
     {
       "path": "mobile/lib/src/troc_mark.dart",
       "size": 1581,
-      "sha256": "4a0ddf24e6a86b689d79b23bd583a5d9b69120b227c046dd0b597e62bd5d23c8"
+      "sha256": "0bae6ee0746239ad38dcff98abef456b2803243f0ceeceae059e6e85c17afbd2"
     },
     {
       "path": "mobile/lib/src/troc_sound.dart",
-      "size": 3299,
-      "sha256": "3bea43f882edeb7b4d28f2869d1610a7bc773a010e0759438e15dcca85bc8ea6"
+      "size": 3663,
+      "sha256": "1750a826fbe03ca9cf7cbd3d67e196eb8e2cd28854a1edf87d55cbdb32575fa3"
     },
     {
       "path": "mobile/lib/src/troc_theme.dart",
-      "size": 4738,
-      "sha256": "abd945d288f68a789d3007de4077a2849488596f4e5c3bbdc7dba3212c4d9fd2"
+      "size": 6228,
+      "sha256": "79d661e730232f91e50226f525bc9ff7b4100100defd4388bf32e640f4c4be89"
     },
     {
       "path": "mobile/pubspec.yaml",
