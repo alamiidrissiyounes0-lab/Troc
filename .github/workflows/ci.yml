@@ -107,4 +107,4 @@ jobs:
           name: troc-android-demo-apk
           path: mobile/build/app/outputs/flutter-apk/app-debug.apk
           if-no-files-found: error
-          retention-days: 30
+          retention-days: 3
