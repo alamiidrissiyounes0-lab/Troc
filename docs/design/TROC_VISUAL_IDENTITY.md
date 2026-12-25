@@ -40,7 +40,7 @@ Première intégration : police sans-serif système (Roboto sur Android), sans t
 
 ## Identité sonore
 
-- Signature d’accueil courte et originale, accompagnée d’une texture d’ambiance facultative, discrète et désactivable.
+- Signature d’accueil courte et originale, accompagnée d’une texture d’ambiance facultative, discrète et désactivable indépendamment du jingle.
 - Texture synthétisée localement : harmoniques aérées et pulsations urbaines contemporaines, sans imitation d’instruments traditionnels ni cliché orientaliste.
 - Retours distincts pour la navigation, le toucher des photos, les notifications, les rapprochements SWAP, l’acceptation, la réussite et l’erreur.
 - Préférences sonores mémorisées ; aucun audio distant et aucune musique de fond imposée.
