@@ -459,8 +459,8 @@
     },
     {
       "path": "mobile/android/app/src/main/AndroidManifest.xml",
-      "size": 2259,
-      "sha256": "d5e7b2f50498d817913fe8f1f8ea84ac5f103217b93c0c423c16d4657eb9e1dd"
+      "size": 1518,
+      "sha256": "2e2feae1d9863243ac0e25f3ed28347046a3fc7e64decd8bf4a3b62e1260131c"
     },
     {
       "path": "mobile/android/app/src/main/kotlin/com/example/troc_mobile/MainActivity.kt",
@@ -468,14 +468,24 @@
       "sha256": "8446143034d01f0ad3928a14793b219c9534f208610400eb0b5627be5ee040a1"
     },
     {
-      "path": "mobile/android/app/src/main/res/drawable/launch_background.xml",
-      "size": 434,
-      "sha256": "94433756fe10005ddd6fc55cc5c0b1e9f3c10b66a08ceac795ece6713d34e28a"
+      "path": "mobile/android/app/src/main/res/drawable-v21/launch_background.xml",
+      "size": 275,
+      "sha256": "44e490094d3ea83a96da8a7c3b0ec8c69509e74618ff9d09a5bf5f6d4133d582"
     },
     {
-      "path": "mobile/android/app/src/main/res/drawable-v21/launch_background.xml",
-      "size": 438,
-      "sha256": "7ca6d5cec2169c5a98661a119db23a6f3399c8fef2256ff04f3a642831282478"
+      "path": "mobile/android/app/src/main/res/drawable/launch_background.xml",
+      "size": 275,
+      "sha256": "44e490094d3ea83a96da8a7c3b0ec8c69509e74618ff9d09a5bf5f6d4133d582"
+    },
+    {
+      "path": "mobile/android/app/src/main/res/drawable/troc_launcher_icon.xml",
+      "size": 944,
+      "sha256": "93351a6f633ab05c98838f53e83c5f5031072ccbe5b7f3a2ab4020025ece82ad"
+    },
+    {
+      "path": "mobile/android/app/src/main/res/drawable/troc_mark_splash.xml",
+      "size": 734,
+      "sha256": "dbf6ba547b189b6d51d4de4a32afc22e0995fee0afd8bbaf7046c391062d9d24"
     },
     {
       "path": "mobile/android/app/src/main/res/mipmap-hdpi/ic_launcher.png",
@@ -503,14 +513,19 @@
       "sha256": "3c34e1f298d0c9ea3455d46db6b7759c8211a49e9ec6e44b635fc5c87dfb4180"
     },
     {
+      "path": "mobile/android/app/src/main/res/values-night/styles.xml",
+      "size": 995,
+      "sha256": "8c5bad5152f217e837519f9c15211d19f39bd45f5f67faf6dd81cb4b299e518f"
+    },
+    {
       "path": "mobile/android/app/src/main/res/values/styles.xml",
       "size": 996,
       "sha256": "937d7c82f539c72eb94fd3a3773f29b3d3fef1997213c92cb632298cedf4bda9"
     },
     {
-      "path": "mobile/android/app/src/main/res/values-night/styles.xml",
-      "size": 995,
-      "sha256": "8c5bad5152f217e837519f9c15211d19f39bd45f5f67faf6dd81cb4b299e518f"
+      "path": "mobile/android/app/src/main/res/values/troc_colors.xml",
+      "size": 109,
+      "sha256": "d819194f9dc18774c72cb8c44278631b40d81e40017ce894d44717944c304afd"
     },
     {
       "path": "mobile/android/app/src/profile/AndroidManifest.xml",
@@ -523,14 +538,14 @@
       "sha256": "6a26dba2cb8dfba1e74f540b0d17a89d96c1301d3c3bfda14348bed257fddcba"
     },
     {
-      "path": "mobile/android/gradle/wrapper/gradle-wrapper.properties",
-      "size": 202,
-      "sha256": "b6af85f4d33860b32baaa0b95368061157e4374b190b81cb658f8757b2db88df"
-    },
-    {
       "path": "mobile/android/gradle.properties",
       "size": 300,
       "sha256": "0f82b18017fba6bb5ce3aa4b2d1a00c9382fc8aae7b1d9326e44b18abd66d80b"
+    },
+    {
+      "path": "mobile/android/gradle/wrapper/gradle-wrapper.properties",
+      "size": 202,
+      "sha256": "b6af85f4d33860b32baaa0b95368061157e4374b190b81cb658f8757b2db88df"
     },
     {
       "path": "mobile/android/settings.gradle.kts",
