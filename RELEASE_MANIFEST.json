@@ -469,8 +469,8 @@
     },
     {
       "path": "mobile/android/app/src/main/res/drawable-v21/launch_background.xml",
-      "size": 438,
-      "sha256": "7ca6d5cec2169c5a98661a119db23a6f3399c8fef2256ff04f3a642831282478"
+      "size": 275,
+      "sha256": "44e490094d3ea83a96da8a7c3b0ec8c69509e74618ff9d09a5bf5f6d4133d582"
     },
     {
       "path": "mobile/android/app/src/main/res/drawable/launch_background.xml",
