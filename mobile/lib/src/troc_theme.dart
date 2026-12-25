@@ -10,7 +10,8 @@ abstract final class TrocPalette {
   static const line = Color(0xFFE6DED2);
 
   // Human, readable typography and surfaces.
-  static const ink = Color(0xFF202720);
+  static const brown = Color(0xFF352A24);
+  static const ink = brown;
   static const muted = Color(0xFF70736A);
 
   // Brand accents: deep green, fired clay and restrained blue.
