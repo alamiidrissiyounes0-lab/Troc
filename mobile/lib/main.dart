@@ -94,7 +94,7 @@ class _ApiSetupScreenState extends State<ApiSetupScreen> {
             child: Column(mainAxisSize: MainAxisSize.min, children: [
               Container(width: 66, height: 54, padding: const EdgeInsets.all(7), decoration: BoxDecoration(color: TrocPalette.paper, borderRadius: BorderRadius.circular(16)), child: const TrocMark(size: 50)),
               const SizedBox(height: 18),
-              const Text('TROC', style: TextStyle(color: TrocPalette.ink, fontSize: 27, fontWeight: FontWeight.w900, letterSpacing: 1.2)),
+              const Text('TROC', style: TextStyle(color: TrocPalette.forest, fontSize: 27, fontWeight: FontWeight.w900, letterSpacing: 1.2)),
               const SizedBox(height: 22),
               const Text('Configuration du serveur indisponible', textAlign: TextAlign.center, style: TextStyle(color: TrocPalette.ink, fontSize: 19, fontWeight: FontWeight.w800)),
               const SizedBox(height: 9),
@@ -1572,23 +1572,29 @@ class _HomeScreenState extends State<HomeScreen> {
       builder: (dialogContext) => StatefulBuilder(
         builder: (context, setDialogState) => AlertDialog(
           title: const Text('Réglages sonores'),
-          content: SwitchListTile(
-            contentPadding: EdgeInsets.zero,
-            value: _soundEnabled,
-            title: const Text('Sons des interactions'),
-            subtitle: const Text('Une signature sonore originale, discrète et désactivable.'),
-            onChanged: (enabled) {
-              setState(() => _soundEnabled = enabled);
-              TrocSound.enabled = enabled;
+          content: Column(mainAxisSize: MainAxisSize.min, children: [
+            _soundSwitch('Sons de navigation et d’action', _soundEnabled, (v) {
+              setState(() => _soundEnabled = v); TrocSound.enabled = v;
               setDialogState(() {});
-              if (enabled) TrocSound.play(TrocSoundCue.accept);
-            },
-          ),
+              if (v) TrocSound.play(TrocSoundCue.accept);
+            }),
+            _soundSwitch('Toucher et ouverture des photos', TrocSound.imageTapEnabled, (v) { TrocSound.imageTapEnabled = v; setDialogState(() {}); }),
+            _soundSwitch('Notifications', TrocSound.notificationsEnabled, (v) { TrocSound.notificationsEnabled = v; setDialogState(() {}); }),
+            _soundSwitch('Découverte d’un rapprochement SWAP', TrocSound.swapEnabled, (v) { TrocSound.swapEnabled = v; setDialogState(() {}); }),
+            _soundSwitch('Signature au lancement', TrocSound.launchEnabled, (v) { TrocSound.launchEnabled = v; setDialogState(() {}); }),
+          ]),
           actions: [TextButton(onPressed: () => Navigator.pop(dialogContext), child: const Text('Fermer'))],
         ),
       ),
     );
   }
+
+  Widget _soundSwitch(String label, bool value, ValueChanged<bool> onChanged) =>
+    SwitchListTile(
+      dense: true, contentPadding: EdgeInsets.zero, value: value,
+      title: Text(label, style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600)),
+      onChanged: onChanged,
+    );
 
   @override
   Widget build(BuildContext context) => Scaffold(
@@ -1635,6 +1641,6 @@ class _HomeScreenState extends State<HomeScreen> {
         const SizedBox(height: 12), _swapMatchResults(),
       ],
     ])),
-    bottomNavigationBar: NavigationBar(selectedIndex: _tab, onDestinationSelected: (value) { if (value == _tab) return; setState(() => _tab = value); if (_soundEnabled) TrocSound.play(TrocSoundCue.tap); if (value == 6) _loadNotifications(); if (value == 7) _loadSwapMatches(); }, destinations: [const NavigationDestination(icon: Icon(Icons.search), label: 'Annonces'), const NavigationDestination(icon: Icon(Icons.handshake_outlined), label: 'Mes échanges'), const NavigationDestination(icon: Icon(Icons.inventory_2_outlined), label: 'Mes annonces'), const NavigationDestination(icon: Icon(Icons.handshake), label: 'Mes prêts'), const NavigationDestination(icon: Icon(Icons.inventory_outlined), label: 'Prêts gratuits'), const NavigationDestination(icon: Icon(Icons.volunteer_activism_outlined), label: 'Mes dons'), NavigationDestination(icon: Badge(isLabelVisible: _unreadNotifications > 0, label: Text('$_unreadNotifications'), child: const Icon(Icons.notifications_outlined)), label: 'Alertes'), const NavigationDestination(icon: Icon(Icons.auto_awesome), label: 'Suggestions')]),
+    bottomNavigationBar: NavigationBar(selectedIndex: _tab, onDestinationSelected: (value) { if (value == _tab) return; setState(() => _tab = value); if (_soundEnabled) TrocSound.play(TrocSoundCue.tap); if (value == 6) _loadNotifications(); if (value == 7) { if (_soundEnabled) TrocSound.play(TrocSoundCue.swapMatch); _loadSwapMatches(); } }, destinations: [const NavigationDestination(icon: Icon(Icons.search), label: 'Annonces'), const NavigationDestination(icon: Icon(Icons.handshake_outlined), label: 'Mes échanges'), const NavigationDestination(icon: Icon(Icons.inventory_2_outlined), label: 'Mes annonces'), const NavigationDestination(icon: Icon(Icons.handshake), label: 'Mes prêts'), const NavigationDestination(icon: Icon(Icons.inventory_outlined), label: 'Prêts gratuits'), const NavigationDestination(icon: Icon(Icons.volunteer_activism_outlined), label: 'Mes dons'), NavigationDestination(icon: Badge(isLabelVisible: _unreadNotifications > 0, label: Text('$_unreadNotifications'), child: const Icon(Icons.notifications_outlined)), label: 'Alertes'), const NavigationDestination(icon: Icon(Icons.auto_awesome), label: 'Suggestions')]),
   );
 }
