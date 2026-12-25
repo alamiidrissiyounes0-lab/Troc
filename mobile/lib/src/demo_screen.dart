@@ -68,6 +68,10 @@ class _TrocDemoScreenState extends State<TrocDemoScreen> {
             const Text('DÉMO', style: TextStyle(fontSize: 9, letterSpacing: 1.1, fontWeight: FontWeight.w800, color: _muted)),
           ]),
           actions: [
+            IconButton(onPressed: () {
+              if (_soundEnabled) TrocSound.play(TrocSoundCue.notification);
+              _showInfo('Nouvelle notification', 'Une proposition SWAP vient de vous être signalée. Ceci est un exemple sonore de démonstration.');
+            }, tooltip: 'Tester le son de notification', icon: const Icon(Icons.notifications_active_outlined, size: 22)),
             IconButton(onPressed: _showSettings, tooltip: 'Réglages', icon: const Icon(Icons.tune_rounded, size: 23)),
             const SizedBox(width: 7),
           ],
