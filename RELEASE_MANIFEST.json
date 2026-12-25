@@ -480,7 +480,7 @@
     {
       "path": "mobile/android/app/src/main/res/drawable/troc_launcher_icon.xml",
       "size": 4944,
-      "sha256": "0fbd1e158e2816be7ab161b6725c7f7128186c1a0323bb163d6fbc224ac97860"
+      "sha256": "162ba21b48861dde13668d442d2f1a4cb3351f268d207cefc4d1bfcd47455147"
     },
     {
       "path": "mobile/android/app/src/main/res/drawable/troc_mark_splash.xml",
@@ -595,7 +595,7 @@
     {
       "path": "mobile/test/app_smoke_test.dart",
       "size": 8172,
-      "sha256": "23dfe8cb75d343712796685577bce08de101db5ad99ab363f061db5f84f89e0a"
+      "sha256": "d3069eb5a572a267bb860ece849ab8a782e1fd24392ad1c7eba6baad6c094e2e"
     },
     {
       "path": "package.json",
