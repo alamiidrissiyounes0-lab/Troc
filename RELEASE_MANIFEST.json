@@ -544,8 +544,8 @@
     },
     {
       "path": "mobile/README.md",
-      "size": 1640,
-      "sha256": "b412fd74f9201c31e048d3310d76ef771459d9ed7e4a7f011b3135a363196893"
+      "size": 2036,
+      "sha256": "12b53e33be07265f24dc2a1e136e153a3bd9dc1f403bfff501dc91af9053708c"
     },
     {
       "path": "mobile/test/app_smoke_test.dart",
