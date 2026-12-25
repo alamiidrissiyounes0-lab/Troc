@@ -459,8 +459,8 @@
     },
     {
       "path": "mobile/android/app/src/main/AndroidManifest.xml",
-      "size": 2259,
-      "sha256": "d5e7b2f50498d817913fe8f1f8ea84ac5f103217b93c0c423c16d4657eb9e1dd"
+      "size": 1518,
+      "sha256": "2e2feae1d9863243ac0e25f3ed28347046a3fc7e64decd8bf4a3b62e1260131c"
     },
     {
       "path": "mobile/android/app/src/main/kotlin/com/example/troc_mobile/MainActivity.kt",
@@ -474,8 +474,18 @@
     },
     {
       "path": "mobile/android/app/src/main/res/drawable/launch_background.xml",
-      "size": 434,
-      "sha256": "94433756fe10005ddd6fc55cc5c0b1e9f3c10b66a08ceac795ece6713d34e28a"
+      "size": 275,
+      "sha256": "44e490094d3ea83a96da8a7c3b0ec8c69509e74618ff9d09a5bf5f6d4133d582"
+    },
+    {
+      "path": "mobile/android/app/src/main/res/drawable/troc_launcher_icon.xml",
+      "size": 944,
+      "sha256": "93351a6f633ab05c98838f53e83c5f5031072ccbe5b7f3a2ab4020025ece82ad"
+    },
+    {
+      "path": "mobile/android/app/src/main/res/drawable/troc_mark_splash.xml",
+      "size": 734,
+      "sha256": "dbf6ba547b189b6d51d4de4a32afc22e0995fee0afd8bbaf7046c391062d9d24"
     },
     {
       "path": "mobile/android/app/src/main/res/mipmap-hdpi/ic_launcher.png",
@@ -511,6 +521,11 @@
       "path": "mobile/android/app/src/main/res/values/styles.xml",
       "size": 996,
       "sha256": "937d7c82f539c72eb94fd3a3773f29b3d3fef1997213c92cb632298cedf4bda9"
+    },
+    {
+      "path": "mobile/android/app/src/main/res/values/troc_colors.xml",
+      "size": 109,
+      "sha256": "d819194f9dc18774c72cb8c44278631b40d81e40017ce894d44717944c304afd"
     },
     {
       "path": "mobile/android/app/src/profile/AndroidManifest.xml",
