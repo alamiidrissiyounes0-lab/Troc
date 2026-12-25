@@ -299,8 +299,8 @@
     },
     {
       "path": "docs/design/TROC_VISUAL_IDENTITY.md",
-      "size": 3743,
-      "sha256": "010443c04f5f001874a26370693d06392d04dc67883a4ab38ec566f7da99b707"
+      "size": 4056,
+      "sha256": "891d65731cf28bf345e168a9d134dd64ba6d934439afbb328cc3ab2ba1937f9d"
     },
     {
       "path": "docs/EXCHANGE_NEGOTIATION.md",
@@ -554,8 +554,8 @@
     },
     {
       "path": "mobile/lib/src/troc_theme.dart",
-      "size": 7555,
-      "sha256": "58c772dfeaec2f6254566a69f553963684b285cba833791d82055ce11cd69768"
+      "size": 7585,
+      "sha256": "9441924e5d8a9ee0a82860a172ad5f794faa2f5eddd255b4a67c711666888cbd"
     },
     {
       "path": "mobile/pubspec.yaml",
@@ -569,8 +569,8 @@
     },
     {
       "path": "mobile/test/app_smoke_test.dart",
-      "size": 10592,
-      "sha256": "8b84ac9ad855f184306c6c63fbb334234887de432670b0d270c2585cfc140d82"
+      "size": 10765,
+      "sha256": "fdc05f8191727b7a2c227eda1bfb17f974bd81c2f226fec01678153cddb5af57"
     },
     {
       "path": "package.json",
