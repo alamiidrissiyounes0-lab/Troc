@@ -150,7 +150,7 @@ void main() {
     final launcher = File('android/app/src/main/res/drawable/troc_launcher_icon.xml').readAsStringSync();
     final flutterPainter = File('lib/src/troc_mark.dart').readAsStringSync();
     final pathPattern = RegExp(
-      r'<path android:fillColor="#([0-9A-Fa-f]+)" android:pathData="([^"]+)"\\s*/>',
+      r'<path android:fillColor="#([0-9A-Fa-f]+)" android:pathData="([^"]+)"\s*/>',
     );
     List<String> markPaths(String xml) => pathPattern
         .allMatches(xml)
