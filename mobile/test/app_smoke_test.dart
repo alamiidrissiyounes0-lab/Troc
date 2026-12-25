@@ -181,6 +181,8 @@ void main() {
     expect(app, contains('await TrocSound.saveSettings()'));
     expect(sound, contains("sound.ambience"));
     expect(sound, contains('ambienceEnabled'));
+    expect(sound, contains('!launchEnabled && !ambienceEnabled'));
+    expect(sound, contains('if (launchEnabled) ...['));
     expect(sound, contains('.clamp(0.0, 1.0).toDouble()'));
     expect(theme, contains('0xFF352A24'));
   });
