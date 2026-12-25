@@ -47,7 +47,7 @@ class _TrocMarkPainter extends CustomPainter {
   static final _clayPaths = _clayPathData.map(_parsePath).toList(growable: false);
 
   static Path _parsePath(String data) {
-    final tokens = RegExp(r'[A-Z]|-?\\d+(?:\\.\\d+)?')
+    final tokens = RegExp(r'[A-Z]|-?\d+(?:\.\d+)?')
         .allMatches(data)
         .map((match) => match.group(0)!)
         .toList(growable: false);
