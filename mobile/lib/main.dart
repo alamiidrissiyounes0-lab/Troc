@@ -809,10 +809,37 @@ class _HomeScreenState extends State<HomeScreen> {
                 padding: const EdgeInsets.all(18),
                 child: Center(child: Hero(
                   tag: heroTag,
-                  child: InteractiveViewer(
-                    minScale: .8,
-                    maxScale: 4,
-                    child: Image.memory(bytes, fit: BoxFit.contain),
+                  child: Container(
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(18),
+                      border: Border.all(color: TrocPalette.paper.withValues(alpha: .16)),
+                      boxShadow: [
+                        BoxShadow(color: TrocPalette.clay.withValues(alpha: .20), blurRadius: 30, spreadRadius: 2),
+                        BoxShadow(color: Colors.black.withValues(alpha: .48), blurRadius: 24, offset: const Offset(0, 16)),
+                      ],
+                    ),
+                    child: ClipRRect(
+                      borderRadius: BorderRadius.circular(17),
+                      child: Stack(children: [
+                        InteractiveViewer(
+                          minScale: .8,
+                          maxScale: 4,
+                          child: Image.memory(bytes, fit: BoxFit.contain),
+                        ),
+                        Positioned.fill(
+                          child: IgnorePointer(child: DecoratedBox(
+                            decoration: BoxDecoration(
+                              gradient: LinearGradient(
+                                begin: Alignment.topLeft,
+                                end: Alignment.center,
+                                colors: [Colors.white.withValues(alpha: .12), Colors.transparent],
+                                stops: const [0, .42],
+                              ),
+                            ),
+                          )),
+                        ),
+                      ]),
+                    ),
                   ),
                 )),
               ),
