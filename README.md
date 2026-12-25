@@ -1,9 +1,11 @@
-> **État vérifié — 22 décembre 2026, après réussite du workflow Android #51058145076.**  
-> Référence du build Android : commit `f5f4d96a216ab19372c66788afb2c2a7bacce503` ; la PR #10 a synchronisé la documentation et a été fusionnée dans `main` au commit `2dfa4803ff40bb8c8c2e5a20ef3776f04bdd1c83`. Le manifeste recense 266 fichiers. Les PR #8, #9 et #10 sont intégrées. La CI qualité #51058145216 a réussi ses trois jobs avant le commit automatique du manifeste ; le workflow Android #51058145076 a ensuite réussi Flutter analyse/tests, build APK debug, contrôles Node, tests Node, vérification du manifeste, build Docker, téléversement de l’artefact et commit du manifeste.
-> Artefact vérifié : `troc-android-debug-apk` (77 803 209 octets), contenant `app-debug.apk` (156 733 298 octets). Conservation GitHub jusqu’au 29 décembre 2026 à 12:38 UTC. Il s’agit d’un APK **debug**, pas d’une version signée de publication.
-> Neon test : migrations 001–035 présentes, empreintes 35/35 concordantes. Les tests PostgreSQL live restent non exécutés faute de `TROC_TEST_DATABASE_URL`/`TROC_RUNTIME_TEST_DATABASE_URL`. La base de production reste non migrée.
-> L’identifiant Android `com.example.troc_mobile` et la signature debug sont provisoires ; l’URL HTTPS de l’API de production n’est pas configurée. Aucun déploiement public n’est prêt.
-> Règles produit maintenues : échanges directs à 2, circulaires à 3 ou 4 participants maximum (initiateur inclus), sans argent dans le troc ni crédits/tokens internes ; prêts gratuits et prêts contre service conservés.
+> **État vérifié — 25 décembre 2026.**  
+> La PR #44 `design/mobile-brand-consistency` est ouverte et non fusionnée. Elle porte la reprise de l'identité visuelle TROC à partir des fichiers de marque de référence et l'intégration des sons originaux dans le parcours mobile. Aucun changement n'a été poussé dans `main` par ce chantier.  
+> Neon PostgreSQL — branche de test `troc-schema-test` : 39 migrations appliquées (001–039), 37 tables et 106 index visibles. La fonction `api` possède un déploiement actif sur cette branche. Aucun domaine personnalisé n'est encore associé à cette fonction.  
+> Neon production — branche `production`, base `neondb` : aucune table TROC ; aucune migration de production n'a été lancée.  
+> Les tests d'intégration PostgreSQL en direct sont explicitement ignorés dans la CI tant que les secrets `TROC_TEST_DATABASE_URL` et `TROC_RUNTIME_TEST_DATABASE_URL` ne sont pas tous deux configurés. Les tests Node, la syntaxe, le manifeste de livraison et le build du conteneur ne remplacent pas ces tests de base de données.  
+> La passerelle HTTPS Cloudflare n'est pas déclarée opérationnelle : le dépôt contient le Worker et son workflow de déploiement de test, mais aucun domaine personnalisé Neon n'est enregistré et aucune URL HTTPS permanente de production n'est validée.  
+> L'identifiant Android `com.example.troc_mobile` et la signature debug restent provisoires. Aucun APK de publication signé ni déploiement public n'est déclaré prêt.  
+> Règles produit maintenues : échanges directs à 2, circulaires à 3 ou 4 participants maximum (initiateur inclus), sans argent dans le troc ni crédits/tokens internes ; prêt gratuit et prêt contre service conservés.
 
 # TROC — noyau technique (version 3.172.0)
 
