@@ -36,6 +36,13 @@ Première intégration : police sans-serif système (Roboto sur Android), sans t
 - Icônes fonctionnelles, simples et cohérentes ; pas de motifs décoratifs patrimoniaux.
 - Animations courtes et discrètes ; les sons restent originaux, optionnels et désactivables.
 
+## Identité sonore
+
+- Signature d’accueil courte et originale, accompagnée d’une texture d’ambiance facultative, discrète et désactivable.
+- Texture synthétisée localement : harmoniques aérées et pulsations urbaines contemporaines, sans imitation d’instruments traditionnels ni cliché orientaliste.
+- Retours distincts pour la navigation, le toucher des photos, les notifications, les rapprochements SWAP, l’acceptation, la réussite et l’erreur.
+- Préférences sonores mémorisées ; aucun audio distant et aucune musique de fond imposée.
+
 ## Signature
 
 Le signe existant TrocMark — deux trajectoires qui se répondent et se rejoignent — est conservé comme base propriétaire abstraite. Aucun symbole architectural ou motif traditionnel n'est ajouté.
