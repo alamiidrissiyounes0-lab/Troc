@@ -257,6 +257,8 @@ class _HomeScreenState extends State<HomeScreen> {
   int _unreadNotifications = 0;
   bool _notificationsInitialized = false;
   bool _notificationsLoading = false;
+  final Set<String> _knownSwapMatchKeys = <String>{};
+  bool _swapMatchesInitialized = false;
   Timer? _notificationTimer;
   final _city = TextEditingController();
   final _category = TextEditingController();
@@ -278,8 +280,46 @@ class _HomeScreenState extends State<HomeScreen> {
     _loadSwapMatches();
   }
 
-  void _loadSwapMatches() {
-    setState(() { _swapMatches = widget.api.swapMatches(limit: 30, maxChainSize: 4); });
+  void _loadSwapMatches({bool announceNew = false}) {
+    final future = widget.api.swapMatches(limit: 30, maxChainSize: 4);
+    setState(() { _swapMatches = future; });
+    _trackSwapMatches(future, announceNew: announceNew);
+  }
+
+  Future<void> _trackSwapMatches(
+    Future<Map<String, dynamic>> future, {
+    required bool announceNew,
+  }) async {
+    try {
+      final data = await future;
+      if (!mounted || !identical(_swapMatches, future)) return;
+      final direct = data['directMatches'] is List
+          ? (data['directMatches'] as List).whereType<Map>()
+          : const <Map>[];
+      final circular = data['circularChains'] is List
+          ? (data['circularChains'] as List).whereType<Map>()
+          : const <Map>[];
+      final currentKeys = <String>{};
+      for (final match in [...direct, ...circular]) {
+        final ids = match['listings'] is List
+            ? (match['listings'] as List).map((id) => id.toString()).toList()
+            : <String>[];
+        if (ids.isNotEmpty) {
+          currentKeys.add('${match['type'] ?? 'SWAP'}:${ids.join('|')}');
+        }
+      }
+      final hasNewMatch = _swapMatchesInitialized &&
+          currentKeys.difference(_knownSwapMatchKeys).isNotEmpty;
+      _knownSwapMatchKeys
+        ..clear()
+        ..addAll(currentKeys);
+      _swapMatchesInitialized = true;
+      if (announceNew && hasNewMatch && _soundEnabled) {
+        TrocSound.play(TrocSoundCue.swapMatch);
+      }
+    } catch (_) {
+      // A failed refresh must not produce a false SWAP sound.
+    }
   }
 
   Widget _swapMatchResults() => FutureBuilder<Map<String, dynamic>>(
@@ -310,7 +350,7 @@ class _HomeScreenState extends State<HomeScreen> {
             }, child: const Text('Réafficher')),
           )),
         ]))),
-        Card(child: ListTile(leading: Icon(semantic ? Icons.auto_awesome : Icons.tune), title: Text(semantic ? 'Classement IA activé' : 'Suggestions de correspondances'), subtitle: Text(semantic ? 'Les annonces sont classées avec une comparaison sémantique.' : 'Recherche classique. Le classement IA sera activé lorsque le fournisseur sera configuré.'), trailing: IconButton(tooltip: 'Actualiser', onPressed: _loadSwapMatches, icon: const Icon(Icons.refresh)))),
+        Card(child: ListTile(leading: Icon(semantic ? Icons.auto_awesome : Icons.tune), title: Text(semantic ? 'Classement IA activé' : 'Suggestions de correspondances'), subtitle: Text(semantic ? 'Les annonces sont classées avec une comparaison sémantique.' : 'Recherche classique. Le classement IA sera activé lorsque le fournisseur sera configuré.'), trailing: IconButton(tooltip: 'Actualiser', onPressed: () => _loadSwapMatches(announceNew: true), icon: const Icon(Icons.refresh)))),
         Padding(padding: const EdgeInsets.symmetric(vertical: 8), child: Text('${all.length} suggestion(s) · ${data['listingPoolSize'] ?? 0} annonces examinées', style: Theme.of(context).textTheme.bodySmall)),
         if (all.isEmpty) const Card(child: ListTile(leading: Icon(Icons.search_off), title: Text('Aucune correspondance pour le moment'), subtitle: Text('Publiez des annonces précises et décrivez clairement ce que vous recherchez.'))),
         ...all.map((match) {
@@ -753,6 +793,54 @@ class _HomeScreenState extends State<HomeScreen> {
     });
   }
 
+  void _showListingPhotoPreview(Uint8List bytes, String title, String heroTag) {
+    showDialog<void>(
+      context: context,
+      builder: (dialogContext) => Dialog(
+        backgroundColor: TrocPalette.ink,
+        insetPadding: const EdgeInsets.all(14),
+        clipBehavior: Clip.antiAlias,
+        child: SizedBox(
+          width: double.infinity,
+          height: MediaQuery.of(dialogContext).size.height * .72,
+          child: Stack(children: [
+            Positioned.fill(
+              child: Padding(
+                padding: const EdgeInsets.all(18),
+                child: Center(child: Hero(
+                  tag: heroTag,
+                  child: InteractiveViewer(
+                    minScale: .8,
+                    maxScale: 4,
+                    child: Image.memory(bytes, fit: BoxFit.contain),
+                  ),
+                )),
+              ),
+            ),
+            Positioned(
+              top: 4,
+              right: 4,
+              child: IconButton(
+                tooltip: 'Fermer la photo',
+                onPressed: () => Navigator.pop(dialogContext),
+                icon: const Icon(Icons.close, color: TrocPalette.paper),
+              ),
+            ),
+            Positioned(
+              left: 18,
+              bottom: 12,
+              child: Text(title, style: const TextStyle(
+                color: TrocPalette.paper,
+                fontSize: 13,
+                fontWeight: FontWeight.w700,
+              )),
+            ),
+          ]),
+        ),
+      ),
+    );
+  }
+
   Future<void> _publishListing() async {
     final formKey = GlobalKey<FormState>();
     final title = TextEditingController();
@@ -908,14 +996,25 @@ class _HomeScreenState extends State<HomeScreen> {
           if (!busy && photos.isEmpty && loadError == null) const ListTile(leading: Icon(Icons.photo_library_outlined), title: Text('Aucune photo pour cette annonce.')),
           Flexible(child: ListView.builder(shrinkWrap: true, itemCount: photos.length, itemBuilder: (context, index) {
             final photo = photos[index];
+            final photoId = photo['id'].toString();
+            final photoHeroTag = 'listing-photo-$photoId';
             final status = photo['moderationStatus']?.toString() ?? 'PENDING';
             final statusLabel = switch (status) { 'APPROVED' => 'Approuvée', 'REJECTED' => 'Refusée', _ => 'En attente de modération' };
             final reason = photo['moderationReason']?.toString();
             return Card(child: ListTile(
               leading: ClipRRect(borderRadius: BorderRadius.circular(8), child: SizedBox(width: 64, height: 64, child: FutureBuilder<Uint8List>(
-                future: widget.api.ownerListingPhotoBytes(listingId, photo['id'].toString()),
+                future: widget.api.ownerListingPhotoBytes(listingId, photoId),
                 builder: (context, snapshot) => snapshot.hasData
-                    ? Image.memory(snapshot.data!, fit: BoxFit.cover, errorBuilder: (_, __, ___) => const Icon(Icons.broken_image_outlined))
+                    ? GestureDetector(
+                        onTap: () {
+                          if (_soundEnabled) TrocSound.play(TrocSoundCue.imageTap);
+                          _showListingPhotoPreview(snapshot.data!, 'Photo ${index + 1}', photoHeroTag);
+                        },
+                        child: Hero(
+                          tag: photoHeroTag,
+                          child: Image.memory(snapshot.data!, fit: BoxFit.cover, errorBuilder: (_, __, ___) => const Icon(Icons.broken_image_outlined)),
+                        ),
+                      )
                     : snapshot.hasError ? const Icon(Icons.broken_image_outlined) : const Center(child: SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2))),
               ))),
               title: Text('Photo ${index + 1} · $statusLabel'),
@@ -934,6 +1033,7 @@ class _HomeScreenState extends State<HomeScreen> {
           FilledButton.icon(onPressed: busy || photos.length >= 8 ? null : () async {
             final file = await picker.pickImage(source: ImageSource.gallery, imageQuality: 88, maxWidth: 2400, maxHeight: 2400);
             if (file == null || !dialogContext.mounted) return;
+            if (_soundEnabled) TrocSound.play(TrocSoundCue.imageTap);
             final extension = file.name.toLowerCase().split('.').last;
             final contentType = switch (extension) { 'jpg' || 'jpeg' => 'image/jpeg', 'png' => 'image/png', 'webp' => 'image/webp', _ => '' };
             if (contentType.isEmpty) { ScaffoldMessenger.of(dialogContext).showSnackBar(const SnackBar(content: Text('Format non accepté. Choisissez JPEG, PNG ou WebP.'))); return; }
@@ -1606,7 +1706,13 @@ class _HomeScreenState extends State<HomeScreen> {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: const Text('TROC', style: TextStyle(color: TrocPalette.forest, fontWeight: FontWeight.w900, letterSpacing: 1.1)), actions: [
+    appBar: AppBar(title: const Row(mainAxisSize: MainAxisSize.min, children: [
+      TrocMark(size: 28),
+      SizedBox(width: 8),
+      Text('TROC', style: TextStyle(color: TrocPalette.forest, fontWeight: FontWeight.w900, letterSpacing: 1.1)),
+      SizedBox(width: 6),
+      SizedBox(width: 5, height: 5, child: DecoratedBox(decoration: BoxDecoration(color: TrocPalette.clay, shape: BoxShape.circle))),
+    ]), actions: [
       IconButton(tooltip: 'Sons', onPressed: _showSoundSettings, icon: Icon(_soundEnabled ? Icons.volume_up_outlined : Icons.volume_off_outlined)),
       IconButton(tooltip: 'Déconnexion', onPressed: () async { await widget.api.logout(); if (context.mounted) Navigator.of(context).pushAndRemoveUntil(MaterialPageRoute(builder: (_) => const ApiSetupScreen()), (_) => false); }, icon: const Icon(Icons.logout)),
     ]),
@@ -1649,6 +1755,6 @@ class _HomeScreenState extends State<HomeScreen> {
         const SizedBox(height: 12), _swapMatchResults(),
       ],
     ])),
-    bottomNavigationBar: NavigationBar(selectedIndex: _tab, onDestinationSelected: (value) { if (value == _tab) return; setState(() => _tab = value); if (_soundEnabled) TrocSound.play(TrocSoundCue.tap); if (value == 6) _loadNotifications(); if (value == 7) { if (_soundEnabled) TrocSound.play(TrocSoundCue.swapMatch); _loadSwapMatches(); } }, destinations: [const NavigationDestination(icon: Icon(Icons.search), label: 'Annonces'), const NavigationDestination(icon: Icon(Icons.handshake_outlined), label: 'Mes échanges'), const NavigationDestination(icon: Icon(Icons.inventory_2_outlined), label: 'Mes annonces'), const NavigationDestination(icon: Icon(Icons.handshake), label: 'Mes prêts'), const NavigationDestination(icon: Icon(Icons.inventory_outlined), label: 'Prêts gratuits'), const NavigationDestination(icon: Icon(Icons.volunteer_activism_outlined), label: 'Mes dons'), NavigationDestination(icon: Badge(isLabelVisible: _unreadNotifications > 0, label: Text('$_unreadNotifications'), child: const Icon(Icons.notifications_outlined)), label: 'Alertes'), const NavigationDestination(icon: Icon(Icons.auto_awesome), label: 'Suggestions')]),
+    bottomNavigationBar: NavigationBar(selectedIndex: _tab, onDestinationSelected: (value) { if (value == _tab) return; setState(() => _tab = value); if (_soundEnabled) TrocSound.play(TrocSoundCue.tap); if (value == 6) _loadNotifications(); if (value == 7) _loadSwapMatches(announceNew: true); }, destinations: [const NavigationDestination(icon: Icon(Icons.search), label: 'Annonces'), const NavigationDestination(icon: Icon(Icons.handshake_outlined), label: 'Mes échanges'), const NavigationDestination(icon: Icon(Icons.inventory_2_outlined), label: 'Mes annonces'), const NavigationDestination(icon: Icon(Icons.handshake), label: 'Mes prêts'), const NavigationDestination(icon: Icon(Icons.inventory_outlined), label: 'Prêts gratuits'), const NavigationDestination(icon: Icon(Icons.volunteer_activism_outlined), label: 'Mes dons'), NavigationDestination(icon: Badge(isLabelVisible: _unreadNotifications > 0, label: Text('$_unreadNotifications'), child: const Icon(Icons.notifications_outlined)), label: 'Alertes'), const NavigationDestination(icon: Icon(Icons.auto_awesome), label: 'Suggestions')]),
   );
 }

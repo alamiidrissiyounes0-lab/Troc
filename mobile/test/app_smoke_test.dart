@@ -188,4 +188,15 @@ void main() {
     expect(demo, contains('TrocSound.launchEnabled'));
   });
 
+  test('connected app uses the bicolour brand mark, photo preview and new-match-only SWAP sound', () {
+    final app = File('lib/main.dart').readAsStringSync();
+    expect(app, contains('TrocMark(size: 28)'));
+    expect(app, contains('_showListingPhotoPreview'));
+    expect(app, contains('InteractiveViewer('));
+    expect(app, contains('TrocSoundCue.imageTap'));
+    expect(app, contains('_trackSwapMatches(future, announceNew: announceNew)'));
+    expect(app, contains('currentKeys.difference(_knownSwapMatchKeys).isNotEmpty'));
+    expect(app, contains('_loadSwapMatches(announceNew: true)'));
+  });
+
 }
