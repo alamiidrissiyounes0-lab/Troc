@@ -170,6 +170,16 @@ void main() {
     expect(launcher, contains('android:viewportHeight="310"'));
   });
 
+  test('loads and persists independent sound preferences before startup', () {
+    final sound = File('lib/src/troc_sound.dart').readAsStringSync();
+    final app = File('lib/main.dart').readAsStringSync();
+    expect(sound, contains('FlutterSecureStorage'));
+    expect(sound, contains('Future<void> loadSettings()'));
+    expect(sound, contains('Future<void> saveSettings()'));
+    expect(app, contains('await TrocSound.loadSettings()'));
+    expect(app, contains('await TrocSound.saveSettings()'));
+  });
+
   test('keeps the approved forest-green wordmark and the complete TROC sound identity', () {
     final demo = File('lib/src/demo_screen.dart').readAsStringSync();
     final app = File('lib/main.dart').readAsStringSync();
