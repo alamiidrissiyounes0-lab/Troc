@@ -61,7 +61,7 @@ class _TrocDemoScreenState extends State<TrocDemoScreen> {
               child: TrocMark(size: 31),
             ),
             const SizedBox(width: 9),
-            const Text('TROC', style: TextStyle(fontSize: 17, fontWeight: FontWeight.w900, letterSpacing: 1.4, color: _ink)),
+            const Text('TROC', style: TextStyle(fontSize: 17, fontWeight: FontWeight.w900, letterSpacing: 1.4, color: _teal)),
             const SizedBox(width: 9),
             Container(width: 4, height: 4, decoration: const BoxDecoration(color: _coral, shape: BoxShape.circle)),
             const SizedBox(width: 7),
@@ -89,7 +89,7 @@ class _TrocDemoScreenState extends State<TrocDemoScreen> {
           onDestinationSelected: (value) {
             if (value == _tab) return;
             setState(() => _tab = value);
-            if (_soundEnabled) TrocSound.play(TrocSoundCue.tap);
+            if (_soundEnabled) TrocSound.play(value == 1 ? TrocSoundCue.swapMatch : TrocSoundCue.tap);
           },
           destinations: const [
             NavigationDestination(icon: Icon(Icons.grid_view_rounded), selectedIcon: Icon(Icons.grid_view_rounded), label: 'Découvrir'),
@@ -429,25 +429,38 @@ class _TrocDemoScreenState extends State<TrocDemoScreen> {
         builder: (context, setDialogState) => AlertDialog(
           backgroundColor: TrocPalette.paper,
           title: const Text('Réglages de TROC', style: TextStyle(color: _ink, fontWeight: FontWeight.w900)),
-          content: SwitchListTile(
-            contentPadding: EdgeInsets.zero,
-            value: _soundEnabled,
-            activeThumbColor: _teal,
-            title: const Text('Sons de navigation', style: TextStyle(color: _ink, fontWeight: FontWeight.w700)),
-            subtitle: const Text('Sons originaux et discrets pour les interactions TROC.', style: TextStyle(color: _muted, fontSize: 11)),
-            onChanged: (enabled) {
-              setState(() => _soundEnabled = enabled);
+          content: Column(mainAxisSize: MainAxisSize.min, children: [
+            _soundSwitch('Sons de navigation et d’action', _soundEnabled, (v) {
+              setState(() => _soundEnabled = v); TrocSound.enabled = v;
               setDialogState(() {});
-              TrocSound.enabled = enabled;
-              if (enabled) TrocSound.play(TrocSoundCue.accept);
-            },
-          ),
+              if (v) TrocSound.play(TrocSoundCue.accept);
+            }),
+            _soundSwitch('Toucher et ouverture des photos', TrocSound.imageTapEnabled, (v) {
+              TrocSound.imageTapEnabled = v; setDialogState(() {});
+            }),
+            _soundSwitch('Notifications', TrocSound.notificationsEnabled, (v) {
+              TrocSound.notificationsEnabled = v; setDialogState(() {});
+            }),
+            _soundSwitch('Découverte d’un rapprochement SWAP', TrocSound.swapEnabled, (v) {
+              TrocSound.swapEnabled = v; setDialogState(() {});
+            }),
+            _soundSwitch('Signature au lancement', TrocSound.launchEnabled, (v) {
+              TrocSound.launchEnabled = v; setDialogState(() {});
+            }),
+          ]),
           actions: [TextButton(onPressed: () => Navigator.pop(dialogContext), child: const Text('Fermer'))],
         ),
       ),
     );
   }
 
+
+  Widget _soundSwitch(String label, bool value, ValueChanged<bool> onChanged) =>
+    SwitchListTile(
+      dense: true, contentPadding: EdgeInsets.zero, value: value,
+      activeThumbColor: _teal, title: Text(label, style: const TextStyle(color: _ink, fontSize: 12, fontWeight: FontWeight.w700)),
+      onChanged: onChanged,
+    );
 
   void _showListingPhoto(String title, String imageUrl) {
     showDialog<void>(
