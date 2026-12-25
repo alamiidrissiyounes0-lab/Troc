@@ -2,6 +2,7 @@ import 'dart:math' as math;
 import 'dart:typed_data';
 
 import 'package:audioplayers/audioplayers.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
 /// Original, locally synthesized TROC interaction sounds.
 /// No remote audio, background music, cultural clichés or network dependency.
@@ -9,12 +10,39 @@ enum TrocSoundCue { launch, tap, imageTap, notification, swapMatch, accept, comp
 
 abstract final class TrocSound {
   static final AudioPlayer _player = AudioPlayer();
+  static const FlutterSecureStorage _preferences = FlutterSecureStorage();
   static bool enabled = true;
   static bool imageTapEnabled = true;
   static bool notificationsEnabled = true;
   static bool swapEnabled = true;
   static bool launchEnabled = true;
   static bool _configured = false;
+
+  /// Restore independent sound preferences before the app starts.
+  static Future<void> loadSettings() async {
+    try {
+      enabled = (await _preferences.read(key: 'sound.enabled')) != 'false';
+      imageTapEnabled = (await _preferences.read(key: 'sound.imageTap')) != 'false';
+      notificationsEnabled = (await _preferences.read(key: 'sound.notifications')) != 'false';
+      swapEnabled = (await _preferences.read(key: 'sound.swap')) != 'false';
+      launchEnabled = (await _preferences.read(key: 'sound.launch')) != 'false';
+    } catch (_) {
+      // Keep safe defaults if secure preferences are temporarily unavailable.
+    }
+  }
+
+  /// Persist all sound switches together so a restart never partially resets them.
+  static Future<void> saveSettings() async {
+    try {
+      await _preferences.write(key: 'sound.enabled', value: enabled.toString());
+      await _preferences.write(key: 'sound.imageTap', value: imageTapEnabled.toString());
+      await _preferences.write(key: 'sound.notifications', value: notificationsEnabled.toString());
+      await _preferences.write(key: 'sound.swap', value: swapEnabled.toString());
+      await _preferences.write(key: 'sound.launch', value: launchEnabled.toString());
+    } catch (_) {
+      // A storage failure must never interrupt a listing or exchange action.
+    }
+  }
 
   static Future<void> play(TrocSoundCue cue) async {
     if (!enabled) return;
