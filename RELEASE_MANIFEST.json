@@ -488,31 +488,6 @@
       "sha256": "be2caa8af8ca70fcebb358a54f05f725f5d69cf0c91a69b41c3a09ea2c4e8107"
     },
     {
-      "path": "mobile/android/app/src/main/res/mipmap-hdpi/ic_launcher.png",
-      "size": 544,
-      "sha256": "6a7c8f0d703e3682108f9662f813302236240d3f8f638bb391e32bfb96055fef"
-    },
-    {
-      "path": "mobile/android/app/src/main/res/mipmap-mdpi/ic_launcher.png",
-      "size": 442,
-      "sha256": "c7c0c0189145e4e32a401c61c9bdc615754b0264e7afae24e834bb81049eaf81"
-    },
-    {
-      "path": "mobile/android/app/src/main/res/mipmap-xhdpi/ic_launcher.png",
-      "size": 721,
-      "sha256": "e14aa40904929bf313fded22cf7e7ffcbf1d1aac4263b5ef1be8bfce650397aa"
-    },
-    {
-      "path": "mobile/android/app/src/main/res/mipmap-xxhdpi/ic_launcher.png",
-      "size": 1031,
-      "sha256": "4d470bf22d5c17d84edc5f82516d1ba8a1c09559cd761cefb792f86d9f52b540"
-    },
-    {
-      "path": "mobile/android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png",
-      "size": 1443,
-      "sha256": "3c34e1f298d0c9ea3455d46db6b7759c8211a49e9ec6e44b635fc5c87dfb4180"
-    },
-    {
       "path": "mobile/android/app/src/main/res/values-night/styles.xml",
       "size": 995,
       "sha256": "8c5bad5152f217e837519f9c15211d19f39bd45f5f67faf6dd81cb4b299e518f"
