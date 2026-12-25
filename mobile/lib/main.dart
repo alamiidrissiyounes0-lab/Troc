@@ -14,7 +14,7 @@ Map<String, dynamic>? _findListingById(List<Map<String, dynamic>> items, String?
   return null;
 }
 
-void main() => runApp(const TrocApp());
+Future<void> main() async {\n  WidgetsFlutterBinding.ensureInitialized();\n  await TrocSound.loadSettings();\n  runApp(const TrocApp());\n}
 
 class TrocApp extends StatelessWidget {
   const TrocApp({super.key});
@@ -1686,10 +1686,10 @@ class _HomeScreenState extends State<HomeScreen> {
               setDialogState(() {});
               if (v) TrocSound.play(TrocSoundCue.accept);
             }),
-            _soundSwitch('Toucher et ouverture des photos', TrocSound.imageTapEnabled, (v) { TrocSound.imageTapEnabled = v; setDialogState(() {}); }),
-            _soundSwitch('Notifications', TrocSound.notificationsEnabled, (v) { TrocSound.notificationsEnabled = v; setDialogState(() {}); }),
-            _soundSwitch('Découverte d’un rapprochement SWAP', TrocSound.swapEnabled, (v) { TrocSound.swapEnabled = v; setDialogState(() {}); }),
-            _soundSwitch('Signature au lancement', TrocSound.launchEnabled, (v) { TrocSound.launchEnabled = v; setDialogState(() {}); }),
+            _soundSwitch('Toucher et ouverture des photos', TrocSound.imageTapEnabled, (v) async { TrocSound.imageTapEnabled = v; await TrocSound.saveSettings(); setDialogState(() {}); }),
+            _soundSwitch('Notifications', TrocSound.notificationsEnabled, (v) async { TrocSound.notificationsEnabled = v; await TrocSound.saveSettings(); setDialogState(() {}); }),
+            _soundSwitch('Découverte d’un rapprochement SWAP', TrocSound.swapEnabled, (v) async { TrocSound.swapEnabled = v; await TrocSound.saveSettings(); setDialogState(() {}); }),
+            _soundSwitch('Signature au lancement', TrocSound.launchEnabled, (v) async { TrocSound.launchEnabled = v; await TrocSound.saveSettings(); setDialogState(() {}); }),
           ]),
           actions: [TextButton(onPressed: () => Navigator.pop(dialogContext), child: const Text('Fermer'))],
         ),
