@@ -15,9 +15,9 @@ class _TrocDemoScreenState extends State<TrocDemoScreen> {
   static const _ink = TrocPalette.ink;
   static const _muted = TrocPalette.muted;
   static const _paper = TrocPalette.chalk;
-  static const _teal = TrocPalette.ink;
+  static const _teal = TrocPalette.forest;
   static const _coral = TrocPalette.clay;
-  static const _gold = TrocPalette.cobalt;
+  static const _gold = TrocPalette.sage;
   static const _line = TrocPalette.line;
   static const _listings = [
     ('Vélo urbain', 'Sport & mobilité', 'Casablanca', 'Cherche un ordinateur', Icons.directions_bike, Color(0xFFE7EBDD), Color(0xFF536D55), 'https://images.unsplash.com/photo-1601840713997-8e58ae8ceca3?auto=format&fit=crop&w=480&q=82'),
