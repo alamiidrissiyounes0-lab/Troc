@@ -3,8 +3,7 @@
     <application
         android:label="TROC"
         android:name="${applicationName}"
-        android:icon="@drawable/troc_launcher_icon"
-        android:roundIcon="@drawable/troc_launcher_icon">
+        android:icon="@mipmap/ic_launcher">
         <activity
             android:name=".MainActivity"
             android:exported="true"
