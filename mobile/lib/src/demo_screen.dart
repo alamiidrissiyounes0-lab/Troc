@@ -196,7 +196,7 @@ class _TrocDemoScreenState extends State<TrocDemoScreen> {
       },
       onImageTap: () {
         if (_soundEnabled) TrocSound.play(TrocSoundCue.imageTap);
-        _showInfo(item.$1, 'Aperçu de la photo : ${item.$1}. Cette annonce est un exemple fictif de démonstration.');
+        _showListingPhoto(item.$1, item.$8);
       },
     )),
     const Text('Les annonces présentées sont des exemples de démonstration.', style: TextStyle(color: _muted, fontSize: 10, height: 1.4)),
@@ -443,6 +443,69 @@ class _TrocDemoScreenState extends State<TrocDemoScreen> {
             },
           ),
           actions: [TextButton(onPressed: () => Navigator.pop(dialogContext), child: const Text('Fermer'))],
+        ),
+      ),
+    );
+  }
+
+
+  void _showListingPhoto(String title, String imageUrl) {
+    showDialog<void>(
+      context: context,
+      builder: (dialogContext) => Dialog(
+        backgroundColor: TrocPalette.paper,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
+        clipBehavior: Clip.antiAlias,
+        child: Padding(
+          padding: const EdgeInsets.all(14),
+          child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
+            ClipRRect(
+              borderRadius: BorderRadius.circular(17),
+              child: SizedBox(
+                height: 250,
+                width: double.infinity,
+                child: Stack(fit: StackFit.expand, children: [
+                  Image.network(
+                    imageUrl,
+                    fit: BoxFit.cover,
+                    errorBuilder: (context, error, stackTrace) => Container(
+                      color: TrocPalette.sand,
+                      alignment: Alignment.center,
+                      child: const Icon(Icons.inventory_2_outlined, color: TrocPalette.forest, size: 52),
+                    ),
+                  ),
+                  const _TrocPhotoSheen(),
+                  IgnorePointer(child: DecoratedBox(
+                    decoration: BoxDecoration(
+                      gradient: LinearGradient(
+                        begin: Alignment.topCenter,
+                        end: Alignment.bottomCenter,
+                        colors: [Colors.transparent, TrocPalette.ink.withValues(alpha: .28)],
+                      ),
+                    ),
+                  )),
+                  Positioned(
+                    left: 13,
+                    bottom: 13,
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                      decoration: BoxDecoration(color: TrocPalette.paper.withValues(alpha: .94), borderRadius: BorderRadius.circular(20)),
+                      child: const Text('OBJET À DÉCOUVRIR', style: TextStyle(color: TrocPalette.forest, fontSize: 9, letterSpacing: .8, fontWeight: FontWeight.w900)),
+                    ),
+                  ),
+                ]),
+              ),
+            ),
+            const SizedBox(height: 16),
+            Text(title, style: const TextStyle(color: TrocPalette.ink, fontSize: 21, fontWeight: FontWeight.w900)),
+            const SizedBox(height: 5),
+            const Text('Un objet, une histoire, une nouvelle possibilité.', style: TextStyle(color: TrocPalette.muted, fontSize: 12, height: 1.4)),
+            const SizedBox(height: 14),
+            SizedBox(width: double.infinity, child: FilledButton(
+              onPressed: () => Navigator.pop(dialogContext),
+              child: const Text('Fermer'),
+            )),
+          ]),
         ),
       ),
     );
