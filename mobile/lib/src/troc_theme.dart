@@ -42,7 +42,7 @@ abstract final class TrocTheme {
       onSurfaceVariant: TrocPalette.muted,
       outline: TrocPalette.stone,
       outlineVariant: TrocPalette.line,
-      shadow: Color(0x1A202720),
+      shadow: Color(0x1A352A24),
       scrim: Color(0x66000000),
       inverseSurface: TrocPalette.ink,
       onInverseSurface: TrocPalette.paper,
