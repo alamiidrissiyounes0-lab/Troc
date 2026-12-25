@@ -186,7 +186,14 @@ class _TrocDemoScreenState extends State<TrocDemoScreen> {
     ..._listings.map((item) => _ListingTile(
       title: item.$1, category: item.$2, city: item.$3, wanted: item.$4,
       icon: item.$5, background: item.$6, foreground: item.$7, imageUrl: item.$8,
-      onTap: () => _showInfo(item.$1, 'Annonce fictive de démonstration. Profil du membre, état du bien et besoin recherché. Vous pouvez ensuite explorer une proposition SWAP.'),
+      onTap: () {
+        if (_soundEnabled) TrocSound.play(TrocSoundCue.tap);
+        _showInfo(item.$1, 'Annonce fictive de démonstration. Profil du membre, état du bien et besoin recherché. Vous pouvez ensuite explorer une proposition SWAP.');
+      },
+      onImageTap: () {
+        if (_soundEnabled) TrocSound.play(TrocSoundCue.imageTap);
+        _showInfo(item.$1, 'Aperçu de la photo : ${item.$1}. Cette annonce est un exemple fictif de démonstration.');
+      },
     )),
     const Text('Les annonces présentées sont des exemples de démonstration.', style: TextStyle(color: _muted, fontSize: 10, height: 1.4)),
     const SizedBox(height: 4),
@@ -460,11 +467,11 @@ class _CategoryPill extends StatelessWidget {
 }
 
 class _ListingTile extends StatelessWidget {
-  const _ListingTile({required this.title, required this.category, required this.city, required this.wanted, required this.icon, required this.background, required this.foreground, required this.imageUrl, required this.onTap});
+  const _ListingTile({required this.title, required this.category, required this.city, required this.wanted, required this.icon, required this.background, required this.foreground, required this.imageUrl, required this.onTap, required this.onImageTap});
   final String title, category, city, wanted, imageUrl;
   final IconData icon;
   final Color background, foreground;
-  final VoidCallback onTap;
+  final VoidCallback onTap, onImageTap;
   @override
   Widget build(BuildContext context) => InkWell(
     onTap: onTap,
@@ -485,7 +492,9 @@ class _ListingTile extends StatelessWidget {
         ],
       ),
       child: Row(children: [
-        Container(
+        GestureDetector(
+          onTap: onImageTap,
+          child: Container(
           width: 83,
           height: 83,
           decoration: BoxDecoration(
@@ -532,8 +541,10 @@ class _ListingTile extends StatelessWidget {
                   ),
                 ),
               )),
+              const _TrocPhotoSheen(),
             ]),
           ),
+        ),
         ),
         const SizedBox(width: 13),
         Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -549,6 +560,62 @@ class _ListingTile extends StatelessWidget {
       ]),
     ),
   );
+}
+
+
+class _TrocPhotoSheen extends StatefulWidget {
+  const _TrocPhotoSheen();
+
+  @override
+  State<_TrocPhotoSheen> createState() => _TrocPhotoSheenState();
+}
+
+class _TrocPhotoSheenState extends State<_TrocPhotoSheen>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _controller = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 3400),
+  )..repeat();
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (MediaQuery.maybeOf(context)?.disableAnimations == true) {
+      return const SizedBox.expand();
+    }
+    return Positioned.fill(
+      child: IgnorePointer(
+        child: AnimatedBuilder(
+          animation: _controller,
+          builder: (context, child) => Align(
+            alignment: Alignment(-1.35 + _controller.value * 2.7, 0),
+            child: child,
+          ),
+          child: Transform.rotate(
+            angle: -.32,
+            child: Container(
+              width: 22,
+              height: 100,
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  colors: [
+                    Colors.white.withValues(alpha: 0),
+                    Colors.white.withValues(alpha: .25),
+                    Colors.white.withValues(alpha: 0),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
 }
 
 class _SwapOption extends StatelessWidget {
