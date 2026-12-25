@@ -145,8 +145,8 @@ abstract final class TrocSound {
     final count = sampleRate * milliseconds ~/ 1000;
     return List<double>.generate(count, (index) {
       final time = index / sampleRate;
-      final fadeIn = (time / .11).clamp(0.0, 1.0);
-      final fadeOut = ((milliseconds / 1000 - time) / .18).clamp(0.0, 1.0);
+      final fadeIn = (time / .11).clamp(0.0, 1.0).toDouble();
+      final fadeOut = ((milliseconds / 1000 - time) / .18).clamp(0.0, 1.0).toDouble();
       final envelope = fadeIn * fadeOut;
       final pulse = .55 + .45 * math.sin(2 * math.pi * 1.8 * time).abs();
       final bass = math.sin(2 * math.pi * 110 * time);
