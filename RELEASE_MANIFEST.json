@@ -9,8 +9,8 @@
     },
     {
       "path": ".github/workflows/android-platform.yml",
-      "size": 2501,
-      "sha256": "f93d27b66b43e324859a201d632a7d065b34c3e54f7c5a8b1ec8c5349f37fd23"
+      "size": 2073,
+      "sha256": "03a271c3a5ab612063b1312d4cb0f2954a32e637b40a96065aa95e9d80cecd57"
     },
     {
       "path": ".github/workflows/ci.yml",
