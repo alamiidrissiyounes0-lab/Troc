@@ -92,7 +92,7 @@ class _ApiSetupScreenState extends State<ApiSetupScreen> {
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 420),
             child: Column(mainAxisSize: MainAxisSize.min, children: [
-              Container(width: 66, height: 66, decoration: BoxDecoration(color: TrocPalette.forest, borderRadius: BorderRadius.circular(21)), child: const TrocMark(color: Colors.white, size: 36)),
+              Container(width: 66, height: 54, padding: const EdgeInsets.all(7), decoration: BoxDecoration(color: TrocPalette.paper, borderRadius: BorderRadius.circular(16)), child: const TrocMark(size: 50)),
               const SizedBox(height: 18),
               const Text('TROC', style: TextStyle(color: TrocPalette.ink, fontSize: 27, fontWeight: FontWeight.w900, letterSpacing: 1.2)),
               const SizedBox(height: 22),
@@ -124,8 +124,8 @@ class _ApiSetupScreenState extends State<ApiSetupScreen> {
                   Container(
                     width: 46,
                     height: 46,
-                    decoration: BoxDecoration(color: TrocPalette.forest, borderRadius: BorderRadius.circular(15)),
-                    child: const TrocMark(color: Colors.white, size: 27),
+                    decoration: BoxDecoration(color: TrocPalette.paper, borderRadius: BorderRadius.circular(15)),
+                    child: const Padding(padding: EdgeInsets.all(6), child: TrocMark(size: 34)),
                   ),
                   const SizedBox(width: 12),
                   const Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
