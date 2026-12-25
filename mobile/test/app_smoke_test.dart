@@ -202,7 +202,7 @@ void main() {
     final app = File('lib/main.dart').readAsStringSync();
     expect(app, contains('TrocMark(size: 28)'));
     expect(app, contains('_showListingPhotoPreview'));
-    expect(app, contains('InteractiveViewer('));
+    expect(app, contains('InteractiveViewer('));\n    expect(app, contains('TrocPalette.clay.withValues(alpha: .20)'));\n    expect(app, contains('LinearGradient('));
     expect(app, contains('TrocSoundCue.imageTap'));
     expect(app, contains('_trackSwapMatches(future, announceNew: announceNew)'));
     expect(app, contains('currentKeys.difference(_knownSwapMatchKeys).isNotEmpty'));
