@@ -35,7 +35,7 @@ class _TrocDemoScreenState extends State<TrocDemoScreen> {
         appBarTheme: const AppBarTheme(backgroundColor: _paper, foregroundColor: _ink, elevation: 0),
         navigationBarTheme: NavigationBarThemeData(
           backgroundColor: TrocPalette.paper,
-          indicatorColor: TrocPalette.stone,
+          indicatorColor: TrocPalette.forestSoft,
           elevation: 0,
           height: 68,
           labelTextStyle: WidgetStateProperty.resolveWith((states) => TextStyle(
@@ -332,7 +332,7 @@ class _TrocDemoScreenState extends State<TrocDemoScreen> {
 
   Widget _infoPanel(String title, String body) => Container(
     padding: const EdgeInsets.all(15),
-    decoration: BoxDecoration(color: TrocPalette.stone, borderRadius: BorderRadius.circular(15)),
+    decoration: BoxDecoration(color: TrocPalette.sand, borderRadius: BorderRadius.circular(15)),
     child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
       Text(title, style: const TextStyle(fontSize: 12, color: _ink, fontWeight: FontWeight.w800)),
       const SizedBox(height: 5),
@@ -373,7 +373,7 @@ class _TrocDemoScreenState extends State<TrocDemoScreen> {
             if (circular) Container(
               width: double.infinity,
               padding: const EdgeInsets.all(11),
-              decoration: BoxDecoration(color: TrocPalette.stone, borderRadius: BorderRadius.circular(12)),
+              decoration: BoxDecoration(color: TrocPalette.chalk, borderRadius: BorderRadius.circular(12)),
               child: Text(participantCount == 3
                 ? 'Samira remet son vélo à Yassine. Yassine remet son ordinateur à Mehdi. Mehdi remet sa guitare à Samira.'
                 : 'Leïla remet son appareil photo à Samira. Samira remet son vélo à Yassine. Yassine remet son ordinateur à Mehdi. Mehdi remet sa guitare à Leïla.',
@@ -528,7 +528,7 @@ class _CategoryPill extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Container(
     padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 8),
-    decoration: BoxDecoration(color: selected ? TrocPalette.ink : TrocPalette.stone, borderRadius: BorderRadius.circular(20)),
+    decoration: BoxDecoration(color: selected ? TrocPalette.forest : TrocPalette.sand, borderRadius: BorderRadius.circular(20)),
     child: Text(label, style: TextStyle(color: selected ? Colors.white : TrocPalette.muted, fontSize: 10, fontWeight: FontWeight.w700)),
   );
 }
