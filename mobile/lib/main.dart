@@ -92,7 +92,7 @@ class _ApiSetupScreenState extends State<ApiSetupScreen> {
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 420),
             child: Column(mainAxisSize: MainAxisSize.min, children: [
-              Container(width: 66, height: 66, decoration: BoxDecoration(color: TrocPalette.ink, borderRadius: BorderRadius.circular(21)), child: const TrocMark(color: Colors.white, size: 36)),
+              Container(width: 66, height: 66, decoration: BoxDecoration(color: TrocPalette.forest, borderRadius: BorderRadius.circular(21)), child: const TrocMark(color: Colors.white, size: 36)),
               const SizedBox(height: 18),
               const Text('TROC', style: TextStyle(color: TrocPalette.ink, fontSize: 27, fontWeight: FontWeight.w900, letterSpacing: 1.2)),
               const SizedBox(height: 22),
@@ -102,7 +102,7 @@ class _ApiSetupScreenState extends State<ApiSetupScreen> {
               const SizedBox(height: 22),
               SizedBox(width: double.infinity, child: FilledButton.icon(
                 onPressed: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const TrocDemoScreen())),
-                style: FilledButton.styleFrom(backgroundColor: TrocPalette.ink, padding: const EdgeInsets.symmetric(vertical: 15), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14))),
+                style: FilledButton.styleFrom(backgroundColor: TrocPalette.forest, padding: const EdgeInsets.symmetric(vertical: 15), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14))),
                 icon: const Icon(Icons.explore_outlined),
                 label: const Text('Découvrir la démonstration', style: TextStyle(fontWeight: FontWeight.w800)),
               )),
@@ -124,7 +124,7 @@ class _ApiSetupScreenState extends State<ApiSetupScreen> {
                   Container(
                     width: 46,
                     height: 46,
-                    decoration: BoxDecoration(color: TrocPalette.ink, borderRadius: BorderRadius.circular(15)),
+                    decoration: BoxDecoration(color: TrocPalette.forest, borderRadius: BorderRadius.circular(15)),
                     child: const TrocMark(color: Colors.white, size: 27),
                   ),
                   const SizedBox(width: 12),
@@ -138,7 +138,7 @@ class _ApiSetupScreenState extends State<ApiSetupScreen> {
                   padding: const EdgeInsets.fromLTRB(22, 25, 22, 23),
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(25),
-                    color: TrocPalette.ink,
+                    color: TrocPalette.forest,
                   ),
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                     Container(
@@ -155,7 +155,7 @@ class _ApiSetupScreenState extends State<ApiSetupScreen> {
                       width: double.infinity,
                       child: FilledButton.icon(
                         onPressed: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const TrocDemoScreen())),
-                        style: FilledButton.styleFrom(backgroundColor: TrocPalette.stone, foregroundColor: TrocPalette.ink, elevation: 0, padding: const EdgeInsets.symmetric(vertical: 15), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14))),
+                        style: FilledButton.styleFrom(backgroundColor: TrocPalette.paper, foregroundColor: TrocPalette.forest, elevation: 0, padding: const EdgeInsets.symmetric(vertical: 15), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14))),
                         icon: const Icon(Icons.explore_outlined, size: 19),
                         label: const Text('Découvrir la démonstration', style: TextStyle(fontWeight: FontWeight.w800, fontSize: 14)),
                       ),
@@ -206,7 +206,7 @@ class _ApiSetupScreenState extends State<ApiSetupScreen> {
                     const SizedBox(height: 15),
                     SizedBox(width: double.infinity, child: FilledButton(
                       onPressed: _busy ? null : _login,
-                      style: FilledButton.styleFrom(backgroundColor: TrocPalette.ink, padding: const EdgeInsets.symmetric(vertical: 14), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(13))),
+                      style: FilledButton.styleFrom(backgroundColor: TrocPalette.forest, padding: const EdgeInsets.symmetric(vertical: 14), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(13))),
                       child: Text(_busy ? 'Veuillez patienter…' : _creatingAccount ? 'Créer mon compte' : 'Se connecter'),
                     )),
                     Center(child: TextButton(
