@@ -9,8 +9,8 @@
     },
     {
       "path": ".github/workflows/android-arm64-demo.yml",
-      "size": 1183,
-      "sha256": "f2c86ec77425a47685b6b19dbb8ad3c4840e8995c67d603fae7eb2cba387a87e"
+      "size": 1968,
+      "sha256": "6a7e3582c174edf97bc6bf28957cf9e34a93a61976fdf2c96f72d1b717ab3e8b"
     },
     {
       "path": ".github/workflows/android-platform.yml",
