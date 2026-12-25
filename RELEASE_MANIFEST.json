@@ -10,12 +10,12 @@
     {
       "path": ".github/workflows/android-platform.yml",
       "size": 2074,
-      "sha256": "dae103b57176fb84c13b0c31ca4cec08a04a24a1980946fb8cb557a14f889e1a"
+      "sha256": "caffdfb826a81d00a01b883439358bfa519ab8fb965e41a32f9f85a45f1dd212"
     },
     {
       "path": ".github/workflows/ci.yml",
       "size": 3370,
-      "sha256": "159ce9b4aacaa983d2ba5216e1adc06c599ac49993e993cb5717f94732061520"
+      "sha256": "252d5749529a6acc31d543151ccb8a889e8ef03d818418689aef1d9d19279986"
     },
     {
       "path": ".github/workflows/deploy-troc-edge-test.yml",
