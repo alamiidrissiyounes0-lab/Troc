@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 /// A proprietary abstract exchange mark: two calm paths meeting in a loop.
 /// It is deliberately non-literal and contains no heritage or architectural motif.
 class TrocMark extends StatelessWidget {
-  const TrocMark({super.key, this.color = const Color(0xFF202522), this.size = 28});
+  const TrocMark({super.key, this.color = const Color(0xFF244B3F), this.size = 28});
   final Color color;
   final double size;
 
