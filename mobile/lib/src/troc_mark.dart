@@ -1,49 +1,97 @@
 import 'package:flutter/material.dart';
 
-/// A proprietary abstract exchange mark: two calm paths meeting in a loop.
-/// It is deliberately non-literal and contains no heritage or architectural motif.
+/// Shared TROC brand mark. These exact path definitions are also used by
+/// the native Android splash vector; the launcher vector is a scaled,
+/// vertically centered rendering of the same paths.
 class TrocMark extends StatelessWidget {
-  const TrocMark({super.key, this.color = const Color(0xFF244B3F), this.size = 28});
+  const TrocMark({
+    super.key,
+    this.color = const Color(0xFF244B3F),
+    this.secondaryColor = const Color(0xFFB9654B),
+    this.size = 28,
+  });
+
   final Color color;
+  final Color secondaryColor;
   final double size;
 
   @override
   Widget build(BuildContext context) => SizedBox(
     width: size,
-    height: size,
-    child: CustomPaint(painter: _TrocMarkPainter(color)),
+    height: size * 195 / 310,
+    child: CustomPaint(
+      painter: _TrocMarkPainter(color, secondaryColor),
+    ),
   );
 }
 
 class _TrocMarkPainter extends CustomPainter {
-  const _TrocMarkPainter(this.color);
-  final Color color;
+  const _TrocMarkPainter(this.green, this.clay);
 
-  @override
-  void paint(Canvas canvas, Size size) {
-    final stroke = Paint()
-      ..color = color
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = size.width * .075
-      ..strokeCap = StrokeCap.round
-      ..strokeJoin = StrokeJoin.round;
-    final node = Paint()..color = color;
-    final w = size.width;
-    final h = size.height;
+  final Color green;
+  final Color clay;
 
-    final upperRoute = Path()
-      ..moveTo(w * .17, h * .38)
-      ..cubicTo(w * .28, h * .02, w * .72, h * .02, w * .83, h * .38);
-    final lowerRoute = Path()
-      ..moveTo(w * .83, h * .62)
-      ..cubicTo(w * .72, h * .98, w * .28, h * .98, w * .17, h * .62);
+  static const _greenPathData = <String>[
+    "M45.00,77.00 Q40.00,88.50 39.50,93.00 Q39.00,97.50 40.50,100.00 Q42.00,102.50 45.50,102.00 Q49.00,101.50 55.50,105.50 Q62.00,109.50 63.50,109.50 Q65.00,109.50 68.00,107.00 Q71.00,104.50 77.00,92.50 Q83.00,80.50 90.00,73.00 Q97.00,65.50 105.00,61.50 Q113.00,57.50 120.50,56.50 Q128.00,55.50 129.00,56.50 Q130.00,57.50 135.00,58.50 Q140.00,59.50 147.50,63.50 Q155.00,67.50 160.50,73.00 Q166.00,78.50 168.50,84.50 Q171.00,90.50 172.00,91.00 Q173.00,91.50 172.50,98.00 Q172.00,104.50 170.50,109.00 Q169.00,113.50 170.00,115.50 Q171.00,117.50 174.50,120.50 Q178.00,123.50 181.00,124.50 Q184.00,125.50 189.00,125.50 Q194.00,125.50 198.50,120.50 Q203.00,115.50 206.00,107.50 Q209.00,99.50 209.00,93.00 Q209.00,86.50 207.50,81.00 Q206.00,75.50 203.00,69.50 Q200.00,63.50 197.50,61.00 Q195.00,58.50 194.00,56.00 Q193.00,53.50 191.00,52.00 Q189.00,50.50 189.00,49.50 Q189.00,48.50 184.00,43.50 Q179.00,38.50 178.00,38.50 Q177.00,38.50 175.50,36.50 Q174.00,34.50 169.00,32.00 Q164.00,29.50 163.50,28.50 Q163.00,27.50 154.50,24.00 Q146.00,20.50 137.50,19.00 Q129.00,17.50 117.50,18.50 Q106.00,19.50 96.50,23.50 Q87.00,27.50 83.50,30.50 Q80.00,33.50 79.00,33.50 Q78.00,33.50 70.50,40.50 Q63.00,47.50 63.00,48.50 Q63.00,49.50 59.50,53.00 Q56.00,56.50 56.00,57.50 Q56.00,58.50 53.00,62.00 Q50.00,65.50 45.00,77.00 Z",
+    "M57.00,139.00 Q51.00,143.50 51.00,145.00 Q51.00,146.50 54.00,150.50 Q57.00,154.50 57.00,155.50 Q57.00,156.50 61.50,161.00 Q66.00,165.50 67.00,165.50 Q68.00,165.50 71.50,168.50 Q75.00,171.50 81.50,174.00 Q88.00,176.50 99.50,177.00 Q111.00,177.50 117.50,175.50 Q124.00,173.50 128.50,171.00 Q133.00,168.50 134.00,167.00 Q135.00,165.50 126.00,156.50 Q117.00,147.50 111.50,149.00 Q106.00,150.50 103.00,150.50 Q100.00,150.50 92.00,148.00 Q84.00,145.50 79.00,141.00 Q74.00,136.50 71.00,130.50 Q68.00,124.50 65.50,129.50 Q63.00,134.50 57.00,139.00 Z",
+    "M46.50,110.50 Q42.00,110.50 40.00,111.50 Q38.00,112.50 36.00,115.50 Q34.00,118.50 34.00,123.00 Q34.00,127.50 35.50,129.00 Q37.00,130.50 37.00,131.50 Q37.00,132.50 38.00,132.50 Q39.00,132.50 40.50,134.00 Q42.00,135.50 46.50,135.50 Q51.00,135.50 53.00,134.50 Q55.00,133.50 57.00,131.00 Q59.00,128.50 59.00,123.50 Q59.00,118.50 58.00,116.50 Q57.00,114.50 54.00,112.50 Q51.00,110.50 46.50,110.50 Z",
+    "M259.00,91.50 Q257.00,92.50 255.00,95.00 Q253.00,97.50 253.00,101.50 Q253.00,105.50 254.00,107.50 Q255.00,109.50 258.50,111.50 Q262.00,113.50 266.50,113.00 Q271.00,112.50 273.50,109.50 Q276.00,106.50 275.50,101.00 Q275.00,95.50 271.50,93.00 Q268.00,90.50 264.50,90.50 Q261.00,90.50 259.00,91.50 Z",
+  ];
 
-    canvas.drawPath(upperRoute, stroke);
-    canvas.drawPath(lowerRoute, stroke);
-    canvas.drawCircle(Offset(w * .17, h * .38), w * .085, node);
-    canvas.drawCircle(Offset(w * .83, h * .62), w * .085, node);
+  static const _clayPathData = <String>[
+    "M113.00,90.50 Q111.00,95.50 110.50,102.00 Q110.00,108.50 111.00,113.00 Q112.00,117.50 115.50,125.00 Q119.00,132.50 122.50,137.50 Q126.00,142.50 133.00,149.50 Q140.00,156.50 150.50,163.00 Q161.00,169.50 169.00,172.00 Q177.00,174.50 192.00,175.00 Q207.00,175.50 216.00,173.00 Q225.00,170.50 230.00,168.00 Q235.00,165.50 239.50,161.50 Q244.00,157.50 245.00,157.50 Q246.00,157.50 251.50,152.00 Q257.00,146.50 257.00,145.50 Q257.00,144.50 259.00,143.00 Q261.00,141.50 265.00,134.00 Q269.00,126.50 269.00,124.50 Q269.00,122.50 268.00,121.50 Q267.00,120.50 264.50,121.00 Q262.00,121.50 261.50,120.50 Q261.00,119.50 258.50,119.00 Q256.00,118.50 251.00,114.50 Q246.00,110.50 244.00,112.00 Q242.00,113.50 239.50,118.00 Q237.00,122.50 230.00,129.00 Q223.00,135.50 215.50,138.50 Q208.00,141.50 199.00,141.50 Q190.00,141.50 180.50,138.00 Q171.00,134.50 163.00,128.00 Q155.00,121.50 152.00,117.00 Q149.00,112.50 147.50,108.50 Q146.00,104.50 146.00,99.50 Q146.00,94.50 147.50,90.50 Q149.00,86.50 147.50,83.50 Q146.00,80.50 143.50,78.50 Q141.00,76.50 136.00,75.00 Q131.00,73.50 127.50,74.50 Q124.00,75.50 119.50,80.50 Q115.00,85.50 113.00,90.50 Z",
+    "M188.00,27.00 Q184.00,29.50 184.00,30.50 Q184.00,31.50 193.50,42.00 Q203.00,52.50 210.00,52.50 Q217.00,52.50 223.50,56.00 Q230.00,59.50 235.00,66.00 Q240.00,72.50 242.00,78.50 Q244.00,84.50 244.00,87.00 Q244.00,89.50 245.00,90.50 Q246.00,91.50 252.50,87.50 Q259.00,83.50 264.50,83.00 Q270.00,82.50 269.00,74.50 Q268.00,66.50 264.50,59.00 Q261.00,51.50 257.50,46.50 Q254.00,41.50 247.00,35.50 Q240.00,29.50 236.50,27.50 Q233.00,25.50 226.50,23.50 Q220.00,21.50 211.00,21.50 Q202.00,21.50 197.00,23.00 Q192.00,24.50 188.00,27.00 Z",
+  ];
+
+  static final _greenPaths = _greenPathData.map(_parsePath).toList(growable: false);
+  static final _clayPaths = _clayPathData.map(_parsePath).toList(growable: false);
+
+  static Path _parsePath(String data) {
+    final tokens = RegExp(r'[A-Z]|-?\d+(?:\.\d+)?')
+        .allMatches(data)
+        .map((match) => match.group(0)!)
+        .toList(growable: false);
+    final path = Path();
+    var index = 0;
+    while (index < tokens.length) {
+      switch (tokens[index++]) {
+        case 'M':
+          path.moveTo(double.parse(tokens[index++]), double.parse(tokens[index++]));
+          break;
+        case 'Q':
+          path.quadraticBezierTo(
+            double.parse(tokens[index++]),
+            double.parse(tokens[index++]),
+            double.parse(tokens[index++]),
+            double.parse(tokens[index++]),
+          );
+          break;
+        case 'Z':
+          path.close();
+          break;
+        default:
+          throw FormatException('Unsupported TROC path command');
+      }
+    }
+    return path;
   }
 
   @override
-  bool shouldRepaint(covariant _TrocMarkPainter oldDelegate) => oldDelegate.color != color;
+  void paint(Canvas canvas, Size size) {
+    canvas.save();
+    canvas.scale(size.width / 310, size.height / 195);
+    final greenPaint = Paint()..color = green;
+    final clayPaint = Paint()..color = clay;
+    for (final path in _greenPaths) {
+      canvas.drawPath(path, greenPaint);
+    }
+    for (final path in _clayPaths) {
+      canvas.drawPath(path, clayPaint);
+    }
+    canvas.restore();
+  }
+
+  @override
+  bool shouldRepaint(covariant _TrocMarkPainter oldDelegate) =>
+      oldDelegate.green != green || oldDelegate.clay != clay;
 }

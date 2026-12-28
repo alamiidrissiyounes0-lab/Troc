@@ -9,13 +9,13 @@
     },
     {
       "path": ".github/workflows/android-platform.yml",
-      "size": 2501,
-      "sha256": "f93d27b66b43e324859a201d632a7d065b34c3e54f7c5a8b1ec8c5349f37fd23"
+      "size": 2074,
+      "sha256": "caffdfb826a81d00a01b883439358bfa519ab8fb965e41a32f9f85a45f1dd212"
     },
     {
       "path": ".github/workflows/ci.yml",
-      "size": 3264,
-      "sha256": "4056a41ce8dd406823d6e857df864aaa85357a4a46951f99e96f0be1491504bb"
+      "size": 3370,
+      "sha256": "252d5749529a6acc31d543151ccb8a889e8ef03d818418689aef1d9d19279986"
     },
     {
       "path": ".github/workflows/deploy-troc-edge-test.yml",
@@ -299,8 +299,8 @@
     },
     {
       "path": "docs/design/TROC_VISUAL_IDENTITY.md",
-      "size": 3179,
-      "sha256": "0927d522450c8d7803b4935fe46ae175bfca4050f674f10c19beff2737083aed"
+      "size": 4082,
+      "sha256": "23df0ea944d3009524c6ae9b9f496961a53d086f2e35b396572ef2612be24d3c"
     },
     {
       "path": "docs/EXCHANGE_NEGOTIATION.md",
@@ -474,13 +474,13 @@
     },
     {
       "path": "mobile/android/app/src/main/res/drawable/troc_launcher_icon.xml",
-      "size": 944,
-      "sha256": "93351a6f633ab05c98838f53e83c5f5031072ccbe5b7f3a2ab4020025ece82ad"
+      "size": 4944,
+      "sha256": "162ba21b48861dde13668d442d2f1a4cb3351f268d207cefc4d1bfcd47455147"
     },
     {
       "path": "mobile/android/app/src/main/res/drawable/troc_mark_splash.xml",
-      "size": 734,
-      "sha256": "dbf6ba547b189b6d51d4de4a32afc22e0995fee0afd8bbaf7046c391062d9d24"
+      "size": 4789,
+      "sha256": "be2caa8af8ca70fcebb358a54f05f725f5d69cf0c91a69b41c3a09ea2c4e8107"
     },
     {
       "path": "mobile/android/app/src/main/res/drawable-v21/launch_background.xml",
@@ -554,8 +554,8 @@
     },
     {
       "path": "mobile/lib/main.dart",
-      "size": 126625,
-      "sha256": "1ba08584c8b4828cefdfd7e01c968998abe53423b16ccf1afde1c8f407839e91"
+      "size": 133529,
+      "sha256": "1a273de5065b5148c1434add23b0402afc48a67a0b40ae105df5bb41f8db22de"
     },
     {
       "path": "mobile/lib/src/api_client.dart",
@@ -564,23 +564,23 @@
     },
     {
       "path": "mobile/lib/src/demo_screen.dart",
-      "size": 42155,
-      "sha256": "e98f318a29e78376fb6ef6b05becbcfebde875693034decff0242648f260044c"
+      "size": 43208,
+      "sha256": "98bb368fc1cd82bb5d8b482c75e0acaaeacd9fb0cf37d15e6326a3342d995f3f"
     },
     {
       "path": "mobile/lib/src/troc_mark.dart",
-      "size": 1581,
-      "sha256": "0bae6ee0746239ad38dcff98abef456b2803243f0ceeceae059e6e85c17afbd2"
+      "size": 6762,
+      "sha256": "0546655744e06bf1b0284e8e03741e6b9e5fb60d6daa2617ee0fe0afed7cfdfe"
     },
     {
       "path": "mobile/lib/src/troc_sound.dart",
-      "size": 3663,
-      "sha256": "1750a826fbe03ca9cf7cbd3d67e196eb8e2cd28854a1edf87d55cbdb32575fa3"
+      "size": 7634,
+      "sha256": "403860ff7546ba0f3bbbbc74b2c4e851bfa7ce9353e2be73575f126f6e7eb373"
     },
     {
       "path": "mobile/lib/src/troc_theme.dart",
-      "size": 6228,
-      "sha256": "79d661e730232f91e50226f525bc9ff7b4100100defd4388bf32e640f4c4be89"
+      "size": 7585,
+      "sha256": "202e644da7be28e1d80bc12bb52b4a5680173a7ae2b0df044201909b4171f630"
     },
     {
       "path": "mobile/pubspec.yaml",
@@ -594,8 +594,8 @@
     },
     {
       "path": "mobile/test/app_smoke_test.dart",
-      "size": 6833,
-      "sha256": "2d93104c804fffeddd6b99a81140bcc2eff0c94b1890a011c026ca793cb39549"
+      "size": 10977,
+      "sha256": "6b4f1cf624193ce1d689c8c7414ff5a7a1767427b31086430a6de55369e2db5a"
     },
     {
       "path": "package.json",

@@ -2,7 +2,7 @@
 
 ## Intention
 
-Une identité marocaine contemporaine, urbaine et chaleureuse. Elle évoque la rencontre, la circulation et la seconde vie des objets par la matière, la lumière, le rythme et les usages — jamais par une illustration folklorique.
+Une identité marocaine contemporaine, urbaine et chaleureuse, nourrie par Casablanca : lignes, perspectives, ombres, mouvements et contrastes. Elle évoque la rencontre, la circulation et la seconde vie des objets par la matière, la lumière, le rythme et les usages — jamais par une illustration folklorique.
 
 Exclusions non négociables : aucun zellige, aucune mosquée, aucun monument, aucun cliché folklorique.
 
@@ -13,7 +13,7 @@ Exclusions non négociables : aucun zellige, aucune mosquée, aucun monument, au
 | Fond principal | Craie chaude | #F5F1E8 |
 | Surface | Papier ivoire | #FFFDFA |
 | Surface secondaire | Pierre | #D8CFC1 |
-| Texte principal | Encre végétale | #202720 |
+| Texte principal | Brun profond | #352A24 |
 | Texte secondaire | Gris minéral | #70736A |
 | Couleur de marque principale | Vert profond | #244B3F |
 | Accent humain | Argile | #B9654B |
@@ -30,11 +30,20 @@ Première intégration : police sans-serif système (Roboto sur Android), sans t
 ## Formes et composants
 
 - Courbes souples et tracés continus inspirés du mouvement et de la rencontre.
+- Asymétrie maîtrisée, perspectives et ombres légères pour donner de la profondeur sans alourdir les écrans.
+- Transitions fluides et courtes ; les animations servent la compréhension du parcours, jamais la décoration gratuite.
 - Cartes sobres, surfaces ivoire, bordures minérales fines, ombres limitées.
 - Boutons principaux vert profond, actions secondaires contour pierre.
 - Rayon de référence : 14 px pour les contrôles, 18 px pour les cartes, 24 px pour les grands panneaux.
 - Icônes fonctionnelles, simples et cohérentes ; pas de motifs décoratifs patrimoniaux.
 - Animations courtes et discrètes ; les sons restent originaux, optionnels et désactivables.
+
+## Identité sonore
+
+- Signature d’accueil courte et originale, accompagnée d’une texture d’ambiance facultative, discrète et désactivable indépendamment du jingle.
+- Texture synthétisée localement : harmoniques aérées et pulsations urbaines contemporaines, sans imitation d’instruments traditionnels ni cliché orientaliste.
+- Retours distincts pour la navigation, le toucher des photos, les notifications, les rapprochements SWAP, l’acceptation, la réussite et l’erreur.
+- Préférences sonores mémorisées ; aucun audio distant et aucune musique de fond imposée.
 
 ## Signature
 
